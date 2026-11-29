@@ -1,0 +1,25 @@
+{
+ "htmlLang": "it",
+ "title": "Protocollo Pancia delle 18",
+ "description": "Il tuo protocollo di 7 giorni: il passo dopo passo di ogni giorno, il menù e le sostituzioni.",
+ "settings": {
+  "price": "7,99 €", "priceValue": 7.99, "currency": "EUR",
+  "struck": "27,99 €", "discount": "20 € di sconto",
+  "payment": "con carta", "hideBuyVideo": true,
+  "checkoutUrl": "", "checkoutUrlAfter": "", "pixelId": "", "leadWebhook": "", "privacyUrl": "", "dashboardUrl": ""
+ },
+ "ui": {
+  "friend": "Ciao", "back": "Indietro", "continue": "CONTINUA", "pickOne": "Scegli almeno un'opzione.",
+  "day": "Giorno", "level": "Livello",
+  "consent": "Continuando, accetti di ricevere il tuo risultato e comunicazioni sul protocollo via e-mail e WhatsApp. Puoi annullare quando vuoi.",
+  "privacy": "Informativa sulla privacy",
+  "noCheckout": "Il link di pagamento non è ancora stato configurato.",
+  "translatedNote": "Testimonianza originale in portoghese (Brasile), tradotta.",
+  "fields": {
+   "name": { "label": "Il tuo nome", "type": "text", "autocomplete": "given-name", "placeholder": "Scrivi il tuo nome", "error": "Scrivi il tuo nome.", "max": 40 },
+   "age": { "label": "La tua età", "type": "number", "inputmode": "numeric", "placeholder": "Es.: 42", "error": "Scrivi la tua età, in anni." },
+   "email": { "label": "La tua e-mail", "type": "email", "inputmode": "email", "autocomplete": "email", "placeholder": "nome@esempio.it", "error": "Scrivi un'e-mail valida." },
+   "whatsapp": { "label": "Il tuo WhatsApp", "type": "tel", "inputmode": "tel", "autocomplete": "tel", "placeholder": "+39 312 345 6789", "error": "Scrivi un numero valido." }
+  }
+ }
+}

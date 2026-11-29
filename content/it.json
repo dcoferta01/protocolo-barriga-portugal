@@ -1,0 +1,1259 @@
+{
+ "niche": "magra-sem-caneta",
+ "cover": {
+  "titleLead": "Perdi fino a 5 kg in 7 giorni con il",
+  "titleHighlight": "Protocollo Pancia delle 18",
+  "expertImageUrl": "assets/msc-capa-monica-consultorio.webp",
+  "expertImageAlt": "La nutrizionista Mônica Dalmacio, in camice",
+  "expertCaption": "Dott.ssa Mônica Dalmacio · Master e Dottorato (PhD)",
+  "topLine": "PROTOCOLLO DI 7 GIORNI PER DONNE",
+  "body": "La mattina la tua pancia è più piatta e alle 18 è già gonfia? Scopri in quale dei **4 livelli** il tuo corpo si è bloccato e ricevi il tuo **protocollo per sbloccare il dimagrimento**.",
+  "alert": "Se chiudi questa pagina, il protocollo andrà perso.",
+  "ctaHint": "CLICCA PER CREARLO",
+  "cta": "CREA IL MIO PROTOCOLLO",
+  "legal": "Il protocollo ha scopo educativo e non sostituisce la valutazione di un professionista sanitario."
+ },
+ "steps": [
+  {
+   "kind": "choice",
+   "key": "age_band",
+   "title": "Qual è la tua fascia d'età?",
+   "layout": "photos",
+   "options": [
+    {
+     "value": "a18_29",
+     "label": "Da 18 a 29 anni",
+     "imageUrl": "assets/msc-idade-18-29-2.webp"
+    },
+    {
+     "value": "a30_39",
+     "label": "Da 30 a 39 anni",
+     "imageUrl": "assets/msc-idade-30-39-2.webp"
+    },
+    {
+     "value": "a40_49",
+     "label": "Da 40 a 49 anni",
+     "imageUrl": "assets/msc-idade-40-49-2.webp"
+    },
+    {
+     "value": "a50_59",
+     "label": "Da 50 a 59 anni",
+     "imageUrl": "assets/msc-idade-50-2.webp"
+    },
+    {
+     "value": "a60p",
+     "label": "Più di 60 anni",
+     "imageUrl": "assets/msc-idade-60.webp"
+    }
+   ]
+  },
+  {
+   "kind": "info",
+   "key": "prova_faixa_a18_29",
+   "showIf": {
+    "key": "age_band",
+    "anyOf": [
+     "a18_29"
+    ]
+   },
+   "title": "Non sei sola",
+   "body": [
+    "Sei nella fascia **tra i 18 e i 29 anni** e, come tante donne della tua età, vuoi ritrovare il tuo corpo senza vivere a dieta.",
+    "A questa età il corpo risponde ancora in fretta: ciò che ha disimparato, lo reimpara in pochi giorni.",
+    "È la fascia in cui i 7 giorni si vedono prima sui vestiti.",
+    "Con le prossime domande scoprirai quanto il tuo corpo se lo ricorda ancora."
+   ],
+   "imageUrl": "assets/msc-faixa-a18_29.webp",
+   "cta": "CONTINUA"
+  },
+  {
+   "kind": "info",
+   "key": "prova_faixa_a30_39",
+   "showIf": {
+    "key": "age_band",
+    "anyOf": [
+     "a30_39"
+    ]
+   },
+   "title": "Non sei sola",
+   "body": [
+    "Sei nella fascia **tra i 30 e i 39 anni** e, come tante donne della tua età, vivi con la routine che comanda più della fame.",
+    "Lavoro, casa, figli: nel piatto finisce quello che c'è tempo di preparare.",
+    "Per questo il protocollo interviene prima sugli orari e sull'ordine del piatto, non sulla quantità.",
+    "Con le prossime domande scoprirai quanto il tuo corpo se lo ricorda ancora."
+   ],
+   "imageUrl": "assets/msc-faixa-a30_39.webp",
+   "cta": "CONTINUA"
+  },
+  {
+   "kind": "info",
+   "key": "prova_faixa_a40_49",
+   "showIf": {
+    "key": "age_band",
+    "anyOf": [
+     "a40_49"
+    ]
+   },
+   "title": "Non sei sola",
+   "body": [
+    "Sei nella fascia **tra i 40 e i 49 anni** e, come tante donne della tua età, senti che il corpo ha cambiato le regole.",
+    "Trattiene di più ciò che prende e lascia andare meno ciò che perde.",
+    "Non è una condanna: è proprio ciò che i 7 giorni sono pensati per sbloccare per primo.",
+    "Con le prossime domande scoprirai quanto il tuo corpo se lo ricorda ancora."
+   ],
+   "imageUrl": "assets/msc-faixa-a40_49.webp",
+   "cta": "CONTINUA"
+  },
+  {
+   "kind": "info",
+   "key": "prova_faixa_a50_59",
+   "showIf": {
+    "key": "age_band",
+    "anyOf": [
+     "a50_59"
+    ]
+   },
+   "title": "Non sei sola",
+   "body": [
+    "Sei nella fascia **dai 50 anni in su** e, come tante donne della tua età, ti sei accorta che il peso è diventato più ostinato.",
+    "In questa fase il muscolo è ciò che conta di più: è lui che tiene fermo il peso.",
+    "Per questo i 7 giorni sono stati creati per proteggere ciò che sostiene il tuo peso.",
+    "Con le prossime domande scoprirai quanto il tuo corpo se lo ricorda ancora."
+   ],
+   "imageUrl": "assets/msc-faixa-a50_59.webp",
+   "cta": "CONTINUA"
+  },
+  {
+   "kind": "info",
+   "key": "prova_faixa_a60p",
+   "showIf": {
+    "key": "age_band",
+    "anyOf": [
+     "a60p"
+    ]
+   },
+   "title": "Non sei sola",
+   "body": [
+    "Sei nella fascia **dai 60 anni in su** e, come tante donne della tua età, senti che il corpo non risponde più come prima.",
+    "In questa fase ogni pasto conta di più: è lui che protegge la forza che sostiene il tuo peso.",
+    "Per questo i 7 giorni sono stati creati per cambiare il piatto senza toglierti energia.",
+    "Con le prossime domande scoprirai quanto il tuo corpo se lo ricorda ancora."
+   ],
+   "imageUrl": "assets/msc-faixa-a60p.webp",
+   "cta": "CONTINUA"
+  },
+  {
+   "kind": "capture",
+   "key": "me_conta",
+   "eyebrow": "📋🌸",
+   "title": "Raccontami:",
+   "fields": [
+    "name",
+    "age"
+   ],
+   "cta": "CONTINUA"
+  },
+  {
+   "kind": "ruler",
+   "key": "height_cm",
+   "title": "Quanto sei alta?",
+   "unit": "cm",
+   "min": 130,
+   "max": 200,
+   "initial": 160,
+   "cta": "CONTINUA"
+  },
+  {
+   "kind": "ruler",
+   "key": "weight_kg",
+   "title": "Quanto pesi oggi?",
+   "unit": "kg",
+   "min": 35,
+   "max": 200,
+   "initial": 75,
+   "cta": "CONTINUA"
+  },
+  {
+   "kind": "choice",
+   "key": "belly",
+   "title": "Com'è la tua pancia oggi?",
+   "options": [
+    {
+     "value": "p0",
+     "label": "Piatta o quasi piatta",
+     "points": 0
+    },
+    {
+     "value": "p1",
+     "label": "Un po' di pancia, che nascondo con i vestiti",
+     "points": 1
+    },
+    {
+     "value": "p2",
+     "label": "Sporgente, è la prima cosa che noto allo specchio",
+     "points": 2
+    },
+    {
+     "value": "p3",
+     "label": "Grande e gonfia tutto il tempo",
+     "points": 3
+    }
+   ]
+  },
+  {
+   "kind": "choice",
+   "key": "yoyo_count",
+   "title": "Quante volte sei dimagrita e poi hai ripreso tutto?",
+   "options": [
+    {
+     "value": "p0",
+     "label": "1 o 2 volte",
+     "icon": "😞",
+     "points": 0
+    },
+    {
+     "value": "p1",
+     "label": "Da 3 a 5 volte",
+     "icon": "😢",
+     "points": 1
+    },
+    {
+     "value": "p2",
+     "label": "Da 5 a 8 volte",
+     "icon": "🥹",
+     "points": 2
+    },
+    {
+     "value": "p3",
+     "label": "Così tante che ho perso il conto",
+     "icon": "😭",
+     "points": 3
+    }
+   ]
+  },
+  {
+   "kind": "choice",
+   "key": "gain_2y",
+   "title": "Negli ultimi 2 anni, cosa è successo al tuo peso?",
+   "options": [
+    {
+     "value": "p0",
+     "label": "Sono ingrassata fino a 5 kg",
+     "points": 0
+    },
+    {
+     "value": "p1",
+     "label": "Sono ingrassata da 5 a 10 kg",
+     "points": 1
+    },
+    {
+     "value": "p2",
+     "label": "Sono ingrassata da 11 a 15 kg",
+     "points": 2
+    },
+    {
+     "value": "p3",
+     "label": "Sono ingrassata più di 15 kg",
+     "points": 3
+    }
+   ]
+  },
+  {
+   "kind": "info",
+   "key": "empatia",
+   "title": "So quanto è frustrante dimagrire, vedere il peso tornare e non capire perché.",
+   "body": [],
+   "alert": "✨ **Non sei sola.** Quasi tutte le donne che arrivano fin qui si sono sentite esattamente così.",
+   "closing": [
+    "Resta con me e **capirai perché la pancia cresce durante la giornata e cosa cambia quando il corpo torna a controllare la fame.**"
+   ],
+   "highlight": "👉 Ce la puoi fare anche tu.",
+   "cta": "CONTINUA"
+  },
+  {
+   "kind": "choice",
+   "key": "post_carb",
+   "title": "Come ti senti dopo aver mangiato pane, pasta o riso?",
+   "options": [
+    {
+     "value": "p0",
+     "label": "Normale, piena di energia",
+     "points": 0
+    },
+    {
+     "value": "p1",
+     "label": "Un po' assonnata",
+     "points": 1
+    },
+    {
+     "value": "p2",
+     "label": "Molto assonnata, quasi non riesco a funzionare",
+     "points": 2
+    },
+    {
+     "value": "p3",
+     "label": "Sonno pesante, e la fame torna in meno di 2 ore",
+     "points": 3
+    }
+   ]
+  },
+  {
+   "kind": "choice",
+   "key": "sweet_craving",
+   "title": "Senti una forte voglia di dolci durante il giorno?",
+   "options": [
+    {
+     "value": "p0",
+     "label": "Raramente",
+     "points": 0
+    },
+    {
+     "value": "p1",
+     "label": "Ogni tanto, ma riesco a controllarla",
+     "points": 1
+    },
+    {
+     "value": "p2",
+     "label": "Quasi ogni giorno, soprattutto il pomeriggio e la sera",
+     "points": 2
+    },
+    {
+     "value": "p3",
+     "label": "È più forte di me, sembra una dipendenza",
+     "points": 3
+    }
+   ]
+  },
+  {
+   "kind": "choice",
+   "key": "empty_plate",
+   "title": "Mangi, guardi il piatto vuoto e ancora non ti senti sazia?",
+   "options": [
+    {
+     "value": "p0",
+     "label": "Non mi succede mai",
+     "points": 0
+    },
+    {
+     "value": "p1",
+     "label": "Raramente",
+     "points": 1
+    },
+    {
+     "value": "p2",
+     "label": "Qualche volta alla settimana",
+     "points": 2
+    },
+    {
+     "value": "p3",
+     "label": "Quasi ogni giorno",
+     "points": 3
+    }
+   ]
+  },
+  {
+   "kind": "choice",
+   "key": "stress",
+   "title": "Com'è il tuo stress nella vita di tutti i giorni?",
+   "options": [
+    {
+     "value": "p0",
+     "label": "Tranquillo, gestisco bene la routine",
+     "points": 0
+    },
+    {
+     "value": "p1",
+     "label": "Moderato, ma si va avanti",
+     "points": 1
+    },
+    {
+     "value": "p2",
+     "label": "Alto, mi sento sopraffatta quasi sempre",
+     "points": 2
+    },
+    {
+     "value": "p3",
+     "label": "Al limite, ansiosa quasi tutto il tempo",
+     "points": 3
+    }
+   ]
+  },
+  {
+   "kind": "choice",
+   "key": "sleep",
+   "title": "Come dormi?",
+   "options": [
+    {
+     "value": "p0",
+     "label": "Dormo bene e mi sveglio riposata",
+     "points": 0
+    },
+    {
+     "value": "p1",
+     "label": "Dormo, ma a volte mi sveglio stanca",
+     "points": 1
+    },
+    {
+     "value": "p2",
+     "label": "Faccio fatica ad addormentarmi o mi sveglio di notte",
+     "points": 2
+    },
+    {
+     "value": "p3",
+     "label": "Dormo meno di 5 ore e mi sveglio peggio di come sono andata a letto",
+     "points": 3
+    }
+   ]
+  },
+  {
+   "kind": "multi",
+   "key": "body_areas",
+   "title": "In quale parte del corpo vorresti perdere più centimetri?",
+   "imageUrl": "assets/msc-q-regioes.webp",
+   "options": [
+    {
+     "value": "bracos",
+     "label": "Braccia"
+    },
+    {
+     "value": "barriga",
+     "label": "Pancia"
+    },
+    {
+     "value": "costas",
+     "label": "Schiena"
+    },
+    {
+     "value": "pochete",
+     "label": "Pancetta sotto l'ombelico"
+    },
+    {
+     "value": "culote",
+     "label": "Culotte de cheval"
+    },
+    {
+     "value": "flancos",
+     "label": "Fianchi"
+    },
+    {
+     "value": "coxas",
+     "label": "Cosce"
+    },
+    {
+     "value": "pernas",
+     "label": "Gambe"
+    }
+   ],
+   "cta": "CONTINUA"
+  },
+  {
+   "kind": "info",
+   "key": "quem_e_monica",
+   "title": "Chi ha creato il tuo protocollo",
+   "body": [
+    "**Dott.ssa Mônica Dalmacio**, master alla UFF e dottorato (PhD) alla UERJ, in Brasile.",
+    "Da oltre 20 anni aiuta le donne a dimagrire ed è stata intervistata come esperta da TV Globo e G1, in Brasile.",
+    "I tuoi 7 giorni seguono lo stesso schema che usa nel suo studio."
+   ],
+   "imageUrl": "assets/msc-bio-monica-horizontal.webp",
+   "caption": "Dott.ssa Mônica Dalmacio · Master e Dottorato (PhD)",
+   "cta": "CONTINUA"
+  },
+  {
+   "kind": "choice",
+   "key": "skin",
+   "title": "Com'è la tonicità della tua pelle?",
+   "options": [
+    {
+     "value": "p0",
+     "label": "Tonica e luminosa",
+     "points": 0
+    },
+    {
+     "value": "p1",
+     "label": "Discreta, ma negli ultimi anni ho perso un po' di tono",
+     "points": 1
+    },
+    {
+     "value": "p2",
+     "label": "Lassità visibile sul viso, sulle braccia o sulla pancia",
+     "points": 2
+    },
+    {
+     "value": "p3",
+     "label": "Lassità marcata e pelle spenta",
+     "points": 3
+    }
+   ]
+  },
+  {
+   "kind": "choice",
+   "key": "hunger_back",
+   "title": "Quanto tempo dopo aver mangiato torna la fame?",
+   "options": [
+    {
+     "value": "p0",
+     "label": "Solo all'ora del pasto successivo",
+     "points": 0
+    },
+    {
+     "value": "p1",
+     "label": "Circa 3 ore dopo",
+     "points": 1
+    },
+    {
+     "value": "p2",
+     "label": "In meno di 2 ore",
+     "points": 2
+    },
+    {
+     "value": "p3",
+     "label": "Sembra che non passi mai",
+     "points": 3
+    }
+   ]
+  },
+  {
+   "kind": "choice",
+   "key": "gut",
+   "title": "Come funziona il tuo intestino?",
+   "options": [
+    {
+     "value": "p0",
+     "label": "Ogni giorno, normale",
+     "points": 0
+    },
+    {
+     "value": "p1",
+     "label": "A volte passo 1 o 2 giorni senza andare",
+     "points": 1
+    },
+    {
+     "value": "p2",
+     "label": "Spesso stitico, oppure troppo sciolto",
+     "points": 2
+    },
+    {
+     "value": "p3",
+     "label": "Molto irregolare, con gonfiore e gas",
+     "points": 3
+    }
+   ]
+  },
+  {
+   "kind": "choice",
+   "key": "bristol",
+   "title": "💩 Quale di queste somiglia di più alle tue feci?",
+   "layout": "rows",
+   "options": [
+    {
+     "value": "t1",
+     "label": "Tipo 1: palline dure e separate",
+     "imageUrl": "assets/msc-bristol-1.webp",
+     "points": 3
+    },
+    {
+     "value": "t2",
+     "label": "Tipo 2: a forma di salsiccia, ma grumose",
+     "imageUrl": "assets/msc-bristol-2.webp",
+     "points": 2
+    },
+    {
+     "value": "t3",
+     "label": "Tipo 3: a forma di salsiccia, ma con crepe sulla superficie",
+     "imageUrl": "assets/msc-bristol-3.webp",
+     "points": 1
+    },
+    {
+     "value": "t4",
+     "label": "Tipo 4: a forma di salsiccia o serpente, lisce e morbide",
+     "imageUrl": "assets/msc-bristol-4.webp",
+     "points": 0
+    },
+    {
+     "value": "t5",
+     "label": "Tipo 5: pezzetti morbidi, ma con bordi netti",
+     "imageUrl": "assets/msc-bristol-5.webp",
+     "points": 1
+    },
+    {
+     "value": "t6",
+     "label": "Tipo 6: pezzi molli, con bordi irregolari",
+     "imageUrl": "assets/msc-bristol-6.webp",
+     "points": 2
+    },
+    {
+     "value": "t7",
+     "label": "Tipo 7: diarrea acquosa, senza pezzi solidi, completamente liquida",
+     "imageUrl": "assets/msc-bristol-7.webp",
+     "points": 3
+    }
+   ]
+  },
+  {
+   "kind": "choice",
+   "key": "diet_result",
+   "title": "Quando fai una dieta, cosa succede?",
+   "options": [
+    {
+     "value": "p0",
+     "label": "Dimagrisco facilmente e mantengo",
+     "points": 0
+    },
+    {
+     "value": "p1",
+     "label": "Dimagrisco, ma ci metto più tempo di prima",
+     "points": 1
+    },
+    {
+     "value": "p2",
+     "label": "Faccio molta fatica, sembra che niente funzioni più",
+     "points": 2
+    },
+    {
+     "value": "p3",
+     "label": "Non dimagrisco in nessun modo, anche mangiando poco",
+     "points": 3
+    }
+   ]
+  },
+  {
+   "kind": "loading",
+   "key": "salvando",
+   "title": "Salvo le tue risposte fin qui",
+   "seconds": 5,
+   "alert": "⚠️ Mancano poche domande per capire perché la mattina la tua pancia è più piatta e alle 18 è già gonfia. Ora voglio capire come ti sei sentita. Rispondi con attenzione."
+  },
+  {
+   "kind": "choice",
+   "key": "diet_energy",
+   "title": "🪫 Com'è la tua energia quando sei a dieta?",
+   "options": [
+    {
+     "value": "p0",
+     "label": "Alta, faccio tutto senza stancarmi troppo",
+     "points": 0
+    },
+    {
+     "value": "p1",
+     "label": "Discreta, ma durante il giorno crollo",
+     "points": 1
+    },
+    {
+     "value": "p2",
+     "label": "Stanca, ho bisogno del caffè per funzionare",
+     "points": 2
+    },
+    {
+     "value": "p3",
+     "label": "Esausta, mi sveglio stanca e trascino la giornata",
+     "points": 3
+    }
+   ]
+  },
+  {
+   "kind": "choice",
+   "key": "symptoms",
+   "title": "Hai vampate di calore, caduta dei capelli, unghie fragili, poco desiderio o sbalzi d'umore?",
+   "options": [
+    {
+     "value": "p0",
+     "label": "Nessuno di questi",
+     "points": 0
+    },
+    {
+     "value": "p1",
+     "label": "1 o 2, molto lievi",
+     "points": 1
+    },
+    {
+     "value": "p2",
+     "label": "3 o 4, che danno fastidio nella vita di tutti i giorni",
+     "points": 2
+    },
+    {
+     "value": "p3",
+     "label": "Diversi, e forti",
+     "points": 3
+    }
+   ]
+  },
+  {
+   "kind": "choice",
+   "key": "body_type",
+   "title": "Quale tipo di corpo assomiglia di più al tuo?",
+   "layout": "photos",
+   "options": [
+    {
+     "value": "slim",
+     "label": "Magra",
+     "imageUrl": "assets/msc-corpo-slim-2.webp"
+    },
+    {
+     "value": "average",
+     "label": "Nella media",
+     "imageUrl": "assets/msc-corpo-avg-2.webp"
+    },
+    {
+     "value": "a_bit_above",
+     "label": "Un po' sopra",
+     "imageUrl": "assets/msc-corpo-abit-2.webp"
+    },
+    {
+     "value": "well_above",
+     "label": "Decisamente sopra",
+     "imageUrl": "assets/msc-corpo-well-2.webp"
+    }
+   ]
+  },
+  {
+   "kind": "choice",
+   "key": "body_feeling",
+   "title": "Quale frase descrive meglio come ti senti nel tuo corpo oggi?",
+   "options": [
+    {
+     "value": "p0",
+     "label": "Mi sento bene e soddisfatta",
+     "points": 0
+    },
+    {
+     "value": "p1",
+     "label": "Potrebbe andare meglio, ma non mi sento male",
+     "points": 1
+    },
+    {
+     "value": "p2",
+     "label": "Mi sento gonfia, pesante, a disagio nel mio corpo",
+     "points": 2
+    },
+    {
+     "value": "p3",
+     "label": "Mi sento ostaggio della fame: mangio e continuo a volerne ancora",
+     "points": 3
+    }
+   ]
+  },
+  {
+   "kind": "choice",
+   "key": "goal_band",
+   "title": "Quanto peso vuoi perdere?",
+   "options": [
+    {
+     "value": "g5",
+     "label": "Fino a 5 kg"
+    },
+    {
+     "value": "g5_10",
+     "label": "Tra 5 e 10 kg"
+    },
+    {
+     "value": "g11_15",
+     "label": "Tra 11 e 15 kg"
+    },
+    {
+     "value": "g15_20",
+     "label": "Tra 15 e 20 kg"
+    },
+    {
+     "value": "g20p",
+     "label": "Più di 20 kg"
+    }
+   ]
+  },
+  {
+   "kind": "info",
+   "key": "prova_meta_g5",
+   "showIf": {
+    "key": "goal_band",
+    "anyOf": [
+     "g5"
+    ]
+   },
+   "title": "{nome}, il tuo obiettivo è raggiungibile.",
+   "body": [
+    "Guarda il prima e dopo di un'allieva di Mônica:"
+   ],
+   "imageUrl": "assets/msc-mon-ad-12.webp",
+   "caption": "I risultati variano da persona a persona.",
+   "testimonialLead": "E guarda cosa ha scritto un'altra allieva:",
+   "testimonial": {
+    "name": "Taty, RJ (Brasile)",
+    "stars": 4,
+    "imageUrl": "assets/taty.webp",
+    "text": "Finalmente ho ottenuto quello che volevo. Grazie per questo regalo. In così poco tempo sono riuscita a perdere quasi 3 kg. Grazie mille."
+   },
+   "cta": "CONTINUA"
+  },
+  {
+   "kind": "info",
+   "key": "prova_meta_g5_10",
+   "showIf": {
+    "key": "goal_band",
+    "anyOf": [
+     "g5_10"
+    ]
+   },
+   "title": "{nome}, il tuo obiettivo è raggiungibile.",
+   "body": [
+    "Guarda il prima e dopo di un'allieva di Mônica:"
+   ],
+   "imageUrl": "assets/msc-mon-ad-16.webp",
+   "caption": "I risultati variano da persona a persona.",
+   "testimonialLead": "E guarda cosa ha scritto un'altra allieva:",
+   "testimonial": {
+    "name": "Raphaela, SP (Brasile)",
+    "stars": 4,
+    "imageUrl": "assets/raphaela.webp",
+    "text": "Non ci credo che sono riuscita a perdere 4 kg e mezzo in una sola settimana. Questo protocollo funziona davvero. Grazie mille, dottoressa Mônica."
+   },
+   "cta": "CONTINUA"
+  },
+  {
+   "kind": "info",
+   "key": "prova_meta_g11_15",
+   "showIf": {
+    "key": "goal_band",
+    "anyOf": [
+     "g11_15"
+    ]
+   },
+   "title": "{nome}, il tuo obiettivo è raggiungibile.",
+   "body": [
+    "Guarda il prima e dopo di un'allieva di Mônica:"
+   ],
+   "imageUrl": "assets/msc-mon-ad-10.webp",
+   "caption": "I risultati variano da persona a persona.",
+   "testimonialLead": "E guarda cosa ha scritto un'altra allieva:",
+   "testimonial": {
+    "name": "Claudia, MG (Brasile)",
+    "stars": 5,
+    "imageUrl": "assets/claudia.webp",
+    "text": "Wow, sono così felice! Non avrei mai immaginato di riuscire a perdere così tanto peso in così poco tempo. Grazie mille a tutto il team!"
+   },
+   "cta": "CONTINUA"
+  },
+  {
+   "kind": "info",
+   "key": "prova_meta_g15_20",
+   "showIf": {
+    "key": "goal_band",
+    "anyOf": [
+     "g15_20"
+    ]
+   },
+   "title": "{nome}, il tuo obiettivo è raggiungibile.",
+   "body": [
+    "Guarda il prima e dopo di un'allieva di Mônica:"
+   ],
+   "imageUrl": "assets/msc-mon-ad-14.webp",
+   "caption": "I risultati variano da persona a persona.",
+   "testimonialLead": "E guarda cosa ha scritto un'altra allieva:",
+   "testimonial": {
+    "name": "Claudia, MG (Brasile)",
+    "stars": 5,
+    "imageUrl": "assets/claudia.webp",
+    "text": "Wow, sono così felice! Non avrei mai immaginato di riuscire a perdere così tanto peso in così poco tempo. Grazie mille a tutto il team!"
+   },
+   "cta": "CONTINUA"
+  },
+  {
+   "kind": "info",
+   "key": "prova_meta_g20p",
+   "showIf": {
+    "key": "goal_band",
+    "anyOf": [
+     "g20p"
+    ]
+   },
+   "title": "{nome}, il tuo obiettivo è raggiungibile.",
+   "body": [
+    "Guarda il prima e dopo di un'allieva di Mônica:"
+   ],
+   "imageUrl": "assets/msc-mon-ad-17.webp",
+   "caption": "I risultati variano da persona a persona.",
+   "testimonialLead": "E guarda cosa ha scritto un'altra allieva:",
+   "testimonial": {
+    "name": "Claudia, MG (Brasile)",
+    "stars": 5,
+    "imageUrl": "assets/claudia.webp",
+    "text": "Wow, sono così felice! Non avrei mai immaginato di riuscire a perdere così tanto peso in così poco tempo. Grazie mille a tutto il team!"
+   },
+   "cta": "CONTINUA"
+  },
+  {
+   "kind": "capture",
+   "key": "contato",
+   "title": "Fatto! Ora è il momento di scoprire perché la tua pancia si gonfia durante la giornata.",
+   "subtitle": "Dimmi dove ti mando il tuo risultato completo:",
+   "fields": [
+    "email",
+    "whatsapp"
+   ],
+   "cta": "VEDI IL MIO RISULTATO"
+  },
+  {
+   "kind": "loading",
+   "key": "calculando",
+   "title": "Sto calcolando il tuo Livello...",
+   "seconds": 6,
+   "proofTitle": "Guarda cosa ha scritto un'allieva che ha già fatto il protocollo:",
+   "proofs": [
+    {
+     "name": "Claudia, MG (Brasile)",
+     "stars": 5,
+     "imageUrl": "assets/claudia.webp",
+     "text": "Wow, sono così felice! Non avrei mai immaginato di riuscire a perdere così tanto peso in così poco tempo. Grazie mille a tutto il team!"
+    },
+    {
+     "name": "Katia, SP (Brasile)",
+     "stars": 4,
+     "imageUrl": "assets/katia.webp",
+     "text": "Volevo scrivere qui solo per ringraziare per il risultato. Grazie mille!!! Dopo aver provato un sacco di cose, finalmente ho trovato qualcosa che sono riuscita a fare."
+    },
+    {
+     "name": "Taty, RJ (Brasile)",
+     "stars": 4,
+     "imageUrl": "assets/taty.webp",
+     "text": "Finalmente ho ottenuto quello che volevo. Grazie per questo regalo. In così poco tempo sono riuscita a perdere quasi 3 kg. Grazie mille."
+    },
+    {
+     "name": "Raphaela, SP (Brasile)",
+     "stars": 4,
+     "imageUrl": "assets/raphaela.webp",
+     "text": "Non ci credo che sono riuscita a perdere 4 kg e mezzo in una sola settimana. Questo protocollo funziona davvero. Grazie mille, dottoressa Mônica."
+    }
+   ],
+   "proofCount": 1
+  },
+  {
+   "kind": "result",
+   "key": "resultado"
+  }
+ ],
+ "levels": [
+  {
+   "max": 12,
+   "profileKey": "nivel-saciedade",
+   "number": 1,
+   "name": "Fame",
+   "color": "#2a5bbf",
+   "highlightDay": 1,
+   "paragraph": "Mangi, e la fame non se ne va. Il controllo della fame è la prima cosa che il corpo perde, e quella che inganna di più: la bilancia non ha ancora spaventato, quindi la maggior parte la lascia correre. È lo strato che risponde più in fretta, ed è da qui che iniziano i tuoi 7 giorni."
+  },
+  {
+   "max": 24,
+   "profileKey": "nivel-ritmo",
+   "number": 2,
+   "name": "Ritmo",
+   "color": "#8a55c4",
+   "highlightDay": 1,
+   "paragraph": "Il tuo corpo ha disimparato l'orario. Non ha fame tutto il giorno: chiede cibo tutto il giorno, perché non sa più quando arriva. Non è mancanza di forza di volontà, è un orologio sballato. La fame che non passa ha già scombussolato il tuo orologio. Il protocollo sistema gli orari prima di toccare il piatto."
+  },
+  {
+   "max": 36,
+   "profileKey": "nivel-queima",
+   "number": 3,
+   "name": "Bruciare",
+   "color": "#13866a",
+   "highlightDay": 2,
+   "paragraph": "Il tuo corpo ha disimparato a usare le riserve che ha già. Dopo essere dimagrita e ingrassata più volte, protegge le scorte invece di consumarle. Il problema non è mai stata la quantità di cibo, ma l'ordine. Il protocollo risolve una cosa alla volta: prima la fame, poi gli orari, poi ciò che è rimasto accumulato."
+  },
+  {
+   "max": 48,
+   "profileKey": "nivel-musculo",
+   "number": 4,
+   "name": "Muscolo",
+   "color": "#c2324a",
+   "highlightDay": 2,
+   "paragraph": "Il tuo corpo ha disimparato a sostenersi. Il muscolo è ciò che tiene fermo il peso. Quando se ne va insieme al grasso, la bilancia scende e il corpo si riempie di nuovo più facilmente. È il livello con più strati da rieducare, e per questo non si può aspettare un altro mese. Il protocollo parte dalla fame e protegge il tuo muscolo fin dal primo giorno."
+  }
+ ],
+ "result": {
+  "headline": "{nome}, il tuo corpo è al Livello {n} di 4.",
+  "alert": "È ORA DI SBLOCCARTI!",
+  "explanation": "Ecco perché la tua pancia si gonfia fino alle 18: la fame non passa, mangi più volte, e la pancia si gonfia un po' a ogni pasto. Col tempo, ciò che avanza diventa peso, e compare prima di tutto sulla pancia.",
+  "argument": "Puoi perdere fino a 5 kg in 7 giorni con il Protocollo Pancia delle 18.",
+  "days": [
+   {
+    "day": 1,
+    "text": "Meno fame durante la giornata"
+   },
+   {
+    "day": 2,
+    "text": "Meno voglia di dolci la sera"
+   },
+   {
+    "day": 3,
+    "text": "A fine giornata la pancia è meno gonfia"
+   },
+   {
+    "day": 4,
+    "text": "Ti svegli con più energia"
+   },
+   {
+    "day": 5,
+    "text": "I vestiti iniziano a cadere diversamente"
+   },
+   {
+    "day": 6,
+    "text": "La fame arriva all'ora giusta"
+   },
+   {
+    "day": 7,
+    "text": "Fino a 5 kg in meno in una settimana"
+   }
+  ],
+  "proofLead": "Guarda il prima e dopo di un'allieva di Mônica. Puoi essere la prossima!",
+  "beforeAfterUrl": "assets/msc-mon-ad-11.webp",
+  "proofNote": "I risultati variano da persona a persona.",
+  "testimonialLead": "E guarda cosa ha scritto Renata, dal Mato Grosso do Sul (Brasile):",
+  "proof": {
+   "name": "Renata, MS (Brasile)",
+   "stars": 5,
+   "imageUrl": "assets/renata.webp",
+   "text": "Guarda... sono davvero grata di aver conosciuto questo protocollo. Grazie mille alla Dott.ssa Mônica e a Maya. Senza il vostro supporto non sarei riuscita a perdere 5 kg in una sola settimana. Gratitudine"
+  },
+  "cta": "VOGLIO SBLOCCARE IL MIO CORPO IN 7 GIORNI"
+ },
+ "precheckout": {
+  "eyebrow": "Protocollo Pancia delle 18",
+  "title": "Sei a 7 giorni dal diventare una donna nuova!",
+  "expertImageUrl": "assets/msc-carta-transformacao.webp",
+  "expertAlt": "La stessa donna prima, stanca, e dopo, felice, con l'app del protocollo sul telefono tra le due",
+  "hello": "Complimenti, {nome}!",
+  "ready": "Il tuo Protocollo Pancia delle 18 è pronto.",
+  "levelLine": "È stato creato in base alle tue risposte e parte dal **Livello {n}**, dove si trova oggi il tuo corpo.",
+  "deliverablesTitle": "Tutto questo è incluso nel Protocollo Pancia delle 18:",
+  "deliverables": [
+   {
+    "title": "Il Protocollo Pancia delle 18 di 7 giorni",
+    "desc": "Cosa fare in ciascuno dei 7 giorni, nell'ordine giusto. Il tuo giorno 1 è già scritto, basta seguirlo.",
+    "imageUrl": "assets/msc-mockup-app-2.webp",
+    "alt": "La schermata del protocollo nell'app"
+   },
+   {
+    "title": "Il menù personalizzato per il tuo Livello {level}",
+    "desc": "Colazione, pranzo, merenda e cena già pronti.",
+    "imageUrl": "assets/msc-mockup-cardapio-app-2.webp",
+    "alt": "Il menù dei 7 giorni nell'app"
+   },
+   {
+    "title": "La lista delle sostituzioni",
+    "desc": "Cosa sostituire quando manca qualcosa in casa, o quando qualcosa non ti piace.",
+    "imageUrl": "assets/msc-mockup-substituicoes-app-2.webp",
+    "alt": "La lista delle sostituzioni nell'app"
+   },
+   {
+    "title": "La tua diagnosi completa",
+    "desc": "Con tutto ciò che hai risposto e ciò che il tuo Livello richiede per primo.",
+    "imageUrl": "assets/msc-mockup-leitura.webp",
+    "alt": "La diagnosi sullo schermo del telefono"
+   },
+   {
+    "title": "L'app con il protocollo organizzato",
+    "desc": "Le azioni di ogni giorno da spuntare e il materiale di supporto, tutto sul tuo telefono.",
+    "imageUrl": "assets/msc-mockup-plano.webp",
+    "alt": "Il piano con le azioni del giorno nell'app"
+   }
+  ],
+  "deliverablesExtra": "L'ordine del piatto a pranzo e a merenda, perché la pancia non arrivi gonfia alle 18",
+  "bonus": {
+   "eyebrow": "Bonus",
+   "title": "La Guida delle 20 sostituzioni",
+   "desc": "Cosa ordinare al ristorante, al bar e alle feste senza uscire dall'ordine del piatto. È inclusa se inizi adesso.",
+   "imageUrl": "assets/msc-mockup-guia.webp",
+   "alt": "La Guida delle 20 sostituzioni"
+  },
+  "price": {
+   "title": "Tutto questo, insieme, sul tuo telefono",
+   "bundleImageUrl": "assets/msc-bundle-7.webp",
+   "bundleAlt": "Le schermate dell'app del Protocollo Pancia delle 18, con Mônica",
+   "normalLabel": "Il prezzo normale del Protocollo Pancia delle 18 è",
+   "struck": "{struck}",
+   "discountBadge": "{discount}",
+   "todayLabel": "Oggi porti a casa tutto a",
+   "offerLabel": "Ma se lo prendi entro i prossimi 15 minuti, porti a casa tutto a:",
+   "price": "{price}",
+   "reason": "Questo prezzo è per chi ha appena creato il protocollo, e resta riservato per te per 15 minuti.",
+   "note": "Pagamento unico, {payment}. Accesso immediato sul tuo telefono.",
+   "timerLabel": "Il tuo prezzo di {price} resta riservato per {mmss}",
+   "afterTitle": "Inizia oggi i tuoi 7 giorni con il Protocollo Pancia delle 18",
+   "afterPrice": "{struck}",
+   "afterNote": "Pagamento unico, {payment}. Accesso immediato sul tuo telefono."
+  },
+  "guarantee": {
+   "title": "Garanzia di 30 giorni",
+   "text": "Fai tutti i 7 giorni e hai ancora tempo in abbondanza per decidere. Se pensi che non ne sia valsa la pena, ti restituiamo tutti i tuoi soldi, e il materiale resta comunque tuo. Il rischio è tutto nostro.",
+   "imageUrl": "assets/msc-selo-30-dias.webp"
+  },
+  "authority": {
+   "title": "Chi ha creato il tuo protocollo",
+   "proofs": [
+    {
+     "imageUrl": "assets/msc-prova-globo.webp",
+     "caption": "Intervistata da TV Globo (Brasile)"
+    },
+    {
+     "imageUrl": "assets/msc-prova-anamaria.webp",
+     "caption": "Intervistata da Ana Maria Braga (Brasile)"
+    },
+    {
+     "imageUrl": "assets/msc-prova-artistas.webp",
+     "caption": "Ha curato l'alimentazione di Heloísa Périssé (attrice brasiliana)"
+    },
+    {
+     "imageUrl": "assets/msc-prova-g1.webp",
+     "caption": "Esperta su G1 (Brasile)"
+    }
+   ],
+   "imageUrl": "assets/msc-bio-monica-horizontal.webp",
+   "imageAlt": "Dott.ssa Mônica Dalmacio, master e dottorato (PhD)"
+  },
+  "accessBox": {
+   "title": "Tutto in un'app, nel palmo della tua mano",
+   "body": "Appena il pagamento viene approvato, l'**accesso è immediato**. Funziona su iPhone e Android: salvi il collegamento sulla schermata del telefono e lo apri come qualsiasi app."
+  },
+  "ciencia": {
+   "label": "Le azioni del protocollo si basano su studi di:",
+   "items": [
+    {
+     "name": "Weill Cornell Medicine",
+     "logoUrl": "assets/msc-logo-weill-cornell.webp"
+    },
+    {
+     "name": "Università di Chicago",
+     "logoUrl": "assets/msc-logo-uchicago.webp"
+    },
+    {
+     "name": "Virginia Tech",
+     "logoUrl": "assets/msc-logo-virginia-tech.webp"
+    }
+   ]
+  },
+  "secureLine": "Pagamento sicuro al 100%",
+  "buyVideo": {
+   "label": "Guarda quanto è semplice acquistare e accedere",
+   "videoUrl": "assets/msc-passo-a-passo-compra.mp4",
+   "posterUrl": "assets/msc-passo-a-passo-compra-poster.webp"
+  },
+  "audience": {
+   "title": "Il Protocollo Pancia delle 18 fa per te se:",
+   "items": [
+    "Hai smesso con le iniezioni dimagranti, o pensi di smettere, e hai paura che il peso torni",
+    "Hai fame fuori orario ed è lei a decidere per te nel tardo pomeriggio",
+    "Hai iniziato troppe diete e non vuoi un'altra lista di divieti",
+    "Vuoi un passo dopo passo scritto, e non un'altra cosa da decidere da sola",
+    "Vuoi dimagrire senza palestra e senza fare la fame"
+   ]
+  },
+  "compare": {
+   "heading": "Non devi ricominciare di nuovo lunedì",
+   "leftTitle": "Le solite diete",
+   "left": [
+    "Dieta comune, solo per chiudere la bocca",
+    "Decidi tutto da sola, pasto dopo pasto",
+    "1 giorno di sgarro rovina tutta la settimana",
+    "Perdi muscolo insieme al grasso, e il peso torna"
+   ],
+   "rightTitle": "Protocollo 7 giorni",
+   "right": [
+    "Supporto quotidiano, passo dopo passo, nell'app",
+    "Pasti personalizzati per te",
+    "Monitoraggio dei progressi: il giorno saltato non cancella gli altri 6",
+    "Piatto nell'ordine giusto: 37% in meno di picco di zuccheri dopo aver mangiato"
+   ],
+   "leftImageUrl": "assets/msc-antes.webp",
+   "rightImageUrl": "assets/msc-depois.webp",
+   "disclaimer": "Immagini illustrative."
+  },
+  "faqTitle": "Domande frequenti",
+  "faq": [
+   {
+    "q": "Perché costa così poco?",
+    "a": "Perché questo prezzo è per chi ha appena creato il protocollo. Il prezzo normale è {struck}, e resta a {price} per 15 minuti, finché il tuo protocollo è ancora aperto."
+   },
+   {
+    "q": "Sto ancora facendo le iniezioni dimagranti. Posso farlo?",
+    "a": "Sì, ed è un buon momento. Il protocollo non ha restrizioni pesanti né lunghi intervalli senza mangiare: ci sono proteine, ordine del piatto e orari. È pensato per adattarsi alla tua routine di oggi e per allenare già la parte che l'iniezione fa per te, quando deciderai di smettere."
+   },
+   {
+    "q": "Farò la fame?",
+    "a": "No. Ci sono colazione, pranzo, merenda e cena, tutti i giorni, già scritti. Cambia l'ordine in cui il cibo entra e l'orario in cui entra, non il numero dei pasti."
+   },
+   {
+    "q": "Devo comprare integratori?",
+    "a": "No. Oltre al cibo del supermercato, servono 5 cose da dispensa, e probabilmente ne hai già la maggior parte in casa."
+   },
+   {
+    "q": "Dove lo ricevo?",
+    "a": "Nell'app, nello stesso minuto in cui il pagamento viene approvato. L'accesso arriva all'e-mail che mi hai dato, con il link per entrare senza creare una password. Il giorno 1 sarà già aperto."
+   },
+   {
+    "q": "È normale che la bilancia scenda in fretta nei primi giorni?",
+    "a": "I primi chili di qualsiasi protocollo di 7 giorni sono in buona parte acqua e gonfiore, non solo grasso. Ecco perché il limite è fino a 5 kg e non un numero fisso, ed ecco perché ciò che mantiene il risultato è quello che viene dopo i 7 giorni. Chi lo fa e si ferma al giorno 8 vede tornare una parte. È giusto che tu lo sappia prima di acquistare."
+   },
+   {
+    "q": "E se salto un giorno?",
+    "a": "Segni come è andata e vai avanti. Il protocollo conta la costanza, non la perfezione. Nessun giorno saltato cancella quello che hanno fatto gli altri 6."
+   },
+   {
+    "q": "E se non mi piace?",
+    "a": "Hai 30 giorni di garanzia. Basta rispondere all'e-mail del primo giorno dicendo che vuoi il rimborso, e ti restituiamo tutto quello che hai pagato. Senza moduli e senza domande difficili."
+   },
+   {
+    "q": "Il pagamento è sicuro?",
+    "a": "Il pagamento viene elaborato in modo sicuro, {payment}. Noi non vediamo e non conserviamo il numero della tua carta."
+   }
+  ],
+  "band": "GUARDA IL PRIMA E DOPO DELLE ALLIEVE DI MÔNICA",
+  "beforeAfters": [
+   "assets/msc-mon-ad-17.webp",
+   "assets/msc-mon-ad-14.webp",
+   "assets/msc-mon-ad-10.webp",
+   "assets/msc-mon-ad-16.webp",
+   "assets/msc-mon-ad-12.webp"
+  ],
+  "beforeAfterCaption": "Allieve di Mônica · I risultati variano da persona a persona.",
+  "testimonialsTitle": "E cosa hanno scritto:",
+  "testimonials": [
+   {
+    "name": "Katia, SP (Brasile)",
+    "stars": 4,
+    "imageUrl": "assets/katia.webp",
+    "text": "Volevo scrivere qui solo per ringraziare per il risultato. Grazie mille!!! Dopo aver provato un sacco di cose, finalmente ho trovato qualcosa che sono riuscita a fare."
+   },
+   {
+    "name": "Taty, RJ (Brasile)",
+    "stars": 4,
+    "imageUrl": "assets/taty.webp",
+    "text": "Finalmente ho ottenuto quello che volevo. Grazie per questo regalo. In così poco tempo sono riuscita a perdere quasi 3 kg. Grazie mille."
+   },
+   {
+    "name": "Raphaela, SP (Brasile)",
+    "stars": 4,
+    "imageUrl": "assets/raphaela.webp",
+    "text": "Non ci credo che sono riuscita a perdere 4 kg e mezzo in una sola settimana. Questo protocollo funziona davvero. Grazie mille, dottoressa Mônica."
+   },
+   {
+    "name": "Claudia, MG (Brasile)",
+    "stars": 5,
+    "imageUrl": "assets/claudia.webp",
+    "text": "Wow, sono così felice! Non avrei mai immaginato di riuscire a perdere così tanto peso in così poco tempo. Grazie mille a tutto il team!"
+   },
+   {
+    "name": "E. Teixeira, paziente di Mônica (Brasile)",
+    "text": "Avevo già cercato innumerevoli professionisti e, quando ho trovato Monica, è stata molto più di una semplice nutrizionista. Con tutta la cura e la pazienza del mondo, ha trovato il punto cieco che bloccava il mio dimagrimento, l'ha corretto, e sono riuscita a raggiungere la mia versione migliore senza alcuna sofferenza. Grazie, Monica!",
+    "stars": 0,
+    "imageUrl": "assets/e-teixeira.webp"
+   }
+  ],
+  "closeTitle": "Allora inizia oggi.",
+  "closeText": "Senza iniezioni, senza fare la fame e senza mettere piede in palestra.",
+  "trust": [
+   "Accesso immediato",
+   "Materiali di supporto",
+   "Garanzia di 30 giorni"
+  ],
+  "cta": "VOGLIO IL MIO PROTOCOLLO →"
+ }
+}

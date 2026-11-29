@@ -1,0 +1,74 @@
+{
+ "htmlLang": "pt-PT",
+ "title": "Protocolo Barriga das 18h",
+ "description": "O seu protocolo de 7 dias: o passo a passo de cada dia, a ementa e as substituições.",
+ "settings": {
+  "price": "7,99 €",
+  "priceValue": 7.99,
+  "currency": "EUR",
+  "struck": "",
+  "discount": "",
+  "payment": "com cartão",
+  "hideBuyVideo": true,
+  "checkoutUrl": "",
+  "checkoutUrlAfter": "",
+  "pixelId": "",
+  "leadWebhook": "",
+  "privacyUrl": "",
+  "dashboardUrl": ""
+ },
+ "ui": {
+  "friend": "Olá",
+  "back": "Voltar",
+  "continue": "CONTINUAR",
+  "pickOne": "Escolha pelo menos uma opção.",
+  "day": "Dia",
+  "level": "Nível",
+  "consent": "Ao continuar, aceita receber o seu resultado e comunicações sobre o protocolo por e-mail e WhatsApp. Pode cancelar quando quiser.",
+  "privacy": "Política de privacidade",
+  "noCheckout": "O link de pagamento ainda não foi configurado.",
+  "translatedNote": "",
+  "fields": {
+   "name": {
+    "label": "O seu nome",
+    "type": "text",
+    "autocomplete": "given-name",
+    "placeholder": "Escreva o seu nome",
+    "error": "Escreva o seu nome.",
+    "max": 40
+   },
+   "age": {
+    "label": "A sua idade",
+    "type": "number",
+    "inputmode": "numeric",
+    "placeholder": "Ex.: 42",
+    "error": "Escreva a sua idade, em anos."
+   },
+   "email": {
+    "label": "O seu e-mail",
+    "type": "email",
+    "inputmode": "email",
+    "autocomplete": "email",
+    "placeholder": "nome@exemplo.pt",
+    "error": "Escreva um e-mail válido."
+   },
+   "whatsapp": {
+    "label": "O seu WhatsApp",
+    "type": "tel",
+    "inputmode": "tel",
+    "autocomplete": "tel",
+    "placeholder": "+351 912 345 678",
+    "error": "Escreva um número válido."
+   }
+  }
+ },
+ "overrides": {
+  "steps.@body_areas.imageUrl": "assets/msc-q-regioes-pt.jpg",
+  "steps.@body_areas.options.4.label": "Baixo-ventre",
+  "steps.@body_areas.options.5.label": "Culote",
+  "steps.@body_areas.options.6.label": "Flanco",
+  "precheckout.price.reason": "É o preço do protocolo completo, com a aplicação, a ementa, a lista de substituições e o bónus incluídos.",
+  "precheckout.faq.0.q": "Porque é que é tão acessível?",
+  "precheckout.faq.0.a": "Porque é um protocolo digital de 7 dias, entregue numa aplicação no seu telemóvel, sem consultas presenciais nem material físico. Por isso tem o protocolo completo por {price}."
+ }
+}

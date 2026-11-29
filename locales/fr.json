@@ -1,0 +1,25 @@
+{
+ "htmlLang": "fr",
+ "title": "Protocole Ventre de 18h",
+ "description": "Votre protocole de 7 jours : le pas-à-pas de chaque jour, le menu et les substitutions.",
+ "settings": {
+  "price": "7,99 €", "priceValue": 7.99, "currency": "EUR",
+  "struck": "27,99 €", "discount": "20 € de réduction",
+  "payment": "par carte bancaire", "hideBuyVideo": true,
+  "checkoutUrl": "", "checkoutUrlAfter": "", "pixelId": "", "leadWebhook": "", "privacyUrl": "", "dashboardUrl": ""
+ },
+ "ui": {
+  "friend": "Bonjour", "back": "Retour", "continue": "CONTINUER", "pickOne": "Choisissez au moins une option.",
+  "day": "Jour", "level": "Niveau",
+  "consent": "En continuant, vous acceptez de recevoir votre résultat et des communications sur le protocole par e-mail et WhatsApp. Vous pouvez vous désinscrire à tout moment.",
+  "privacy": "Politique de confidentialité",
+  "noCheckout": "Le lien de paiement n'est pas encore configuré.",
+  "translatedNote": "Témoignage original en portugais (Brésil), traduit.",
+  "fields": {
+   "name": { "label": "Votre prénom", "type": "text", "autocomplete": "given-name", "placeholder": "Écrivez votre prénom", "error": "Écrivez votre prénom.", "max": 40 },
+   "age": { "label": "Votre âge", "type": "number", "inputmode": "numeric", "placeholder": "Ex. : 42", "error": "Écrivez votre âge, en années." },
+   "email": { "label": "Votre e-mail", "type": "email", "inputmode": "email", "autocomplete": "email", "placeholder": "prenom@exemple.fr", "error": "Écrivez un e-mail valide." },
+   "whatsapp": { "label": "Votre WhatsApp", "type": "tel", "inputmode": "tel", "autocomplete": "tel", "placeholder": "+33 6 12 34 56 78", "error": "Écrivez un numéro valide." }
+  }
+ }
+}
