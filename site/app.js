@@ -21,7 +21,20 @@
   function md(s) { return esc(fill(s)).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>'); }
   function h(html) { app.innerHTML = html; window.scrollTo(0, 0); }
   function track(ev, params) { try { if (window.fbq) window.fbq('track', ev, params || {}); } catch (e) {} }
-  function stepEvent(name) { try { if (window.__dash) window.__dash('secao', name); } catch (e) {} }
+  function dvid() {
+    try { var v = localStorage.getItem('_dvid'); if (!v) { v = Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem('_dvid', v); } return v; }
+    catch (e) { return 'anon'; }
+  }
+  function dash(type, data) {
+    try {
+      if (!S.dashboardUrl) return;
+      var body = JSON.stringify(Object.assign({ v: dvid(), loc: S.locale, type: type }, data || {}));
+      var url = S.dashboardUrl.replace(/\/$/, '') + '/api/collect';
+      if (navigator.sendBeacon) navigator.sendBeacon(url, body);
+      else fetch(url, { method: 'POST', body: body, keepalive: true, mode: 'no-cors' });
+    } catch (e) {}
+  }
+  function stepEvent(name) { dash('step', { step: name }); }
 
   function visible(step) {
     if (!step.showIf) return true;
@@ -169,6 +182,7 @@
   function renderResult() {
     var r = C.result, lv = level();
     track('ViewContent', { content_name: 'resultado', level: lv.number });
+    dash('result', { level: lv.number });
     stepEvent('90|resultado');
     var scale = C.levels.map(function (l) {
       return '<div class="lvl' + (l.number === lv.number ? ' on' : '') + '" style="--c:' + l.color + '"><b>' + l.number + '</b><span>' + esc(l.name) + '</span></div>';
@@ -247,6 +261,7 @@
 
   function buy() {
     track('InitiateCheckout', { currency: S.currency, value: S.priceValue });
+    dash('checkout', { level: level().number });
     var url = S.checkoutUrl;
     if (!url) { alert(UI.noCheckout); return; }
     try {
@@ -286,7 +301,7 @@
   app.addEventListener('click', function (ev) {
     var t = ev.target.closest('button');
     if (!t) return;
-    if (t.hasAttribute('data-start')) { state = { screen: 'steps', idx: 0, answers: {}, multi: {}, data: {} }; track('StartQuiz'); save(); return render(); }
+    if (t.hasAttribute('data-start')) { state = { screen: 'steps', idx: 0, answers: {}, multi: {}, data: {} }; track('StartQuiz'); dash('start', {}); save(); return render(); }
     if (t.hasAttribute('data-back')) return back();
     var st = steps()[state.idx];
     if (t.hasAttribute('data-choice')) {
@@ -315,6 +330,7 @@
       if (!ok) return;
       if (state.data.email) {
         track('Lead');
+        dash('lead', { name: state.data.name, email: state.data.email, whatsapp: state.data.whatsapp });
         if (S.leadWebhook) { try { fetch(S.leadWebhook, { method: 'POST', mode: 'no-cors', keepalive: true, body: JSON.stringify({ locale: S.locale, name: state.data.name, email: state.data.email, whatsapp: state.data.whatsapp, answers: state.answers }) }); } catch (e) {} }
       }
       return next();
@@ -324,5 +340,6 @@
     if (t.hasAttribute('data-next')) return next();
   });
 
+  dash('pageview', {});
   render();
 })();
