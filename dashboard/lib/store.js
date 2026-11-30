@@ -87,3 +87,24 @@ export async function readAll({ maxEvents = 8000 } = {}) {
   const sales = saleNames.map(parseSale).filter(Boolean);
   return { events, sales };
 }
+
+// Documentos simples (JSON) no mesmo armazenamento — ex.: gasto digitado à mão.
+export async function writeDoc(name, obj) {
+  const body = JSON.stringify(obj);
+  if (hasBlob()) { await put(name, body, { access: 'public', addRandomSuffix: false, token: TOKEN, contentType: 'application/json', cacheControlMaxAge: 0 }); return; }
+  const fs = await import('node:fs'); const path = await import('node:path');
+  const f = path.join(process.cwd(), '.data', name);
+  fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, body);
+}
+export async function readDoc(prefix) {
+  if (hasBlob()) {
+    try {
+      const r = await list({ prefix, limit: 1, token: TOKEN });
+      const bb = r.blobs[0]; if (!bb) return null;
+      const res = await fetch(bb.url + '?t=' + Date.now()); if (!res.ok) return null;
+      return await res.json();
+    } catch { return null; }
+  }
+  const fs = await import('node:fs'); const path = await import('node:path');
+  try { return JSON.parse(fs.readFileSync(path.join(process.cwd(), '.data', prefix + '.json'), 'utf8')); } catch { return null; }
+}
