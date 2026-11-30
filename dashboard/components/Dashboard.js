@@ -2,29 +2,20 @@
 import { useEffect, useRef, useState } from 'react';
 import CopyField from './CopyField.js';
 
-const AD_PARAMS = '?utm_source=facebook&utm_campaign={{campaign.name}}&utm_medium={{adset.name}}&utm_content={{ad.name}}';
-const AD_LINKS = [
-  { flag: '🇵🇹', name: 'Portugal', url: 'https://protocolo-barriga-pt.vercel.app/' + AD_PARAMS },
-  { flag: '🇮🇹', name: 'Itália', url: 'https://protocolo-barriga-it.vercel.app/' + AD_PARAMS },
-  { flag: '🇫🇷', name: 'França', url: 'https://protocolo-barriga-fr.vercel.app/' + AD_PARAMS },
-];
-
 const COUNTRIES = [
   { loc: 'pt-PT', flag: '🇵🇹', name: 'Portugal', color: '#34c759' },
   { loc: 'it', flag: '🇮🇹', name: 'Itália', color: '#5ac8fa' },
   { loc: 'fr', flag: '🇫🇷', name: 'França', color: '#ff9f0a' },
 ];
 const STAGES = [
-  ['Visitantes', 'visitors'],
-  ['Começaram', 'started'],
-  ['Metade do quiz', 'half'],
-  ['Deixou e-mail', 'leads'],
-  ['Viu o resultado', 'result'],
-  ['Viu a oferta', 'offer'],
-  ['Clicou checkout', 'checkout'],
-  ['Comprou', 'sales'],
+  ['Visitantes', 'visitors'], ['Começaram', 'started'], ['Metade do quiz', 'half'],
+  ['Deixou e-mail', 'leads'], ['Viu o resultado', 'result'], ['Viu a oferta', 'offer'],
+  ['Clicou checkout', 'checkout'], ['Comprou', 'sales'],
 ];
-const PT_COLOR = { visit: '#6b7a90', lead: '#4a9eff', checkout: '#ff9f0a', sale: '#2fe08a' };
+const PT_COLOR = { visit: '#7b8aa0', lead: '#4a9eff', checkout: '#ff9f0a', sale: '#2fe08a' };
+const TABS = [['geral', 'Visão geral'], ['paises', 'Países'], ['criativos', 'Criativos'], ['funil', 'Funil'], ['dicas', 'Recomendações']];
+const AD_PARAMS = '?utm_source=facebook&utm_campaign={{campaign.name}}&utm_medium={{adset.name}}&utm_content={{ad.name}}';
+const AD_LINKS = COUNTRIES.map((c) => ({ ...c, url: `https://protocolo-barriga-${c.loc === 'pt-PT' ? 'pt' : c.loc}.vercel.app/${AD_PARAMS}` }));
 
 function loadGlobe() {
   return new Promise((resolve) => {
@@ -36,17 +27,26 @@ function loadGlobe() {
     document.head.appendChild(s);
   });
 }
-
-function fmt(n) { return Number(n || 0).toLocaleString('pt-PT'); }
+const fmt = (n) => Number(n || 0).toLocaleString('pt-PT');
+const pct = (a, b) => (b ? `${Math.round((Number(a || 0) / b) * 100)}%` : '—');
+const flag = (loc) => { const c = COUNTRIES.find((x) => x.loc === loc); return c ? `${c.flag} ${c.name}` : (loc || '—'); };
+const when = (ts) => { if (!ts) return '—'; try { return new Date(ts).toLocaleString('pt-PT', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }); } catch { return '—'; } };
 
 export default function Dashboard() {
   const [data, setData] = useState(null);
   const [err, setErr] = useState(false);
+  const [tab, setTab] = useState('geral');
   const globeEl = useRef(null);
   const worldRef = useRef(null);
   const dataRef = useRef(null);
 
-  // busca periódica
+  useEffect(() => {
+    const fromHash = () => { const h = (location.hash || '').replace('#', ''); if (TABS.some((t) => t[0] === h)) setTab(h); };
+    fromHash();
+    window.addEventListener('hashchange', fromHash);
+    return () => window.removeEventListener('hashchange', fromHash);
+  }, []);
+
   useEffect(() => {
     let alive = true;
     const pull = async () => {
@@ -55,8 +55,7 @@ export default function Dashboard() {
         if (!r.ok) throw new Error();
         const j = await r.json();
         if (!alive) return;
-        dataRef.current = j; setData(j); setErr(false);
-        paint(j);
+        dataRef.current = j; setData(j); setErr(false); paint(j);
       } catch { if (alive) setErr(true); }
     };
     pull();
@@ -64,23 +63,23 @@ export default function Dashboard() {
     return () => { alive = false; clearInterval(t); };
   }, []);
 
-  // inicializa o globo
   useEffect(() => {
     let disposed = false;
     loadGlobe().then((Globe) => {
       if (disposed || !Globe || !globeEl.current || worldRef.current) return;
       const el = globeEl.current;
       const world = Globe()(el)
-        .globeImageUrl('//unpkg.com/three-globe/example/img/earth-night.jpg')
+        .globeImageUrl('//unpkg.com/three-globe/example/img/earth-blue-marble.jpg')
+        .bumpImageUrl('//unpkg.com/three-globe/example/img/earth-topology.png')
         .backgroundColor('rgba(0,0,0,0)')
-        .showAtmosphere(true).atmosphereColor('#3a6ea5').atmosphereAltitude(0.18)
-        .pointLat('lat').pointLng('lon').pointAltitude('alt').pointRadius('r').pointColor('color').pointsMerge(false)
+        .showAtmosphere(true).atmosphereColor('#8fb6ff').atmosphereAltitude(0.24)
+        .pointLat('lat').pointLng('lon').pointAltitude('alt').pointRadius('r').pointColor('color')
         .ringLat('lat').ringLng('lon').ringColor(() => (t) => `rgba(47,224,138,${1 - t})`)
-        .ringMaxRadius(5).ringPropagationSpeed(1.6).ringRepeatPeriod(900);
-      const size = () => { world.width(el.clientWidth).height(el.clientHeight); };
+        .ringMaxRadius(6).ringPropagationSpeed(1.8).ringRepeatPeriod(800);
+      const size = () => world.width(el.clientWidth).height(el.clientHeight);
       size();
       world.controls().autoRotate = true;
-      world.controls().autoRotateSpeed = 0.55;
+      world.controls().autoRotateSpeed = 0.5;
       world.pointOfView({ lat: 44, lng: 6, altitude: 2.1 }, 0);
       worldRef.current = world;
       window.addEventListener('resize', size);
@@ -89,6 +88,8 @@ export default function Dashboard() {
     return () => { disposed = true; };
   }, []);
 
+  useEffect(() => { if (tab === 'geral' && worldRef.current && globeEl.current) { const el = globeEl.current; setTimeout(() => worldRef.current.width(el.clientWidth).height(el.clientHeight), 50); } }, [tab]);
+
   function paint(j) {
     const world = worldRef.current;
     if (!world || !j) return;
@@ -96,88 +97,227 @@ export default function Dashboard() {
     for (const p of j.globe.visitors) pts.push({ ...p, color: PT_COLOR.visit, alt: 0.01, r: 0.18 });
     for (const p of j.globe.leads) pts.push({ ...p, color: PT_COLOR.lead, alt: 0.02, r: 0.28 });
     for (const p of j.globe.checkouts) pts.push({ ...p, color: PT_COLOR.checkout, alt: 0.04, r: 0.34 });
-    for (const p of j.globe.sales) pts.push({ ...p, color: PT_COLOR.sale, alt: 0.08, r: 0.5 });
+    for (const p of j.globe.sales) pts.push({ ...p, color: PT_COLOR.sale, alt: 0.09, r: 0.55 });
     world.pointsData(pts);
     world.ringsData(j.globe.sales.map((p) => ({ lat: p.lat, lon: p.lon })));
   }
 
-  if (err && !data) return <div className="banner">A ligar ao servidor de dados… Se continuar, recarregue a página daqui a instantes.</div>;
-  const t = data?.totals || { visitors: 0, leads: 0, checkout: 0, sales: 0, revenue: 0 };
+  if (err && !data) return <div className="banner">A ligar ao servidor de dados… recarregue daqui a instantes.</div>;
+  const t = data?.totals || { visitors: 0, started: 0, half: 0, leads: 0, result: 0, offer: 0, checkout: 0, sales: 0, revenue: 0 };
 
   return (
     <>
-      <section className="kpis">
-        <div className="kpi"><div className="kicon" style={{ background: 'rgba(107,122,144,.18)' }}>👁️</div><div className="kbody"><div className="label">Visitantes</div><div className="value">{fmt(t.visitors)}</div><div className="sub">3 países</div></div></div>
-        <div className="kpi"><div className="kicon" style={{ background: 'rgba(74,158,255,.18)' }}>✉️</div><div className="kbody"><div className="label">Deixaram e-mail</div><div className="value">{fmt(t.leads)}</div><div className="sub">{pct(t.leads, t.visitors)} dos visitantes</div></div></div>
-        <div className="kpi"><div className="kicon" style={{ background: 'rgba(255,159,10,.18)' }}>🛒</div><div className="kbody"><div className="label">Checkout</div><div className="value">{fmt(t.checkout)}</div><div className="sub">{pct(t.checkout, t.visitors)} dos visitantes</div></div></div>
-        <div className="kpi"><div className="kicon" style={{ background: 'rgba(47,224,138,.18)' }}>💶</div><div className="kbody"><div className="label">Compras</div><div className="value">{fmt(t.sales)}</div><div className="sub">{fmt(t.revenue)} € em vendas</div></div></div>
-        <div className="kpi"><div className="kicon" style={{ background: 'rgba(47,224,138,.18)' }}>📈</div><div className="kbody"><div className="label">Conversão</div><div className="value">{pct(t.sales, t.visitors)}</div><div className="sub">visita → venda</div></div></div>
-      </section>
+      <nav className="tabs">
+        {TABS.map(([id, label]) => (
+          <a key={id} href={`#${id}`} className={tab === id ? 'on' : ''} onClick={() => setTab(id)}>{label}</a>
+        ))}
+      </nav>
 
-      <div className="section-head"><h2 style={{ margin: 0 }}>Mapa ao vivo</h2><span className="muted" style={{ fontSize: 12 }}>cada ponto é uma pessoa · anéis verdes = vendas</span></div>
-      <div className="globe-card">
-        <div id="globe" ref={globeEl} />
-        <div className="legend">
-          <span><i style={{ background: PT_COLOR.visit }} />Visita</span>
-          <span><i style={{ background: PT_COLOR.lead }} />E-mail deixado</span>
-          <span><i style={{ background: PT_COLOR.checkout }} />Checkout</span>
-          <span><i style={{ background: PT_COLOR.sale }} />Venda</span>
+      {/* ---------- VISÃO GERAL ---------- */}
+      <div hidden={tab !== 'geral'}>
+        <section className="kpis">
+          <Kpi icon="👁️" bg="rgba(123,138,160,.18)" label="Visitantes" value={fmt(t.visitors)} sub="3 países" />
+          <Kpi icon="✉️" bg="rgba(74,158,255,.18)" label="Deixaram e-mail" value={fmt(t.leads)} sub={`${pct(t.leads, t.visitors)} dos visitantes`} />
+          <Kpi icon="🛒" bg="rgba(255,159,10,.18)" label="Checkout" value={fmt(t.checkout)} sub={`${pct(t.checkout, t.visitors)} dos visitantes`} />
+          <Kpi icon="📈" bg="rgba(47,224,138,.18)" label="Conversão" value={pct(t.sales, t.visitors)} sub="visita → venda" />
+        </section>
+
+        <div className="section-head"><h2 style={{ margin: 0 }}>Mapa ao vivo</h2><span className="muted" style={{ fontSize: 12 }}>cada ponto é uma pessoa · anéis verdes = vendas</span></div>
+        <div className="globe-wrap">
+          <div className="globe-card"><div id="globe" ref={globeEl} />
+            <div className="legend">
+              <span><i style={{ background: PT_COLOR.visit }} />Visita</span>
+              <span><i style={{ background: PT_COLOR.lead }} />E-mail</span>
+              <span><i style={{ background: PT_COLOR.checkout }} />Checkout</span>
+              <span><i style={{ background: PT_COLOR.sale }} />Venda</span>
+            </div>
+          </div>
+          <SalesTicker sales={t.sales} revenue={t.revenue} />
+        </div>
+
+        <h2>Evolução (14 dias)</h2>
+        <div className="card"><Trend daily={data?.daily || []} /></div>
+
+        <h2>O que fazer agora</h2>
+        <Recs data={data} limit={3} />
+      </div>
+
+      {/* ---------- PAÍSES ---------- */}
+      <div hidden={tab !== 'paises'}>
+        <div className="grid3" style={{ marginTop: 16 }}>
+          {COUNTRIES.map((c) => {
+            const d = data?.perLoc?.[c.loc] || {};
+            const max = Math.max(1, d.visitors || 0);
+            return (
+              <div className="country" key={c.loc}>
+                <div className="top">
+                  <h3><span className="accent" style={{ background: c.color }} />{c.flag} {c.name}</h3>
+                  <div className="big">{fmt(d.sales)} <small>vendas</small></div>
+                </div>
+                <div className="cstat"><span>Conversão visita→venda</span><b>{pct(d.sales, d.visitors)}</b></div>
+                <div className="funnel">
+                  {STAGES.map(([label, key]) => (
+                    <div className="frow" key={key}>
+                      <span className="muted">{label}</span>
+                      <div className="ftrack"><div className="ffill" style={{ width: `${Math.max(2, ((d[key] || 0) / max) * 100)}%`, background: c.color, opacity: key === 'sales' ? 1 : 0.75 }} /></div>
+                      <span className="fv"><b>{fmt(d[key])}</b> {key !== 'visitors' ? pct(d[key], d.visitors) : ''}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
 
-      <h2>Por país</h2>
-      <div className="grid3">
-        {COUNTRIES.map((c) => {
-          const d = data?.perLoc?.[c.loc] || {};
-          const max = Math.max(1, d.visitors || 0);
-          return (
-            <div className="country" key={c.loc}>
-              <div className="top">
-                <h3><span className="accent" style={{ background: c.color }} />{c.flag} {c.name}</h3>
-                <div className="big">{fmt(d.sales)} <small>vendas</small></div>
-              </div>
-              <div className="funnel">
-                {STAGES.map(([label, key]) => (
-                  <div className="frow" key={key}>
-                    <span className="muted">{label}</span>
-                    <div className="ftrack"><div className="ffill" style={{ width: `${Math.max(2, ((d[key] || 0) / max) * 100)}%`, background: c.color, opacity: key === 'sales' ? 1 : 0.75 }} /></div>
-                    <span className="fv"><b>{fmt(d[key])}</b> {key !== 'visitors' ? pct(d[key], d.visitors) : ''}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          );
-        })}
+      {/* ---------- CRIATIVOS ---------- */}
+      <div hidden={tab !== 'criativos'}>
+        <h2>Por anúncio (criativo)</h2>
+        <p className="muted" style={{ marginTop: -4, fontSize: 12 }}>Vem do <code>utm_content</code> do link. Mostra qual criativo traz mais visita, e-mail e checkout.</p>
+        <Table rows={data?.creatives} empty="Ainda sem dados de anúncios — use os links de baixo nos seus anúncios." cols={[['Criativo', (r) => r.key], ['Visitantes', (r) => fmt(r.visitors)], ['E-mails', (r) => fmt(r.leads)], ['Taxa e-mail', (r) => pct(r.leads, r.visitors)], ['Checkout', (r) => fmt(r.checkouts)]]} />
+        <h2>Por campanha</h2>
+        <Table rows={data?.campaigns} empty="Ainda sem dados de campanha." cols={[['Campanha', (r) => r.key], ['Visitantes', (r) => fmt(r.visitors)], ['E-mails', (r) => fmt(r.leads)], ['Checkout', (r) => fmt(r.checkouts)]]} />
+
+        <div className="section-head"><h2 style={{ margin: 0 }}>🔗 Links para os anúncios</h2></div>
+        <p className="muted" style={{ marginTop: -4, fontSize: 13 }}>Cole no campo <b>URL do site</b> do anúncio no Facebook. Ele troca sozinho o nome da campanha e do criativo, e eles aparecem nas tabelas acima.</p>
+        <div className="adlinks">
+          {AD_LINKS.map((a) => (<div className="adlink" key={a.loc}><div className="adlink-name">{a.flag} {a.name}</div><CopyField value={a.url} /></div>))}
+        </div>
       </div>
 
-      <h2>Por anúncio (criativo)</h2>
-      <p className="muted" style={{ marginTop: -4, fontSize: 12 }}>Vem do <code>utm_content</code> do link do anúncio. Mostra qual criativo traz mais visita, e-mail e checkout.</p>
-      <Table rows={data?.creatives} empty="Ainda sem dados de anúncios — adicione os UTM nos links (veja abaixo)." cols={[['Criativo', (r) => r.key], ['Visitantes', (r) => fmt(r.visitors)], ['E-mails', (r) => fmt(r.leads)], ['Checkout', (r) => fmt(r.checkouts)]]} />
-
-      <h2>Por campanha</h2>
-      <Table rows={data?.campaigns} empty="Ainda sem dados de campanha." cols={[['Campanha', (r) => r.key], ['Visitantes', (r) => fmt(r.visitors)], ['E-mails', (r) => fmt(r.leads)], ['Checkout', (r) => fmt(r.checkouts)]]} />
-
-      <h2>Últimas vendas</h2>
-      <Table rows={data?.recentSales} empty="Ainda sem vendas registadas." cols={[['País', (r) => flag(r.loc)], ['Valor', (r) => `${fmt(r.value)} €`], ['Local', (r) => r.country || '—'], ['Quando', (r) => when(r.ts)]]} />
-
-      <h2>Últimos que deixaram e-mail</h2>
-      <p className="muted" style={{ marginTop: -4, fontSize: 12 }}>Os e-mails em si não ficam guardados aqui — eles vão direto para o seu CRM/planilha (variável <code>LEAD_WEBHOOK</code> no quiz).</p>
-      <Table rows={data?.recentLeads} empty="Ainda sem e-mails deixados." cols={[['País', (r) => flag(r.loc)], ['Local', (r) => r.country || '—'], ['Quando', (r) => when(r.ts)]]} />
-
-      <div className="section-head"><h2 style={{ margin: 0 }}>🔗 Links para os anúncios</h2></div>
-      <p className="muted" style={{ marginTop: -4, fontSize: 13 }}>Cole no campo <b>URL do site</b> ao criar o anúncio no Facebook. O Facebook troca sozinho o <code>{'{{campaign.name}}'}</code> e o <code>{'{{ad.name}}'}</code> pelos nomes reais — e aí o criativo aparece nas tabelas acima.</p>
-      <div className="adlinks">
-        {AD_LINKS.map((a) => (
-          <div className="adlink" key={a.name}>
-            <div className="adlink-name">{a.flag} {a.name}</div>
-            <CopyField value={a.url} />
-          </div>
-        ))}
+      {/* ---------- FUNIL ---------- */}
+      <div hidden={tab !== 'funil'}>
+        <h2>Onde as pessoas desistem</h2>
+        <p className="muted" style={{ marginTop: -4, fontSize: 12 }}>% de quem começou o quiz e chegou a cada parte. A maior queda é onde melhorar.</p>
+        <div className="grid3" style={{ marginTop: 8 }}>
+          {COUNTRIES.map((c) => <StepDrop key={c.loc} c={c} rows={data?.dropByLoc?.[c.loc] || []} />)}
+        </div>
       </div>
 
-      <p className="muted" style={{ marginTop: 20, fontSize: 12 }}>Atualiza sozinho a cada 30 s. {data ? `Última atualização: ${when(data.updatedAt)}.` : ''}</p>
+      {/* ---------- RECOMENDAÇÕES ---------- */}
+      <div hidden={tab !== 'dicas'}>
+        <h2>Recomendações para escalar</h2>
+        <Recs data={data} limit={20} />
+      </div>
+
+      <p className="muted" style={{ marginTop: 22, fontSize: 12 }}>Atualiza sozinho a cada 30 s. {data ? `Última atualização: ${when(data.updatedAt)}.` : ''}</p>
     </>
   );
+}
+
+function Kpi({ icon, bg, label, value, sub }) {
+  return <div className="kpi"><div className="kicon" style={{ background: bg }}>{icon}</div><div className="kbody"><div className="label">{label}</div><div className="value">{value}</div><div className="sub">{sub}</div></div></div>;
+}
+
+function SalesTicker({ sales, revenue }) {
+  const [shown, setShown] = useState(0);
+  const [flash, setFlash] = useState(false);
+  const prev = useRef(0);
+  useEffect(() => {
+    const target = Number(sales || 0);
+    if (target > prev.current && prev.current !== 0) { setFlash(true); setTimeout(() => setFlash(false), 1200); }
+    const from = shown; const diff = target - from; if (diff === 0) { prev.current = target; return; }
+    const steps = Math.min(20, Math.abs(diff)); let i = 0;
+    const id = setInterval(() => { i++; setShown(Math.round(from + (diff * i) / steps)); if (i >= steps) { clearInterval(id); setShown(target); } }, 40);
+    prev.current = target;
+    return () => clearInterval(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sales]);
+  return (
+    <div className={`ticker ${flash ? 'flash' : ''}`}>
+      <div className="ticker-label">💶 Vendas</div>
+      <div className="ticker-num">{fmt(shown)}</div>
+      <div className="ticker-sub">{fmt(revenue)} € faturado</div>
+      <div className="ticker-foot">sobe a cada venda</div>
+    </div>
+  );
+}
+
+function Trend({ daily }) {
+  if (!daily.length) return <div className="muted">Sem dados ainda.</div>;
+  const W = 760, H = 160, pad = 24;
+  const max = Math.max(1, ...daily.map((d) => d.visitors));
+  const bw = (W - pad * 2) / daily.length;
+  const y = (v) => H - pad - (v / max) * (H - pad * 2);
+  const saleMax = Math.max(1, ...daily.map((d) => d.sales));
+  return (
+    <div style={{ overflowX: 'auto' }}>
+      <svg viewBox={`0 0 ${W} ${H}`} width="100%" preserveAspectRatio="xMidYMid meet" style={{ minWidth: 520 }}>
+        {daily.map((d, i) => {
+          const x = pad + i * bw;
+          const h = (d.visitors / max) * (H - pad * 2);
+          return <g key={d.date}>
+            <rect x={x + bw * 0.18} y={H - pad - h} width={bw * 0.64} height={Math.max(0, h)} rx="3" fill="#2b6fd6" opacity="0.85" />
+            {d.sales > 0 ? <circle cx={x + bw / 2} cy={y(0) - 6 - (d.sales / saleMax) * 20} r="4" fill="#2fe08a" /> : null}
+            {i % 2 === 0 ? <text x={x + bw / 2} y={H - 6} fill="#93a0b5" fontSize="9" textAnchor="middle">{d.date.slice(8)}/{d.date.slice(5, 7)}</text> : null}
+          </g>;
+        })}
+      </svg>
+      <div className="muted" style={{ fontSize: 12, display: 'flex', gap: 16 }}><span>▮ visitantes/dia</span><span style={{ color: '#2fe08a' }}>● vendas/dia</span></div>
+    </div>
+  );
+}
+
+function StepDrop({ c, rows }) {
+  const first = rows[0]?.n || 0;
+  const base = Math.max(1, first);
+  const worst = biggestDrop(rows);
+  return (
+    <div className="country">
+      <h3 style={{ marginBottom: 10 }}><span className="accent" style={{ background: c.color }} />{c.flag} {c.name}</h3>
+      {!rows.length ? <div className="muted">Sem dados do quiz ainda.</div> : (
+        <div className="funnel">
+          {rows.map((r) => (
+            <div className="frow" key={r.idx} style={{ gridTemplateColumns: '58px 1fr 54px' }}>
+              <span className="muted">passo {r.idx}</span>
+              <div className="ftrack"><div className="ffill" style={{ width: `${Math.max(2, (r.n / base) * 100)}%`, background: worst && worst.idx === r.idx ? '#ff6b6b' : c.color, opacity: 0.8 }} /></div>
+              <span className="fv">{pct(r.n, first)}</span>
+            </div>
+          ))}
+        </div>
+      )}
+      {worst ? <p className="muted" style={{ fontSize: 12, marginBottom: 0 }}>Maior queda no <b style={{ color: '#ff6b6b' }}>passo {worst.idx}</b>.</p> : null}
+    </div>
+  );
+}
+function biggestDrop(rows) {
+  let worst = null;
+  for (let i = 1; i < rows.length; i++) {
+    const d = (rows[i - 1].n - rows[i].n) / Math.max(1, rows[i - 1].n);
+    if (!worst || d > worst.d) worst = { idx: rows[i].idx, d };
+  }
+  return worst && worst.d > 0.15 ? worst : null;
+}
+
+function Recs({ data, limit }) {
+  const list = recommend(data).slice(0, limit);
+  if (!list.length) return <div className="muted">Sem recomendações no momento.</div>;
+  return <div className="recs">{list.map((r, i) => (
+    <div className={`rec ${r.lvl}`} key={i}><span className="rec-dot" />{r.t}</div>
+  ))}</div>;
+}
+function recommend(d) {
+  const r = [];
+  if (!d) return r;
+  const t = d.totals;
+  if (t.checkout > 0 && t.sales === 0) r.push({ lvl: 'acao', t: `Há ${t.checkout} cliques no checkout e nenhuma compra. Confirme que o link de pagamento está configurado e a funcionar — pode estar a perder vendas aqui.` });
+  const withVol = (d.creatives || []).filter((c) => c.visitors >= 20).map((c) => ({ ...c, lr: c.leads / c.visitors }));
+  const best = [...withVol].sort((a, b) => b.lr - a.lr)[0];
+  if (best && best.lr > 0) r.push({ lvl: 'bom', t: `Escale o criativo "${best.key}": ${Math.round(best.lr * 100)}% dos visitantes deixam e-mail — é o que mais converte. Suba o orçamento dele.` });
+  const bad = withVol.find((c) => c.leads === 0 && c.visitors >= 25);
+  if (bad) r.push({ lvl: 'acao', t: `Corte ou troque o criativo "${bad.key}": ${bad.visitors} visitantes e 0 e-mails. Está a gastar sem retorno.` });
+  let worst = null;
+  for (const c of COUNTRIES) { const p = d.perLoc?.[c.loc]; if (p && p.visitors >= 25) { const cr = p.checkout / p.visitors; if (!worst || cr < worst.cr) worst = { name: c.name, cr }; } }
+  if (worst && worst.cr < 0.02) r.push({ lvl: 'atencao', t: `Em ${worst.name} poucos chegam ao checkout (${(worst.cr * 100).toFixed(1)}%). Teste outros criativos ou reveja a oferta/preço para esse país.` });
+  const stages = ['visitors', 'started', 'half', 'leads', 'result', 'offer', 'checkout', 'sales'];
+  const labels = { visitors: 'início', started: 'começar', half: 'metade', leads: 'deixar e-mail', result: 'resultado', offer: 'oferta', checkout: 'checkout', sales: 'compra' };
+  let big = null;
+  for (let i = 1; i < stages.length; i++) { const a = t[stages[i - 1]], b = t[stages[i]]; if (a >= 30) { const drop = (a - b) / a; if (!big || drop > big.drop) big = { from: labels[stages[i - 1]], to: labels[stages[i]], drop }; } }
+  if (big && big.drop > 0.6) r.push({ lvl: 'atencao', t: `A maior perda é entre "${big.from}" e "${big.to}" (${Math.round(big.drop * 100)}% desistem aí). Veja a aba Funil e simplifique essa parte.` });
+  if (t.visitors < 50) r.push({ lvl: 'atencao', t: `Tráfego ainda baixo (${t.visitors} visitantes). Para decidir com segurança, suba o investimento e teste mais criativos — como o mentor recomenda.` });
+  if (t.leads > 0 && t.sales > 0) r.push({ lvl: 'bom', t: `Conversão visita→venda em ${pct(t.sales, t.visitors)}. Mantenha os criativos vencedores e troque os fracos por novos a cada lote.` });
+  if (!r.length) r.push({ lvl: 'bom', t: 'Sem alertas. Continue subindo criativos novos e acompanhando as taxas por país.' });
+  return r;
 }
 
 function Table({ rows, cols, empty }) {
@@ -191,6 +331,3 @@ function Table({ rows, cols, empty }) {
     </div>
   );
 }
-function pct(a, b) { return b ? `${Math.round((Number(a || 0) / b) * 100)}%` : '—'; }
-function flag(loc) { const c = COUNTRIES.find((x) => x.loc === loc); return c ? `${c.flag} ${c.name}` : (loc || '—'); }
-function when(ts) { if (!ts) return '—'; try { return new Date(ts).toLocaleString('pt-PT', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }); } catch { return '—'; } }
