@@ -12,6 +12,13 @@ export function aggregate({ events, sales }) {
   const drop = {}; for (const loc of LOCS) drop[loc] = new Map(); // idx -> Set(v)
   const globe = { visitors: [], leads: [], checkouts: [], sales: [] };
   const recentLeads = [];
+  const byAd = new Map();   // utm_content -> {visitors,leads,checkouts}
+  const byCmp = new Map();  // utm_campaign -> {visitors,leads,checkouts}
+  const bump = (map, key, field, v) => {
+    if (!key) return;
+    if (!map.has(key)) map.set(key, { visitors: new Set(), leads: new Set(), checkouts: new Set() });
+    map.get(key)[field].add(v);
+  };
 
   for (const e of events) {
     const loc = LOCS.includes(e.loc) ? e.loc : null;
@@ -35,7 +42,15 @@ export function aggregate({ events, sales }) {
       else if (e.type === 'checkout' && globe.checkouts.length < 250) globe.checkouts.push(pt);
     }
     if (e.type === 'lead' && recentLeads.length < 60) recentLeads.push({ loc: e.loc, country: e.country, ts: e.ts });
+    if (e.type === 'pageview') { bump(byAd, e.ad, 'visitors', e.v); bump(byCmp, e.cmp, 'visitors', e.v); }
+    else if (e.type === 'lead') { bump(byAd, e.ad, 'leads', e.v); bump(byCmp, e.cmp, 'leads', e.v); }
+    else if (e.type === 'checkout') { bump(byAd, e.ad, 'checkouts', e.v); bump(byCmp, e.cmp, 'checkouts', e.v); }
   }
+  const toRows = (map) => [...map.entries()]
+    .map(([key, s]) => ({ key, visitors: s.visitors.size, leads: s.leads.size, checkouts: s.checkouts.size }))
+    .sort((a, b) => b.visitors - a.visitors).slice(0, 20);
+  const creatives = toRows(byAd);
+  const campaigns = toRows(byCmp);
 
   const salesByLoc = {}; for (const loc of LOCS) salesByLoc[loc] = { n: 0, total: 0 };
   const recentSales = [];
@@ -66,7 +81,7 @@ export function aggregate({ events, sales }) {
     dropByLoc[loc] = [...drop[loc].entries()].map(([idx, set]) => ({ idx, n: set.size })).sort((a, b) => a.idx - b.idx);
   }
 
-  return { updatedAt: new Date().toISOString(), locs: LOCS, perLoc, totals, dropByLoc, globe, recentLeads, recentSales };
+  return { updatedAt: new Date().toISOString(), locs: LOCS, perLoc, totals, dropByLoc, globe, creatives, campaigns, recentLeads, recentSales };
 }
 
 function blank() { return { visitors: 0, started: 0, half: 0, leads: 0, result: 0, offer: 0, checkout: 0, sales: 0, revenue: 0 }; }

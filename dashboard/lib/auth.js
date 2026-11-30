@@ -13,7 +13,6 @@ export function checkPassword(pw) {
   return b.length > 0 && a.length === b.length && crypto.timingSafeEqual(a, b);
 }
 export async function isLoggedIn() {
-  if (!passwordConfigured()) return !process.env.VERCEL;
   const v = (await cookies()).get(COOKIE)?.value || '';
   const exp = sessionToken();
   return v.length === exp.length && crypto.timingSafeEqual(Buffer.from(v), Buffer.from(exp));

@@ -25,10 +25,21 @@
     try { var v = localStorage.getItem('_dvid'); if (!v) { v = Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem('_dvid', v); } return v; }
     catch (e) { return 'anon'; }
   }
+  function utmGet() {
+    try {
+      var saved = JSON.parse(localStorage.getItem('_dutm') || '{}');
+      var q = new URLSearchParams(location.search), cur = {};
+      ['utm_source', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid'].forEach(function (k) { var v = q.get(k); if (v) cur[k] = v; });
+      var merged = Object.assign({}, saved, cur);
+      if (Object.keys(cur).length) localStorage.setItem('_dutm', JSON.stringify(merged));
+      return merged;
+    } catch (e) { return {}; }
+  }
   function dash(type, data) {
     try {
       if (!S.dashboardUrl) return;
-      var body = JSON.stringify(Object.assign({ v: dvid(), loc: S.locale, type: type }, data || {}));
+      var u = utmGet();
+      var body = JSON.stringify(Object.assign({ v: dvid(), loc: S.locale, type: type, src: u.utm_source || null, cmp: u.utm_campaign || null, ad: u.utm_content || null }, data || {}));
       var url = S.dashboardUrl.replace(/\/$/, '') + '/api/collect';
       if (navigator.sendBeacon) navigator.sendBeacon(url, body);
       else fetch(url, { method: 'POST', body: body, keepalive: true, mode: 'no-cors' });

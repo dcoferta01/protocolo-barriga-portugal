@@ -99,12 +99,14 @@ export default function Dashboard() {
   return (
     <>
       <section className="kpis">
-        <div className="kpi"><div className="label">Visitantes (3 países)</div><div className="value">{fmt(t.visitors)}</div></div>
-        <div className="kpi"><div className="label">Deixaram nome/e-mail</div><div className="value">{fmt(t.leads)}</div><div className="sub">{pct(t.leads, t.visitors)} dos visitantes</div></div>
-        <div className="kpi"><div className="label">Cliques no checkout</div><div className="value">{fmt(t.checkout)}</div></div>
-        <div className="kpi"><div className="label">Compras</div><div className="value">{fmt(t.sales)}</div><div className="sub">{fmt(t.revenue)} € em vendas</div></div>
+        <div className="kpi"><div className="kicon" style={{ background: 'rgba(107,122,144,.18)' }}>👁️</div><div className="kbody"><div className="label">Visitantes</div><div className="value">{fmt(t.visitors)}</div><div className="sub">3 países</div></div></div>
+        <div className="kpi"><div className="kicon" style={{ background: 'rgba(74,158,255,.18)' }}>✉️</div><div className="kbody"><div className="label">Deixaram e-mail</div><div className="value">{fmt(t.leads)}</div><div className="sub">{pct(t.leads, t.visitors)} dos visitantes</div></div></div>
+        <div className="kpi"><div className="kicon" style={{ background: 'rgba(255,159,10,.18)' }}>🛒</div><div className="kbody"><div className="label">Checkout</div><div className="value">{fmt(t.checkout)}</div><div className="sub">{pct(t.checkout, t.visitors)} dos visitantes</div></div></div>
+        <div className="kpi"><div className="kicon" style={{ background: 'rgba(47,224,138,.18)' }}>💶</div><div className="kbody"><div className="label">Compras</div><div className="value">{fmt(t.sales)}</div><div className="sub">{fmt(t.revenue)} € em vendas</div></div></div>
+        <div className="kpi"><div className="kicon" style={{ background: 'rgba(47,224,138,.18)' }}>📈</div><div className="kbody"><div className="label">Conversão</div><div className="value">{pct(t.sales, t.visitors)}</div><div className="sub">visita → venda</div></div></div>
       </section>
 
+      <div className="section-head"><h2 style={{ margin: 0 }}>Mapa ao vivo</h2><span className="muted" style={{ fontSize: 12 }}>cada ponto é uma pessoa · anéis verdes = vendas</span></div>
       <div className="globe-card">
         <div id="globe" ref={globeEl} />
         <div className="legend">
@@ -139,6 +141,13 @@ export default function Dashboard() {
           );
         })}
       </div>
+
+      <h2>Por anúncio (criativo)</h2>
+      <p className="muted" style={{ marginTop: -4, fontSize: 12 }}>Vem do <code>utm_content</code> do link do anúncio. Mostra qual criativo traz mais visita, e-mail e checkout.</p>
+      <Table rows={data?.creatives} empty="Ainda sem dados de anúncios — adicione os UTM nos links (veja abaixo)." cols={[['Criativo', (r) => r.key], ['Visitantes', (r) => fmt(r.visitors)], ['E-mails', (r) => fmt(r.leads)], ['Checkout', (r) => fmt(r.checkouts)]]} />
+
+      <h2>Por campanha</h2>
+      <Table rows={data?.campaigns} empty="Ainda sem dados de campanha." cols={[['Campanha', (r) => r.key], ['Visitantes', (r) => fmt(r.visitors)], ['E-mails', (r) => fmt(r.leads)], ['Checkout', (r) => fmt(r.checkouts)]]} />
 
       <h2>Últimas vendas</h2>
       <Table rows={data?.recentSales} empty="Ainda sem vendas registadas." cols={[['País', (r) => flag(r.loc)], ['Valor', (r) => `${fmt(r.value)} €`], ['Local', (r) => r.country || '—'], ['Quando', (r) => when(r.ts)]]} />

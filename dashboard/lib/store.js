@@ -14,7 +14,7 @@ const intOr = (n) => (n == null || !Number.isFinite(Number(n)) ? '-' : String(Ma
 export async function writeEvent(e) {
   const latI = e.lat == null ? '-' : Math.round(e.lat * 1000);
   const lonI = e.lon == null ? '-' : Math.round(e.lon * 1000);
-  const name = `ev/${Date.now()}-${rand()}__${encLoc(e.loc)}__${enc(e.type)}__${e.step_idx ?? '-'}__${latI}__${lonI}__${enc(e.v)}__${enc(e.country)}.json`;
+  const name = `ev/${Date.now()}-${rand()}__${encLoc(e.loc)}__${enc(e.type)}__${e.step_idx ?? '-'}__${latI}__${lonI}__${enc(e.v)}__${enc(e.country)}__${enc(e.cmp)}__${enc(e.ad)}.json`;
   await write(name);
 }
 export async function writeSale(s) {
@@ -39,15 +39,16 @@ async function write(name) {
 // ---------- leitura ----------
 function parseEv(pathname) {
   const base = pathname.replace(/^ev\//, '').replace(/\.json$/, '');
-  const [head, loc, type, idx, latI, lonI, v, country] = base.split('__');
+  const [head, loc, type, idx, latI, lonI, v, country, cmp, ad] = base.split('__');
   if (!type) return null;
+  const u = (x) => (x == null || x === '-' ? null : x);
   return {
     ts: Number((head || '').split('-')[0]) || 0,
     loc: loc === '-' ? null : loc, type,
     step_idx: idx === '-' || idx == null ? null : Number(idx),
     lat: latI === '-' || latI == null ? null : Number(latI) / 1000,
     lon: lonI === '-' || lonI == null ? null : Number(lonI) / 1000,
-    v: v || '?', country: country === '-' ? null : country,
+    v: v || '?', country: u(country), cmp: u(cmp), ad: u(ad),
   };
 }
 function parseSale(pathname) {

@@ -28,6 +28,7 @@ export async function POST(req) {
       loc: LOCS.has(b.loc) ? b.loc : null,
       type: b.type, step_idx,
       country: geo.country, lat: geo.lat, lon: geo.lon,
+      cmp: b.cmp || null, ad: b.ad || null,
     });
   } catch { /* não bloqueia o visitante se o armazenamento falhar */ }
   // nome/e-mail do visitante NÃO são guardados aqui; vão para o LEAD_WEBHOOK (CRM) no próprio quiz.
