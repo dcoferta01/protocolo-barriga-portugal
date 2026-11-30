@@ -13,7 +13,9 @@ const STAGES = [
   ['Clicou checkout', 'checkout'], ['Comprou', 'sales'],
 ];
 const PT_COLOR = { visit: '#7b8aa0', lead: '#4a9eff', checkout: '#ff9f0a', sale: '#2fe08a' };
-const TABS = [['geral', 'Visão geral'], ['paises', 'Países'], ['criativos', 'Criativos'], ['funil', 'Funil'], ['dicas', 'Recomendações']];
+const TABS = [['geral', 'Visão geral'], ['gerenciador', 'Gerenciador'], ['paises', 'Países'], ['criativos', 'Criativos'], ['funil', 'Funil'], ['dicas', 'Recomendações']];
+const money = (v, cur = 'EUR') => { if (v == null) return '—'; const n = Number(v || 0); const sym = cur === 'BRL' ? 'R$' : cur === 'USD' ? 'US$' : '€'; return `${sym} ${n.toFixed(2).replace('.', ',')}`; };
+const num1 = (v) => (v == null ? '—' : Number(v).toFixed(1).replace('.', ','));
 const AD_PARAMS = '?utm_source=facebook&utm_campaign={{campaign.name}}&utm_medium={{adset.name}}&utm_content={{ad.name}}';
 const AD_LINKS = COUNTRIES.map((c) => ({ ...c, url: `https://protocolo-barriga-${c.loc === 'pt-PT' ? 'pt' : c.loc}.vercel.app/${AD_PARAMS}` }));
 
@@ -140,6 +142,11 @@ export default function Dashboard() {
 
         <h2>O que fazer agora</h2>
         <Recs data={data} limit={3} />
+      </div>
+
+      {/* ---------- GERENCIADOR ---------- */}
+      <div hidden={tab !== 'gerenciador'}>
+        <MetaView data={data} />
       </div>
 
       {/* ---------- PAÍSES ---------- */}
@@ -319,6 +326,35 @@ function recommend(d) {
   if (t.leads > 0 && t.sales > 0) r.push({ lvl: 'bom', t: `Conversão visita→venda em ${pct(t.sales, t.visitors)}. Mantenha os criativos vencedores e troque os fracos por novos a cada lote.` });
   if (!r.length) r.push({ lvl: 'bom', t: 'Sem alertas. Continue subindo criativos novos e acompanhando as taxas por país.' });
   return r;
+}
+
+function MetaView({ data }) {
+  const m = data?.meta;
+  if (!data) return null;
+  if (!data.metaOn || !m) return (
+    <div className="banner" style={{ marginTop: 16 }}>
+      <b>Falta ligar o Gerenciador de Anúncios.</b><br />
+      Assim que o token (ads_read) e o ID da conta forem adicionados, aparecem aqui: <b>Gasto, CPM, CPC, CTR, CPA, custo por e-mail e custo por venda</b> — por campanha e por criativo. O Claude te passou o passo a passo.
+    </div>
+  );
+  const cur = m.currency; const t = m.totals;
+  return (
+    <>
+      <p className="muted" style={{ fontSize: 12, marginTop: 14 }}>Gerenciador · {m.since} a {m.until} · atualiza sozinho a cada 3 h.</p>
+      <section className="kpis">
+        <Kpi icon="💸" bg="rgba(255,107,107,.18)" label="Gasto" value={money(t.spend, cur)} sub={`${fmt(t.impressions)} impressões`} />
+        <Kpi icon="📊" bg="rgba(74,158,255,.18)" label="CPM" value={money(t.cpm, cur)} sub="por mil impressões" />
+        <Kpi icon="🖱️" bg="rgba(90,200,250,.18)" label="CPC" value={money(t.cpc, cur)} sub={`CTR ${num1(t.ctr)}%`} />
+        <Kpi icon="🎯" bg="rgba(255,159,10,.18)" label="CPA (pixel)" value={money(t.cpa, cur)} sub={`${fmt(t.purchases)} compras`} />
+        <Kpi icon="✉️" bg="rgba(74,158,255,.18)" label="Custo por e-mail" value={money(t.custoPorLeadSite, cur)} sub="gasto ÷ e-mails do site" />
+        <Kpi icon="💶" bg="rgba(47,224,138,.18)" label="Custo por venda" value={money(t.custoPorVendaSite, cur)} sub={t.roas ? `ROAS ${num1(t.roas)}` : 'gasto ÷ vendas'} />
+      </section>
+      <h2>Por campanha</h2>
+      <Table rows={m.campaigns} empty="Sem campanhas no período." cols={[['Campanha', (r) => r.name], ['Gasto', (r) => money(r.spend, cur)], ['CPM', (r) => money(r.cpm, cur)], ['CPC', (r) => money(r.cpc, cur)], ['CTR', (r) => r.ctr == null ? '—' : num1(r.ctr) + '%'], ['Compras', (r) => fmt(r.purchases)], ['CPA', (r) => money(r.cpa, cur)]]} />
+      <h2>Por anúncio (criativo)</h2>
+      <Table rows={m.ads} empty="Sem anúncios no período." cols={[['Anúncio', (r) => r.ad_name], ['Gasto', (r) => money(r.spend, cur)], ['CPC', (r) => money(r.cpc, cur)], ['CTR', (r) => r.ctr == null ? '—' : num1(r.ctr) + '%'], ['Compras', (r) => fmt(r.purchases)], ['CPA', (r) => money(r.cpa, cur)]]} />
+    </>
+  );
 }
 
 function Table({ rows, cols, empty }) {

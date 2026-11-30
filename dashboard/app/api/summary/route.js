@@ -2,6 +2,7 @@ import crypto from 'node:crypto';
 import { isLoggedIn } from '../../../lib/auth.js';
 import { readAll } from '../../../lib/store.js';
 import { aggregate } from '../../../lib/aggregate.js';
+import { readMeta, metaMetrics, metaConfigured } from '../../../lib/meta.js';
 
 function apiKeyOk(req) {
   const k = process.env.CLAUDE_API_KEY;
@@ -17,7 +18,10 @@ export async function GET(req) {
   if (!(await isLoggedIn()) && !apiKeyOk(req)) return Response.json({ erro: 'não autorizado' }, { status: 401 });
   try {
     if (!g.__sum || Date.now() - g.__sumAt > 15000) {
-      g.__sum = aggregate(await readAll());
+      const site = aggregate(await readAll());
+      site.meta = metaMetrics(await readMeta(), site);
+      site.metaOn = metaConfigured();
+      g.__sum = site;
       g.__sumAt = Date.now();
     }
     return Response.json(g.__sum);
