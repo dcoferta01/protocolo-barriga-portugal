@@ -55,7 +55,14 @@ export async function syncMeta({ days = 14 } = {}) {
   }
   const totals = ads.reduce((t, a) => { for (const k of ['spend', 'impressions', 'clicks', 'purchases', 'leads']) t[k] += a[k]; return t; }, { spend: 0, impressions: 0, clicks: 0, purchases: 0, leads: 0 });
 
-  const snapshot = { ts: Date.now(), account: ACCOUNT(), currency, since, until, totals, campaigns: Object.values(campaigns), ads };
+  // câmbio para real (BRL): usa FX_BRL fixo se existir, senão busca o câmbio do dia
+  let fxRate = null;
+  const fxEnv = Number(process.env.FX_BRL);
+  if (Number.isFinite(fxEnv) && fxEnv > 0) fxRate = fxEnv;
+  else if (currency === 'BRL') fxRate = 1;
+  else { try { const fr = await (await fetch(`https://open.er-api.com/v6/latest/${currency}`)).json(); if (fr?.rates?.BRL) fxRate = fr.rates.BRL; } catch {} }
+
+  const snapshot = { ts: Date.now(), account: ACCOUNT(), currency, since, until, totals, campaigns: Object.values(campaigns), ads, fx: { to: 'BRL', rate: fxRate } };
   await put('meta/latest.json', JSON.stringify(snapshot), { access: 'public', addRandomSuffix: false, token: BLOB(), contentType: 'application/json', cacheControlMaxAge: 0 });
   return { ads: ads.length };
 }
@@ -92,7 +99,7 @@ export function metaMetrics(snapshot, site) {
   totals.custoPorVendaSite = siteSales ? snapshot.totals.spend / siteSales : null;
   totals.roas = snapshot.totals.spend ? revenue / snapshot.totals.spend : null;
   return {
-    ts: snapshot.ts, since: snapshot.since, until: snapshot.until, currency: snapshot.currency || 'EUR',
+    ts: snapshot.ts, since: snapshot.since, until: snapshot.until, currency: snapshot.currency || 'EUR', fx: snapshot.fx || null,
     totals,
     campaigns: snapshot.campaigns.map(rate).sort((a, b) => b.spend - a.spend),
     ads: snapshot.ads.map(rate).sort((a, b) => b.spend - a.spend).slice(0, 50),

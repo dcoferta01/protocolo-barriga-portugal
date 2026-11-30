@@ -338,14 +338,16 @@ function MetaView({ data }) {
     </div>
   );
   const cur = m.currency; const t = m.totals;
+  const rate = m.fx?.rate || null;
+  const brl = (v) => (rate ? money(Number(v || 0) * rate, 'BRL') : null);
   return (
     <>
       <div className="section-head" style={{ marginTop: 14 }}>
-        <span className="muted" style={{ fontSize: 12 }}>Gerenciador · {m.since} a {m.until} · atualiza sozinho 1×/dia</span>
+        <span className="muted" style={{ fontSize: 12 }}>Gerenciador · {m.since} a {m.until}{rate ? ` · câmbio US$ 1 = R$ ${rate.toFixed(2).replace('.', ',')}` : ''} · atualiza sozinho 1×/dia</span>
         <RefreshMeta />
       </div>
       <section className="kpis">
-        <Kpi icon="💸" bg="rgba(255,107,107,.18)" label="Gasto" value={money(t.spend, cur)} sub={`${fmt(t.impressions)} impressões`} />
+        <div className="kpi"><div className="kicon" style={{ background: 'rgba(255,107,107,.18)' }}>💸</div><div className="kbody"><div className="label">Gasto</div><div className="value">{money(t.spend, cur)}</div><div className="sub">{rate ? <b style={{ color: 'var(--fg)' }}>{brl(t.spend)}</b> : `${fmt(t.impressions)} impressões`}</div></div></div>
         <Kpi icon="📊" bg="rgba(74,158,255,.18)" label="CPM" value={money(t.cpm, cur)} sub="por mil impressões" />
         <Kpi icon="🖱️" bg="rgba(90,200,250,.18)" label="CPC" value={money(t.cpc, cur)} sub={`CTR ${num1(t.ctr)}%`} />
         <Kpi icon="🎯" bg="rgba(255,159,10,.18)" label="CPA (pixel)" value={money(t.cpa, cur)} sub={`${fmt(t.purchases)} compras`} />
@@ -353,9 +355,9 @@ function MetaView({ data }) {
         <Kpi icon="💶" bg="rgba(47,224,138,.18)" label="Custo por venda" value={money(t.custoPorVendaSite, cur)} sub={t.roas ? `ROAS ${num1(t.roas)}` : 'gasto ÷ vendas'} />
       </section>
       <h2>Por campanha</h2>
-      <Table rows={m.campaigns} empty="Sem campanhas no período." cols={[['Campanha', (r) => r.name], ['Gasto', (r) => money(r.spend, cur)], ['CPM', (r) => money(r.cpm, cur)], ['CPC', (r) => money(r.cpc, cur)], ['CTR', (r) => r.ctr == null ? '—' : num1(r.ctr) + '%'], ['Compras', (r) => fmt(r.purchases)], ['CPA', (r) => money(r.cpa, cur)]]} />
+      <Table rows={m.campaigns} empty="Sem campanhas no período." cols={[['Campanha', (r) => r.name], ['Gasto (US$)', (r) => money(r.spend, cur)], ['Gasto (R$)', (r) => brl(r.spend) || '—'], ['CPM', (r) => money(r.cpm, cur)], ['CPC', (r) => money(r.cpc, cur)], ['CTR', (r) => r.ctr == null ? '—' : num1(r.ctr) + '%'], ['Compras', (r) => fmt(r.purchases)], ['CPA', (r) => money(r.cpa, cur)]]} />
       <h2>Por anúncio (criativo)</h2>
-      <Table rows={m.ads} empty="Sem anúncios no período." cols={[['Anúncio', (r) => r.ad_name], ['Gasto', (r) => money(r.spend, cur)], ['CPC', (r) => money(r.cpc, cur)], ['CTR', (r) => r.ctr == null ? '—' : num1(r.ctr) + '%'], ['Compras', (r) => fmt(r.purchases)], ['CPA', (r) => money(r.cpa, cur)]]} />
+      <Table rows={m.ads} empty="Sem anúncios no período." cols={[['Anúncio', (r) => r.ad_name], ['Gasto (US$)', (r) => money(r.spend, cur)], ['Gasto (R$)', (r) => brl(r.spend) || '—'], ['CPC', (r) => money(r.cpc, cur)], ['CTR', (r) => r.ctr == null ? '—' : num1(r.ctr) + '%'], ['Compras', (r) => fmt(r.purchases)], ['CPA', (r) => money(r.cpa, cur)]]} />
     </>
   );
 }
