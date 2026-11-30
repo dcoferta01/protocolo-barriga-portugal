@@ -1,5 +1,13 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
+import CopyField from './CopyField.js';
+
+const AD_PARAMS = '?utm_source=facebook&utm_campaign={{campaign.name}}&utm_medium={{adset.name}}&utm_content={{ad.name}}';
+const AD_LINKS = [
+  { flag: '🇵🇹', name: 'Portugal', url: 'https://protocolo-barriga-pt.vercel.app/' + AD_PARAMS },
+  { flag: '🇮🇹', name: 'Itália', url: 'https://protocolo-barriga-it.vercel.app/' + AD_PARAMS },
+  { flag: '🇫🇷', name: 'França', url: 'https://protocolo-barriga-fr.vercel.app/' + AD_PARAMS },
+];
 
 const COUNTRIES = [
   { loc: 'pt-PT', flag: '🇵🇹', name: 'Portugal', color: '#34c759' },
@@ -156,7 +164,18 @@ export default function Dashboard() {
       <p className="muted" style={{ marginTop: -4, fontSize: 12 }}>Os e-mails em si não ficam guardados aqui — eles vão direto para o seu CRM/planilha (variável <code>LEAD_WEBHOOK</code> no quiz).</p>
       <Table rows={data?.recentLeads} empty="Ainda sem e-mails deixados." cols={[['País', (r) => flag(r.loc)], ['Local', (r) => r.country || '—'], ['Quando', (r) => when(r.ts)]]} />
 
-      <p className="muted" style={{ marginTop: 20, fontSize: 12 }}>Atualiza sozinho a cada 20 s. {data ? `Última atualização: ${when(data.updatedAt)}.` : ''}</p>
+      <div className="section-head"><h2 style={{ margin: 0 }}>🔗 Links para os anúncios</h2></div>
+      <p className="muted" style={{ marginTop: -4, fontSize: 13 }}>Cole no campo <b>URL do site</b> ao criar o anúncio no Facebook. O Facebook troca sozinho o <code>{'{{campaign.name}}'}</code> e o <code>{'{{ad.name}}'}</code> pelos nomes reais — e aí o criativo aparece nas tabelas acima.</p>
+      <div className="adlinks">
+        {AD_LINKS.map((a) => (
+          <div className="adlink" key={a.name}>
+            <div className="adlink-name">{a.flag} {a.name}</div>
+            <CopyField value={a.url} />
+          </div>
+        ))}
+      </div>
+
+      <p className="muted" style={{ marginTop: 20, fontSize: 12 }}>Atualiza sozinho a cada 30 s. {data ? `Última atualização: ${when(data.updatedAt)}.` : ''}</p>
     </>
   );
 }

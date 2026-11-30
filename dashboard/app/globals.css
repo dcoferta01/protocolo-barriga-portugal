@@ -80,3 +80,11 @@ tr:last-child td { border-bottom: 0; }
 .login button:hover { filter: brightness(1.05); }
 .login button:active { transform: translateY(1px); }
 .globe-card { box-shadow: inset 0 1px 0 rgba(255,255,255,.04); }
+
+.adlinks { display: grid; gap: 10px; }
+.adlink { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+.adlink-name { font-weight: 700; margin-bottom: 7px; }
+.copyfield { display: flex; gap: 8px; align-items: stretch; }
+.copyfield code { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px; padding: 9px 11px; font-size: 12.5px; color: var(--fg-2); }
+.copyfield button { flex: none; background: var(--it); color: #04121f; font-weight: 700; border: 0; border-radius: 8px; padding: 0 14px; cursor: pointer; }
+.copyfield button:hover { filter: brightness(1.05); }
