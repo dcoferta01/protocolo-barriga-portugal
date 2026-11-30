@@ -234,7 +234,8 @@ function SalesTicker({ sales, revenue }) {
 }
 
 function Trend({ daily }) {
-  if (!daily.length) return <div className="muted">Sem dados ainda.</div>;
+  const total = daily.reduce((a, d) => a + d.visitors + d.sales, 0);
+  if (!daily.length || total === 0) return <div className="muted">Os números por dia vão aparecer aqui conforme o tráfego chega.</div>;
   const W = 760, H = 160, pad = 24;
   const max = Math.max(1, ...daily.map((d) => d.visitors));
   const bw = (W - pad * 2) / daily.length;

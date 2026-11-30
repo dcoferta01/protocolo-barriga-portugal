@@ -117,3 +117,15 @@ nav.tabs a.on { color: var(--fg); background: var(--panel); border-color: var(--
 .rec.acao { border-left-color: #ff6b6b; } .rec.acao .rec-dot { background: #ff6b6b; }
 .cstat { display: flex; justify-content: space-between; align-items: center; background: var(--panel-2); border-radius: 9px; padding: 7px 11px; margin-bottom: 12px; font-size: 13px; color: var(--fg-2); }
 .cstat b { color: var(--fg); font-size: 15px; }
+
+/* --- celular: melhor aproveitamento --- */
+@media (max-width: 480px) {
+  .kpis { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .kpi { padding: 12px; gap: 9px; }
+  .kpi .value { font-size: 22px; }
+  .kicon { width: 38px; height: 38px; font-size: 18px; }
+  #globe { height: 46vh; min-height: 300px; }
+  nav.tabs a { padding: 8px 11px; font-size: 13px; }
+  .wrap { padding: 0 13px 48px; }
+  h2 { font-size: 16px; }
+}
