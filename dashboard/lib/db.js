@@ -37,12 +37,18 @@ CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT);
 
 const g = globalThis;
 
+function pgUrl() {
+  return process.env.DATABASE_URL || process.env.POSTGRES_URL || process.env.POSTGRES_PRISMA_URL
+    || process.env.POSTGRES_URL_NON_POOLING || process.env.DATABASE_URL_UNPOOLED || '';
+}
+
 async function createClient() {
-  if (process.env.DATABASE_URL) {
+  const url = pgUrl();
+  if (url) {
     const { default: pg } = await import('pg');
     const pool = new pg.Pool({
-      connectionString: process.env.DATABASE_URL,
-      ssl: process.env.DATABASE_URL.includes('localhost') ? false : { rejectUnauthorized: false },
+      connectionString: url,
+      ssl: url.includes('localhost') ? false : { rejectUnauthorized: false },
       max: 3,
     });
     return {
@@ -50,7 +56,7 @@ async function createClient() {
       exec: async (t) => { await pool.query(t); },
     };
   }
-  if (process.env.VERCEL) throw new Error('DATABASE_URL não configurada. Ligue um Postgres (Neon) ao projeto na Vercel.');
+  if (process.env.VERCEL) throw new Error("Banco não ligado. Na Vercel: projeto do dashboard, aba Storage, Create Database (Neon), Connect, e depois Redeploy.");
   const { PGlite } = await import('@electric-sql/pglite');
   const dir = process.env.PGLITE_DIR || './.data/pglite';
   if (dir !== 'memory') { const fs = await import('node:fs'); fs.mkdirSync(dir, { recursive: true }); }
