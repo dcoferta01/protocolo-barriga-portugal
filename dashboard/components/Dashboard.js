@@ -52,7 +52,7 @@ export default function Dashboard() {
       } catch { if (alive) setErr(true); }
     };
     pull();
-    const t = setInterval(pull, 20000);
+    const t = setInterval(pull, 30000);
     return () => { alive = false; clearInterval(t); };
   }, []);
 
@@ -93,7 +93,7 @@ export default function Dashboard() {
     world.ringsData(j.globe.sales.map((p) => ({ lat: p.lat, lon: p.lon })));
   }
 
-  if (err && !data) return <div className="banner">A ligar ao servidor de dados… se continuar, confirme que o banco de dados (Postgres) está ligado ao projeto na Vercel.</div>;
+  if (err && !data) return <div className="banner">A ligar ao servidor de dados… Se continuar, recarregue a página daqui a instantes.</div>;
   const t = data?.totals || { visitors: 0, leads: 0, checkout: 0, sales: 0, revenue: 0 };
 
   return (
@@ -141,10 +141,11 @@ export default function Dashboard() {
       </div>
 
       <h2>Últimas vendas</h2>
-      <Table rows={data?.recentSales} empty="Ainda sem vendas registadas." cols={[['País', (r) => flag(r.loc)], ['Valor', (r) => `${fmt(r.value)} ${r.currency || '€'}`], ['Local', (r) => [r.city, r.country].filter(Boolean).join(', ') || '—'], ['Quando', (r) => when(r.ts)]]} />
+      <Table rows={data?.recentSales} empty="Ainda sem vendas registadas." cols={[['País', (r) => flag(r.loc)], ['Valor', (r) => `${fmt(r.value)} €`], ['Local', (r) => r.country || '—'], ['Quando', (r) => when(r.ts)]]} />
 
-      <h2>Últimos e-mails deixados</h2>
-      <Table rows={data?.recentLeads} empty="Ainda sem e-mails deixados." cols={[['País', (r) => flag(r.loc)], ['Nome', (r) => r.name || '—'], ['E-mail', (r) => r.email || '—'], ['Local', (r) => [r.city, r.country].filter(Boolean).join(', ') || '—'], ['Quando', (r) => when(r.ts)]]} />
+      <h2>Últimos que deixaram e-mail</h2>
+      <p className="muted" style={{ marginTop: -4, fontSize: 12 }}>Os e-mails em si não ficam guardados aqui — eles vão direto para o seu CRM/planilha (variável <code>LEAD_WEBHOOK</code> no quiz).</p>
+      <Table rows={data?.recentLeads} empty="Ainda sem e-mails deixados." cols={[['País', (r) => flag(r.loc)], ['Local', (r) => r.country || '—'], ['Quando', (r) => when(r.ts)]]} />
 
       <p className="muted" style={{ marginTop: 20, fontSize: 12 }}>Atualiza sozinho a cada 20 s. {data ? `Última atualização: ${when(data.updatedAt)}.` : ''}</p>
     </>
