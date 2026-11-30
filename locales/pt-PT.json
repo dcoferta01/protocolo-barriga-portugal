@@ -69,6 +69,9 @@
   "steps.@body_areas.options.6.label": "Flanco",
   "precheckout.price.reason": "É o preço do protocolo completo, com a aplicação, a ementa, a lista de substituições e o bónus incluídos.",
   "precheckout.faq.0.q": "Porque é que é tão acessível?",
-  "precheckout.faq.0.a": "Porque é um protocolo digital de 7 dias, entregue numa aplicação no seu telemóvel, sem consultas presenciais nem material físico. Por isso tem o protocolo completo por {price}."
+  "precheckout.faq.0.a": "Porque é um protocolo digital de 7 dias, entregue numa aplicação no seu telemóvel, sem consultas presenciais nem material físico. Por isso tem o protocolo completo por {price}.",
+  "precheckout.price.offerLabel": "",
+  "precheckout.price.normalLabel": "",
+  "precheckout.price.timerLabel": ""
  }
 }
