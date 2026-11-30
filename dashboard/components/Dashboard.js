@@ -340,7 +340,10 @@ function MetaView({ data }) {
   const cur = m.currency; const t = m.totals;
   return (
     <>
-      <p className="muted" style={{ fontSize: 12, marginTop: 14 }}>Gerenciador · {m.since} a {m.until} · atualiza sozinho a cada 3 h.</p>
+      <div className="section-head" style={{ marginTop: 14 }}>
+        <span className="muted" style={{ fontSize: 12 }}>Gerenciador · {m.since} a {m.until} · atualiza sozinho 1×/dia</span>
+        <RefreshMeta />
+      </div>
       <section className="kpis">
         <Kpi icon="💸" bg="rgba(255,107,107,.18)" label="Gasto" value={money(t.spend, cur)} sub={`${fmt(t.impressions)} impressões`} />
         <Kpi icon="📊" bg="rgba(74,158,255,.18)" label="CPM" value={money(t.cpm, cur)} sub="por mil impressões" />
@@ -354,6 +357,17 @@ function MetaView({ data }) {
       <h2>Por anúncio (criativo)</h2>
       <Table rows={m.ads} empty="Sem anúncios no período." cols={[['Anúncio', (r) => r.ad_name], ['Gasto', (r) => money(r.spend, cur)], ['CPC', (r) => money(r.cpc, cur)], ['CTR', (r) => r.ctr == null ? '—' : num1(r.ctr) + '%'], ['Compras', (r) => fmt(r.purchases)], ['CPA', (r) => money(r.cpa, cur)]]} />
     </>
+  );
+}
+
+function RefreshMeta() {
+  const [st, setSt] = useState('');
+  return (
+    <button className="btn" type="button" disabled={st === 'load'} onClick={async () => {
+      setSt('load');
+      try { const r = await (await fetch('/api/sync')).json(); setSt(r.ok ? 'ok' : 'erro'); if (r.ok) setTimeout(() => window.location.reload(), 900); }
+      catch { setSt('erro'); }
+    }}>{st === 'load' ? 'Atualizando…' : st === 'ok' ? 'Pronto ✓' : st === 'erro' ? 'Erro — tente de novo' : 'Atualizar agora'}</button>
   );
 }
 
