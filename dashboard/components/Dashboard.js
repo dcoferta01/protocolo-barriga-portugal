@@ -118,10 +118,10 @@ export default function Dashboard() {
       {/* ---------- VISÃO GERAL ---------- */}
       <div hidden={tab !== 'geral'}>
         <section className="kpis">
-          <Kpi icon="👁️" bg="rgba(123,138,160,.18)" label="Visitantes" value={fmt(t.visitors)} sub="3 países" />
-          <Kpi icon="✉️" bg="rgba(74,158,255,.18)" label="Deixaram e-mail" value={fmt(t.leads)} sub={`${pct(t.leads, t.visitors)} dos visitantes`} />
-          <Kpi icon="🛒" bg="rgba(255,159,10,.18)" label="Checkout" value={fmt(t.checkout)} sub={`${pct(t.checkout, t.visitors)} dos visitantes`} />
-          <Kpi icon="📈" bg="rgba(47,224,138,.18)" label="Conversão" value={pct(t.sales, t.visitors)} sub="visita → venda" />
+          <Kpi icon="eye" label="Visitantes" value={fmt(t.visitors)} sub="3 países" />
+          <Kpi icon="mail" label="Deixaram e-mail" value={fmt(t.leads)} sub={`${pct(t.leads, t.visitors)} dos visitantes`} />
+          <Kpi icon="cart" label="Checkout" value={fmt(t.checkout)} sub={`${pct(t.checkout, t.visitors)} dos visitantes`} />
+          <Kpi icon="trend" label="Conversão" value={pct(t.sales, t.visitors)} sub="visita → venda" />
         </section>
 
         <div className="section-head"><h2 style={{ margin: 0 }}>Mapa ao vivo</h2><span className="muted" style={{ fontSize: 12 }}>cada ponto é uma pessoa · anéis verdes = vendas</span></div>
@@ -212,8 +212,23 @@ export default function Dashboard() {
   );
 }
 
-function Kpi({ icon, bg, label, value, sub }) {
-  return <div className="kpi"><div className="kicon" style={{ background: bg }}>{icon}</div><div className="kbody"><div className="label">{label}</div><div className="value">{value}</div><div className="sub">{sub}</div></div></div>;
+function Kpi({ icon, label, value, sub }) {
+  return <div className="kpi"><div className="kicon"><Icon name={icon} /></div><div className="kbody"><div className="label">{label}</div><div className="value">{value}</div><div className="sub">{sub}</div></div></div>;
+}
+function Icon({ name }) {
+  const P = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.7, strokeLinecap: 'round', strokeLinejoin: 'round' };
+  const g = {
+    eye: <><path {...P} d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" /><circle {...P} cx="12" cy="12" r="3" /></>,
+    mail: <><rect {...P} x="3" y="5" width="18" height="14" rx="2" /><path {...P} d="m3 7 9 6 9-6" /></>,
+    cart: <><circle {...P} cx="9" cy="20" r="1" /><circle {...P} cx="18" cy="20" r="1" /><path {...P} d="M2 4h2l2.3 11.2a1 1 0 0 0 1 .8h8.6a1 1 0 0 0 1-.8L20 8H6" /></>,
+    trend: <><path {...P} d="m3 17 6-6 4 4 8-8" /><path {...P} d="M15 7h6v6" /></>,
+    wallet: <><rect {...P} x="3" y="6" width="18" height="13" rx="2" /><path {...P} d="M3 10h18" /><circle cx="17" cy="14" r="1.1" fill="currentColor" /></>,
+    bars: <path {...P} d="M6 20v-6M12 20V5M18 20v-9" />,
+    cursor: <path {...P} d="m5 4 6 15 2.2-6.8L20 10Z" />,
+    target: <><circle {...P} cx="12" cy="12" r="8" /><circle {...P} cx="12" cy="12" r="4" /><circle cx="12" cy="12" r="1.1" fill="currentColor" /></>,
+    euro: <><path {...P} d="M16 7a6 6 0 1 0 0 10" /><path {...P} d="M5 10h8M5 14h8" /></>,
+  };
+  return <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true">{g[name] || null}</svg>;
 }
 
 function SalesTicker({ sales, revenue }) {
@@ -347,12 +362,12 @@ function MetaView({ data }) {
         <RefreshMeta />
       </div>
       <section className="kpis">
-        <div className="kpi"><div className="kicon" style={{ background: 'rgba(255,107,107,.18)' }}>💸</div><div className="kbody"><div className="label">Gasto</div><div className="value">{money(t.spend, cur)}</div><div className="sub">{rate ? <b style={{ color: 'var(--fg)' }}>{brl(t.spend)}</b> : `${fmt(t.impressions)} impressões`}</div></div></div>
-        <Kpi icon="📊" bg="rgba(74,158,255,.18)" label="CPM" value={money(t.cpm, cur)} sub="por mil impressões" />
-        <Kpi icon="🖱️" bg="rgba(90,200,250,.18)" label="CPC" value={money(t.cpc, cur)} sub={`CTR ${num1(t.ctr)}%`} />
-        <Kpi icon="🎯" bg="rgba(255,159,10,.18)" label="CPA (pixel)" value={money(t.cpa, cur)} sub={`${fmt(t.purchases)} compras`} />
-        <Kpi icon="✉️" bg="rgba(74,158,255,.18)" label="Custo por e-mail" value={money(t.custoPorLeadSite, cur)} sub="gasto ÷ e-mails do site" />
-        <Kpi icon="💶" bg="rgba(47,224,138,.18)" label="Custo por venda" value={money(t.custoPorVendaSite, cur)} sub={t.roas ? `ROAS ${num1(t.roas)}` : 'gasto ÷ vendas'} />
+        <div className="kpi"><div className="kicon"><Icon name="wallet" /></div><div className="kbody"><div className="label">Gasto</div><div className="value">{money(t.spend, cur)}</div><div className="sub">{rate ? <b style={{ color: 'var(--fg)' }}>{brl(t.spend)}</b> : `${fmt(t.impressions)} impressões`}</div></div></div>
+        <Kpi icon="bars" label="CPM" value={money(t.cpm, cur)} sub="por mil impressões" />
+        <Kpi icon="cursor" label="CPC" value={money(t.cpc, cur)} sub={`CTR ${num1(t.ctr)}%`} />
+        <Kpi icon="target" label="CPA (pixel)" value={money(t.cpa, cur)} sub={`${fmt(t.purchases)} compras`} />
+        <Kpi icon="mail" label="Custo por e-mail" value={money(t.custoPorLeadSite, cur)} sub="gasto ÷ e-mails do site" />
+        <Kpi icon="euro" label="Custo por venda" value={money(t.custoPorVendaSite, cur)} sub={t.roas ? `ROAS ${num1(t.roas)}` : 'gasto ÷ vendas'} />
       </section>
       <h2>Por campanha</h2>
       <Table rows={m.campaigns} empty="Sem campanhas no período." cols={[['Campanha', (r) => r.name], ['Gasto (US$)', (r) => money(r.spend, cur)], ['Gasto (R$)', (r) => brl(r.spend) || '—'], ['CPM', (r) => money(r.cpm, cur)], ['CPC', (r) => money(r.cpc, cur)], ['CTR', (r) => r.ctr == null ? '—' : num1(r.ctr) + '%'], ['Compras', (r) => fmt(r.purchases)], ['CPA', (r) => money(r.cpa, cur)]]} />
