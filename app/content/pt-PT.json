@@ -1,0 +1,143 @@
+{
+  "lang": "pt-PT",
+  "brand": "Protocolo Barriga das 18h",
+  "short": "Protocolo Barriga",
+  "title": "Protocolo Barriga das 18h",
+  "description": "O seu guia de 7 dias: o passo a passo de cada dia, a ementa e as substituições simples.",
+  "tabs": { "home": "Início", "days": "7 dias", "menu": "Ementa", "swaps": "Trocas", "progress": "Progresso" },
+  "home": {
+    "title": "O seu protocolo de 7 dias",
+    "subtitle": "Um passo de cada vez. Hábitos simples que cabem no seu dia.",
+    "seal": "7 dias · passo a passo",
+    "welcome": {
+      "title": "Bem-vinda 👋",
+      "text": "Este guia reúne, num só sítio, o seu plano dos 7 dias, a ementa e as substituições. A ideia é simples: jantar mais cedo e leve, beber água e cuidar da rotina. Faça ao seu ritmo."
+    },
+    "how": {
+      "title": "Como funciona",
+      "steps": [
+        { "icon": "days", "title": "Siga um dia de cada vez", "text": "Cada dia tem um foco e pequenas ações para manhã, tarde e noite." },
+        { "icon": "menu", "title": "Use a ementa como guia", "text": "Opções leves e fáceis para cada refeição — escolha a que mais gosta." },
+        { "icon": "swaps", "title": "Troque com inteligência", "text": "Substituições simples que reduzem açúcar e peso sem sofrimento." },
+        { "icon": "progress", "title": "Marque o seu progresso", "text": "Água e hábitos do dia, para manter a constância." }
+      ]
+    },
+    "promise": {
+      "title": "A regra das 18h",
+      "text": "Sempre que possível, faça um jantar leve e mais cedo. Dar descanso à digestão à noite é o coração deste protocolo."
+    }
+  },
+  "days": {
+    "title": "Plano de 7 dias",
+    "lead": "Toque num dia para abrir. Comece pelo Dia 1.",
+    "dayWord": "DIA",
+    "items": [
+      {
+        "title": "Começar com leveza",
+        "focus": "Hidratação e rotina",
+        "blocks": [
+          { "label": "Manhã", "items": ["Beber um copo de água ao acordar", "Pequeno-almoço com proteína (ovos ou iogurte natural)"] },
+          { "label": "Tarde", "items": ["Almoço com metade do prato de legumes", "Beber água entre as refeições"] },
+          { "label": "Noite", "items": ["Jantar leve, de preferência até às 18h", "Chá sem açúcar depois do jantar"] }
+        ],
+        "tip": "Encha uma garrafa de água e deixe-a à vista. O que está à vista, bebe-se."
+      },
+      {
+        "title": "Jantar mais cedo",
+        "focus": "A regra das 18h na prática",
+        "blocks": [
+          { "label": "Manhã", "items": ["Pequeno-almoço reforçado para aguentar a manhã", "Fruta a meio da manhã, se tiver fome"] },
+          { "label": "Tarde", "items": ["Almoço completo e colorido", "Lanche leve ao fim da tarde"] },
+          { "label": "Noite", "items": ["Antecipe o jantar: sopa ou omelete de legumes", "Evite petiscar depois do jantar"] }
+        ],
+        "tip": "Se jantar cedo lhe parece difícil, recue 30 minutos por dia até chegar ao seu horário ideal."
+      },
+      {
+        "title": "Pôr o corpo em movimento",
+        "focus": "Movimento suave",
+        "blocks": [
+          { "label": "Manhã", "items": ["Alongar 5 minutos ao acordar"] },
+          { "label": "Tarde", "items": ["Caminhar 20 a 30 minutos", "Subir escadas em vez do elevador"] },
+          { "label": "Noite", "items": ["Jantar leve e cedo", "Passeio curto depois de jantar, se der"] }
+        ],
+        "tip": "Não precisa de ginásio. Caminhar todos os dias já faz diferença."
+      },
+      {
+        "title": "Mais fibra, mais saciedade",
+        "focus": "Comer e ficar satisfeita",
+        "blocks": [
+          { "label": "Manhã", "items": ["Aveia ou pão integral no pequeno-almoço"] },
+          { "label": "Tarde", "items": ["Legumes e leguminosas (grão, feijão, lentilhas) ao almoço"] },
+          { "label": "Noite", "items": ["Sopa de legumes ao jantar", "Beber água ao longo do dia"] }
+        ],
+        "tip": "A fibra dá saciedade. Comece as refeições pelos legumes."
+      },
+      {
+        "title": "Menos açúcar escondido",
+        "focus": "Cortar o doce sem sofrer",
+        "blocks": [
+          { "label": "Manhã", "items": ["Trocar sumo de pacote por fruta inteira"] },
+          { "label": "Tarde", "items": ["Fruta ou frutos secos no lugar de bolachas"] },
+          { "label": "Noite", "items": ["Jantar leve até às 18h", "Chá ou água com limão em vez de doce"] }
+        ],
+        "tip": "A vontade de doce costuma passar em 10 minutos. Beba água e espere."
+      },
+      {
+        "title": "Descansar bem",
+        "focus": "Sono e recuperação",
+        "blocks": [
+          { "label": "Manhã", "items": ["Apanhar luz natural logo de manhã"] },
+          { "label": "Tarde", "items": ["Reduzir o café a partir da tarde"] },
+          { "label": "Noite", "items": ["Jantar leve e cedo", "Desligar ecrãs 30 minutos antes de dormir"] }
+        ],
+        "tip": "Dormir bem ajuda a controlar a fome no dia seguinte."
+      },
+      {
+        "title": "Consolidar o hábito",
+        "focus": "Juntar tudo",
+        "blocks": [
+          { "label": "Manhã", "items": ["Água ao acordar + pequeno-almoço com proteína"] },
+          { "label": "Tarde", "items": ["Almoço equilibrado + caminhada"] },
+          { "label": "Noite", "items": ["Jantar leve até às 18h", "Celebrar a semana que completou"] }
+        ],
+        "tip": "Escolha os 2 ou 3 hábitos que mais gostou e mantenha-os na próxima semana."
+      }
+    ]
+  },
+  "menu": {
+    "title": "Ementa de apoio",
+    "lead": "Sugestões leves para cada refeição. Escolha uma opção de cada.",
+    "meals": [
+      { "icon": "sun", "name": "Pequeno-almoço", "time": "ao acordar", "options": ["Iogurte natural + fruta + aveia", "Ovos mexidos + pão integral", "Papas de aveia com canela"] },
+      { "icon": "plate", "name": "Almoço", "time": "a refeição principal", "options": ["Peixe ou frango grelhado + legumes + arroz/batata", "Salada completa com grão-de-bico e atum", "Legumes salteados com ovo"] },
+      { "icon": "cup", "name": "Lanche", "time": "ao fim da tarde", "options": ["Fruta + punhado de frutos secos", "Iogurte natural", "Chá sem açúcar + tosta integral"] },
+      { "icon": "moon", "name": "Jantar (até às 18h)", "time": "leve e cedo", "options": ["Sopa de legumes", "Omelete de legumes", "Salada morna de legumes assados"] }
+    ]
+  },
+  "swaps": {
+    "title": "Trocas inteligentes",
+    "lead": "Pequenas substituições com grande efeito ao longo da semana.",
+    "items": [
+      { "from": "Refrigerante", "to": "Água com limão e hortelã" },
+      { "from": "Pão branco", "to": "Pão integral" },
+      { "from": "Batata frita", "to": "Batata no forno" },
+      { "from": "Açúcar no café", "to": "Café simples ou com canela" },
+      { "from": "Bolachas", "to": "Frutos secos" },
+      { "from": "Sumo de pacote", "to": "Fruta inteira" },
+      { "from": "Molhos cremosos", "to": "Azeite + ervas aromáticas" },
+      { "from": "Petisco à noite", "to": "Chá sem açúcar" },
+      { "from": "Leite com chocolate", "to": "Iogurte natural" },
+      { "from": "Fritos", "to": "Grelhados ou no forno" }
+    ]
+  },
+  "progress": {
+    "title": "O seu dia",
+    "lead": "Marque o que já fez hoje. Reinicia todos os dias.",
+    "water": { "goal": 8, "label": "copos de água hoje" },
+    "checklist": {
+      "title": "Hábitos de hoje",
+      "items": ["Bebi água ao longo do dia", "Jantei leve e cedo (regra das 18h)", "Mexi-me pelo menos 20 minutos", "Evitei açúcar entre refeições", "Dormi o suficiente"]
+    }
+  },
+  "note": "Este guia tem fins informativos e de bem-estar e não substitui o acompanhamento de um médico ou nutricionista. Em caso de dúvida ou condição de saúde, consulte um profissional."
+}

@@ -1,0 +1,130 @@
+:root{
+  --bg:#f4f1ea; --card:#ffffff; --ink:#18241e; --ink-2:#5c6b63;
+  --line:#e7e2d7; --accent:#1f7a5a; --accent-ink:#0e3d2c; --accent-soft:#e7f2ec;
+  --gold:#c8a04e; --shadow:0 1px 2px rgba(20,36,30,.06),0 8px 24px rgba(20,36,30,.06);
+  --radius:18px; --tab-h:72px;
+}
+@media (prefers-color-scheme:dark){
+  :root{ --bg:#0f1713; --card:#15201a; --ink:#eef3ef; --ink-2:#9db0a6;
+    --line:#223029; --accent:#4cc795; --accent-ink:#bdebd6; --accent-soft:#17271f;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 26px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  -webkit-font-smoothing:antialiased; padding-bottom:calc(var(--tab-h) + env(safe-area-inset-bottom));
+  overscroll-behavior-y:none;
+}
+#app{max-width:560px; margin:0 auto; padding:0 16px 24px}
+.hidden{display:none !important}
+
+/* ---------- cabeçalho ---------- */
+.hero{
+  position:relative; margin:0 -16px 14px; padding:44px 22px 26px;
+  background:radial-gradient(130% 100% at 50% 0,#1f7a5a 0,#14241d 72%);
+  color:#eafaf2; text-align:center; border-radius:0 0 26px 26px; overflow:hidden;
+  padding-top:calc(34px + env(safe-area-inset-top));
+}
+.hero .kicker{font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:#bfe8d5; font-weight:700}
+.hero h1{font-size:25px; line-height:1.2; margin:8px 0 6px; font-weight:800; letter-spacing:-.01em}
+.hero p{margin:0; color:#cfeadd; font-size:14px}
+.hero .seal{display:inline-flex; gap:7px; align-items:center; margin-top:14px; background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.18); padding:6px 13px; border-radius:99px; font-size:12.5px; font-weight:600}
+.hero .seal svg{width:15px;height:15px;stroke:#eafaf2;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ---------- títulos de secção ---------- */
+.eyebrow{display:flex; align-items:center; gap:9px; margin:22px 2px 12px}
+.eyebrow b{font-size:18px; font-weight:800; letter-spacing:-.01em}
+.eyebrow .n{width:26px;height:26px;border-radius:9px;background:var(--accent-soft);color:var(--accent-ink);
+  display:grid;place-items:center;font-size:13px;font-weight:800;flex:none}
+.lead{color:var(--ink-2); margin:-4px 2px 16px; font-size:14.5px}
+
+/* ---------- cartões ---------- */
+.card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:16px 17px; margin:12px 0}
+.card h3{margin:0 0 6px; font-size:16px; font-weight:800}
+.card p{margin:0; color:var(--ink-2); font-size:14.5px}
+
+/* passos como funciona */
+.steps{display:grid; gap:10px}
+.step{display:flex; gap:13px; align-items:flex-start; background:var(--card); border:1px solid var(--line);
+  border-radius:14px; padding:13px 14px; box-shadow:var(--shadow)}
+.step .ic{width:40px;height:40px;border-radius:12px;background:var(--accent-soft);display:grid;place-items:center;flex:none}
+.step .ic svg{width:21px;height:21px;stroke:var(--accent);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.step b{display:block; font-size:15px}
+.step span{color:var(--ink-2); font-size:13.5px}
+
+/* ---------- dias (acordeão) ---------- */
+.day{background:var(--card); border:1px solid var(--line); border-radius:16px; margin:11px 0; overflow:hidden; box-shadow:var(--shadow)}
+.day summary{list-style:none; cursor:pointer; padding:15px 16px; display:flex; align-items:center; gap:13px}
+.day summary::-webkit-details-marker{display:none}
+.day .dnum{width:44px;height:44px;border-radius:13px;background:linear-gradient(145deg,#1f7a5a,#14241d);color:#eafaf2;
+  display:grid;place-items:center;font-weight:800;flex:none;line-height:1;text-align:center}
+.day .dnum small{display:block;font-size:9px;font-weight:700;opacity:.8;letter-spacing:.08em}
+.day .dnum b{font-size:19px}
+.day .dttl{flex:1;min-width:0}
+.day .dttl b{display:block;font-size:15.5px;font-weight:800}
+.day .dttl span{color:var(--ink-2);font-size:13px}
+.day .chev{transition:transform .2s; color:var(--ink-2); flex:none}
+.day[open] .chev{transform:rotate(180deg)}
+.day .body{padding:2px 16px 16px}
+.block{border-top:1px solid var(--line); padding:12px 0 4px}
+.block:first-child{border-top:0}
+.block .bh{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px;color:var(--accent-ink);margin-bottom:5px}
+.block .bh i{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
+.block ul{margin:0;padding-left:18px;color:var(--ink);font-size:14.5px}
+.block li{margin:3px 0}
+.tip{display:flex;gap:9px;background:var(--accent-soft);border-radius:12px;padding:11px 13px;margin-top:12px;font-size:13.5px;color:var(--accent-ink)}
+.tip svg{flex:none;width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8}
+
+/* ---------- ementa ---------- */
+.meal{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 16px;margin:11px 0;box-shadow:var(--shadow)}
+.meal .mh{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.meal .mh .ic{width:34px;height:34px;border-radius:10px;background:var(--accent-soft);display:grid;place-items:center;flex:none}
+.meal .mh .ic svg{width:18px;height:18px;stroke:var(--accent);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.meal .mh b{font-size:15.5px;font-weight:800}
+.meal .mh span{display:block;font-size:12px;color:var(--ink-2)}
+.opt{display:flex;gap:9px;padding:7px 0;border-top:1px dashed var(--line);font-size:14.5px}
+.opt:first-of-type{border-top:0}
+.opt em{color:var(--accent);font-style:normal;font-weight:800;flex:none}
+
+/* ---------- trocas ---------- */
+.swap{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);
+  border-radius:14px;padding:12px 14px;margin:9px 0;box-shadow:var(--shadow)}
+.swap .from{flex:1;color:var(--ink-2);text-decoration:line-through;text-decoration-color:var(--line);font-size:14px}
+.swap .arrow{color:var(--accent);flex:none}
+.swap .to{flex:1;font-weight:700;font-size:14.5px}
+
+/* ---------- progresso ---------- */
+.water{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow);text-align:center}
+.cups{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0 6px}
+.cup{width:34px;height:44px;border-radius:7px 7px 10px 10px;border:2px solid var(--accent);background:transparent;cursor:pointer;position:relative;transition:background .15s;padding:0}
+.cup.on{background:var(--accent)}
+.water .big{font-size:30px;font-weight:800}
+.check{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);
+  border-radius:13px;padding:12px 14px;margin:9px 0;box-shadow:var(--shadow);cursor:pointer}
+.check .box{width:24px;height:24px;border-radius:7px;border:2px solid var(--accent);flex:none;display:grid;place-items:center}
+.check .box svg{width:15px;height:15px;stroke:#fff;fill:none;stroke-width:2.4;opacity:0}
+.check.on .box{background:var(--accent)}
+.check.on .box svg{opacity:1}
+.check.on span{color:var(--ink-2);text-decoration:line-through}
+.check span{font-size:14.5px}
+
+/* ---------- rodapé/aviso ---------- */
+.note{margin:20px 2px 6px;color:var(--ink-2);font-size:12px;line-height:1.5;text-align:center}
+.brandfoot{text-align:center;color:var(--ink-2);font-size:12px;margin:14px 0 2px;font-weight:600}
+
+/* ---------- barra de abas ---------- */
+#tabbar{position:fixed;left:0;right:0;bottom:0;height:calc(var(--tab-h) + env(safe-area-inset-bottom));
+  padding-bottom:env(safe-area-inset-bottom);
+  background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(12px);
+  border-top:1px solid var(--line);display:flex;z-index:30}
+#tabbar button{flex:1;background:none;border:0;cursor:pointer;color:var(--ink-2);font:inherit;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px 2px;font-size:10.5px;font-weight:600}
+#tabbar button svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#tabbar button.on{color:var(--accent)}
+#tabbar button.on svg{stroke:var(--accent)}
+@media(min-width:560px){#tabbar{max-width:560px;margin:0 auto;border-radius:18px 18px 0 0;border:1px solid var(--line)}}
+.fade{animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}

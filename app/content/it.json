@@ -1,0 +1,143 @@
+{
+  "lang": "it",
+  "brand": "Protocollo Pancia delle 18",
+  "short": "Protocollo Pancia",
+  "title": "Protocollo Pancia delle 18",
+  "description": "La tua guida di 7 giorni: il percorso di ogni giorno, il menù e le sostituzioni semplici.",
+  "tabs": { "home": "Inizio", "days": "7 giorni", "menu": "Menù", "swaps": "Scambi", "progress": "Progressi" },
+  "home": {
+    "title": "Il tuo protocollo di 7 giorni",
+    "subtitle": "Un passo alla volta. Abitudini semplici che entrano nella tua giornata.",
+    "seal": "7 giorni · passo dopo passo",
+    "welcome": {
+      "title": "Benvenuta 👋",
+      "text": "Questa guida riunisce in un solo posto il tuo piano dei 7 giorni, il menù e le sostituzioni. L'idea è semplice: cenare prima e leggero, bere acqua e curare la routine. Vai al tuo ritmo."
+    },
+    "how": {
+      "title": "Come funziona",
+      "steps": [
+        { "icon": "days", "title": "Segui un giorno alla volta", "text": "Ogni giorno ha un obiettivo e piccole azioni per mattina, pomeriggio e sera." },
+        { "icon": "menu", "title": "Usa il menù come guida", "text": "Opzioni leggere e facili per ogni pasto — scegli quella che preferisci." },
+        { "icon": "swaps", "title": "Sostituisci con intelligenza", "text": "Scambi semplici che riducono zucchero e peso senza sacrifici." },
+        { "icon": "progress", "title": "Segna i tuoi progressi", "text": "Acqua e abitudini del giorno, per mantenere la costanza." }
+      ]
+    },
+    "promise": {
+      "title": "La regola delle 18",
+      "text": "Quando possibile, fai una cena leggera e in anticipo. Dare riposo alla digestione la sera è il cuore di questo protocollo."
+    }
+  },
+  "days": {
+    "title": "Piano di 7 giorni",
+    "lead": "Tocca un giorno per aprirlo. Comincia dal Giorno 1.",
+    "dayWord": "GIORNO",
+    "items": [
+      {
+        "title": "Iniziare con leggerezza",
+        "focus": "Idratazione e routine",
+        "blocks": [
+          { "label": "Mattina", "items": ["Bere un bicchiere d'acqua appena sveglia", "Colazione con proteine (uova o yogurt naturale)"] },
+          { "label": "Pomeriggio", "items": ["Pranzo con metà piatto di verdure", "Bere acqua tra i pasti"] },
+          { "label": "Sera", "items": ["Cena leggera, possibilmente entro le 18", "Tisana senza zucchero dopo cena"] }
+        ],
+        "tip": "Riempi una bottiglia d'acqua e tienila in vista. Ciò che si vede, si beve."
+      },
+      {
+        "title": "Cenare prima",
+        "focus": "La regola delle 18 in pratica",
+        "blocks": [
+          { "label": "Mattina", "items": ["Colazione più ricca per arrivare a mezzogiorno", "Frutta a metà mattina, se hai fame"] },
+          { "label": "Pomeriggio", "items": ["Pranzo completo e colorato", "Spuntino leggero nel tardo pomeriggio"] },
+          { "label": "Sera", "items": ["Anticipa la cena: zuppa o frittata di verdure", "Evita di piluccare dopo cena"] }
+        ],
+        "tip": "Se cenare presto ti sembra difficile, anticipa di 30 minuti al giorno fino al tuo orario ideale."
+      },
+      {
+        "title": "Mettere il corpo in movimento",
+        "focus": "Movimento dolce",
+        "blocks": [
+          { "label": "Mattina", "items": ["Allungamenti per 5 minuti appena sveglia"] },
+          { "label": "Pomeriggio", "items": ["Camminare 20-30 minuti", "Fare le scale invece dell'ascensore"] },
+          { "label": "Sera", "items": ["Cena leggera e in anticipo", "Breve passeggiata dopo cena, se puoi"] }
+        ],
+        "tip": "Non serve la palestra. Camminare ogni giorno fa già la differenza."
+      },
+      {
+        "title": "Più fibre, più sazietà",
+        "focus": "Mangiare e sentirsi sazia",
+        "blocks": [
+          { "label": "Mattina", "items": ["Avena o pane integrale a colazione"] },
+          { "label": "Pomeriggio", "items": ["Verdure e legumi (ceci, fagioli, lenticchie) a pranzo"] },
+          { "label": "Sera", "items": ["Zuppa di verdure a cena", "Bere acqua durante la giornata"] }
+        ],
+        "tip": "Le fibre danno sazietà. Inizia i pasti dalle verdure."
+      },
+      {
+        "title": "Meno zucchero nascosto",
+        "focus": "Ridurre il dolce senza soffrire",
+        "blocks": [
+          { "label": "Mattina", "items": ["Sostituire il succo confezionato con frutta intera"] },
+          { "label": "Pomeriggio", "items": ["Frutta o frutta secca al posto dei biscotti"] },
+          { "label": "Sera", "items": ["Cena leggera entro le 18", "Tisana o acqua e limone invece del dolce"] }
+        ],
+        "tip": "La voglia di dolce di solito passa in 10 minuti. Bevi acqua e aspetta."
+      },
+      {
+        "title": "Riposare bene",
+        "focus": "Sonno e recupero",
+        "blocks": [
+          { "label": "Mattina", "items": ["Prendere luce naturale appena sveglia"] },
+          { "label": "Pomeriggio", "items": ["Ridurre il caffè dal pomeriggio in poi"] },
+          { "label": "Sera", "items": ["Cena leggera e in anticipo", "Spegnere gli schermi 30 minuti prima di dormire"] }
+        ],
+        "tip": "Dormire bene aiuta a controllare la fame il giorno dopo."
+      },
+      {
+        "title": "Consolidare l'abitudine",
+        "focus": "Mettere tutto insieme",
+        "blocks": [
+          { "label": "Mattina", "items": ["Acqua al risveglio + colazione con proteine"] },
+          { "label": "Pomeriggio", "items": ["Pranzo equilibrato + camminata"] },
+          { "label": "Sera", "items": ["Cena leggera entro le 18", "Festeggiare la settimana completata"] }
+        ],
+        "tip": "Scegli le 2 o 3 abitudini che ti sono piaciute di più e mantienile la settimana prossima."
+      }
+    ]
+  },
+  "menu": {
+    "title": "Menù di supporto",
+    "lead": "Idee leggere per ogni pasto. Scegline una per ciascuno.",
+    "meals": [
+      { "icon": "sun", "name": "Colazione", "time": "al risveglio", "options": ["Yogurt naturale + frutta + avena", "Uova strapazzate + pane integrale", "Porridge d'avena con cannella"] },
+      { "icon": "plate", "name": "Pranzo", "time": "il pasto principale", "options": ["Pesce o pollo alla griglia + verdure + riso/patate", "Insalata completa con ceci e tonno", "Verdure saltate con uovo"] },
+      { "icon": "cup", "name": "Spuntino", "time": "nel pomeriggio", "options": ["Frutta + una manciata di frutta secca", "Yogurt naturale", "Tisana senza zucchero + fetta integrale"] },
+      { "icon": "moon", "name": "Cena (entro le 18)", "time": "leggera e presto", "options": ["Zuppa di verdure", "Frittata di verdure", "Insalata tiepida di verdure al forno"] }
+    ]
+  },
+  "swaps": {
+    "title": "Scambi intelligenti",
+    "lead": "Piccole sostituzioni con grande effetto nel corso della settimana.",
+    "items": [
+      { "from": "Bibita gassata", "to": "Acqua con limone e menta" },
+      { "from": "Pane bianco", "to": "Pane integrale" },
+      { "from": "Patatine fritte", "to": "Patate al forno" },
+      { "from": "Zucchero nel caffè", "to": "Caffè semplice o con cannella" },
+      { "from": "Biscotti", "to": "Frutta secca" },
+      { "from": "Succo confezionato", "to": "Frutta intera" },
+      { "from": "Salse cremose", "to": "Olio d'oliva + erbe aromatiche" },
+      { "from": "Spuntino serale", "to": "Tisana senza zucchero" },
+      { "from": "Latte al cioccolato", "to": "Yogurt naturale" },
+      { "from": "Fritti", "to": "Alla griglia o al forno" }
+    ]
+  },
+  "progress": {
+    "title": "La tua giornata",
+    "lead": "Segna ciò che hai già fatto oggi. Si azzera ogni giorno.",
+    "water": { "goal": 8, "label": "bicchieri d'acqua oggi" },
+    "checklist": {
+      "title": "Abitudini di oggi",
+      "items": ["Ho bevuto acqua durante la giornata", "Ho cenato leggero e presto (regola delle 18)", "Mi sono mossa almeno 20 minuti", "Ho evitato lo zucchero tra i pasti", "Ho dormito a sufficienza"]
+    }
+  },
+  "note": "Questa guida ha finalità informative e di benessere e non sostituisce il parere di un medico o di un nutrizionista. In caso di dubbi o condizioni di salute, consulta un professionista."
+}

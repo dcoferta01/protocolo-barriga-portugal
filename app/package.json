@@ -1,0 +1,9 @@
+{
+  "name": "protocolo-barriga-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "App entregável (PWA) do Protocolo Barriga das 18h — PT/IT/FR",
+  "scripts": {
+    "build": "node build.cjs"
+  }
+}
