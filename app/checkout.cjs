@@ -11,8 +11,9 @@ const MONICA = 'data:image/webp;base64,' + fs.readFileSync(path.join(ROOT, 'src'
 
 const BASE = `*{box-sizing:border-box;margin:0;padding:0}
   :root{--gold:#d9b45b;--gold2:#f0d79a;--ink:#f3eee2;--mut:#c3cabf}
+  html,body{height:100%;width:100%;background:#0d1411}
   body{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink)}
-  .bg{background:radial-gradient(90% 120% at 50% 0,#1f3a2c 0,#0d1411 62%);position:relative;overflow:hidden;width:100%;height:100%}
+  .bg{background:radial-gradient(90% 120% at 50% 0,#1f3a2c 0,#0d1411 62%);position:absolute;inset:0;overflow:hidden;width:100%;height:100%}
   .frame{position:absolute;inset:16px;border:2px solid rgba(217,180,91,.45);border-radius:16px;pointer-events:none}
   .frame::after{content:"";position:absolute;inset:7px;border:1px solid rgba(217,180,91,.2);border-radius:11px}
   .gold{color:var(--gold)} .serif{font-family:Georgia,"Times New Roman",serif}
