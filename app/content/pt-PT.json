@@ -4,6 +4,21 @@
   "short": "Protocolo Barriga",
   "title": "Protocolo Barriga das 18h",
   "description": "O seu guia de 7 dias: o passo a passo de cada dia, a ementa e as substituições simples.",
+  "cover": {
+    "kicker": "MÉTODO EXCLUSIVO DAS 18H",
+    "title": "Seque a barriga em 7 dias",
+    "sub": "O protocolo simples que desincha, reduz medidas e devolve a sua autoestima — sem dieta maluca nem ginásio.",
+    "badges": ["7 DIAS", "PASSO A PASSO", "100% EM CASA"]
+  },
+  "wins": {
+    "title": "O que vai sentir, fase a fase",
+    "lead": "Resultados reais, já nos primeiros dias — se seguir o passo a passo.",
+    "items": [
+      { "tag": "Dias 1 e 2", "title": "Desinchar e aliviar", "text": "Menos inchaço e barriga mais leve logo ao acordar. A balança começa a mexer." },
+      { "tag": "Dias 3 e 4", "title": "A roupa a assentar", "text": "As calças a fechar com mais folga e muito mais energia no dia a dia." },
+      { "tag": "Dias 5 a 7", "title": "Barriga mais lisa", "text": "Barriga visivelmente mais lisa, menos medidas e a autoestima lá no alto." }
+    ]
+  },
   "tabs": { "home": "Início", "days": "7 dias", "menu": "Ementa", "swaps": "Trocas", "progress": "Progresso" },
   "home": {
     "title": "O seu protocolo de 7 dias",
