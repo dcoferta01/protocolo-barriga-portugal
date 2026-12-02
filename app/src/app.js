@@ -4,6 +4,7 @@
   const tabbar = document.getElementById('tabbar');
   const el = (h) => { const d = document.createElement('div'); d.innerHTML = h; return d.firstElementChild; };
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const head = (t) => `<h2 class="sectitle display">${esc(t)}</h2>`;
 
   const I = {
     home: '<svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9"/></svg>',
@@ -26,18 +27,26 @@
   // ---------- secções ----------
   function home() {
     const h = C.home || {};
+    const cov = C.cover || { kicker: C.brand, title: h.title, sub: h.subtitle, badges: [] };
+    const badges = (cov.badges || []).map((b) => `<span class="badge">${esc(b)}</span>`).join('');
     const steps = (h.how?.steps || []).map((s) => `
       <div class="step"><div class="ic">${I[s.icon] || I.bulb}</div>
       <div><b>${esc(s.title)}</b><span>${esc(s.text)}</span></div></div>`).join('');
+    const wins = (C.wins?.items || []).map((w, i) => `
+      <div class="win"><div class="wtag">${esc(w.tag)}</div>
+      <div class="wrow"><div class="wnum">0${i + 1}</div><div><b>${esc(w.title)}</b><span>${esc(w.text)}</span></div></div></div>`).join('');
     return `
       <div class="hero">
-        <div class="kicker">${esc(C.brand || '')}</div>
-        <h1>${esc(h.title || '')}</h1>
-        <p>${esc(h.subtitle || '')}</p>
-        ${h.seal ? `<div class="seal">${I.check}${esc(h.seal)}</div>` : ''}
+        <img class="logo" src="icon-192.png" alt="" />
+        <div class="kicker">${esc(cov.kicker || '')}</div>
+        <h1 class="display">${esc(cov.title || '')}</h1>
+        <div class="rule"></div>
+        <p>${esc(cov.sub || '')}</p>
+        ${badges ? `<div class="badges">${badges}</div>` : ''}
       </div>
-      ${h.welcome ? `<div class="card"><h3>${esc(h.welcome.title)}</h3><p>${esc(h.welcome.text)}</p></div>` : ''}
-      <div class="eyebrow"><span class="n">?</span><b>${esc(h.how?.title || '')}</b></div>
+      ${C.wins ? `${head(C.wins.title)}${C.wins.lead ? `<p class="lead">${esc(C.wins.lead)}</p>` : ''}<div class="wins">${wins}</div>` : ''}
+      ${h.welcome ? `<div class="card" style="margin-top:14px"><h3>${esc(h.welcome.title)}</h3><p>${esc(h.welcome.text)}</p></div>` : ''}
+      ${head(h.how?.title || '')}
       <div class="steps">${steps}</div>
       ${h.promise ? `<div class="card" style="margin-top:14px"><h3>${esc(h.promise.title)}</h3><p>${esc(h.promise.text)}</p></div>` : ''}`;
   }
@@ -55,7 +64,7 @@
         <div class="body">${blocks}${day.tip ? `<div class="tip">${I.bulb}<span>${esc(day.tip)}</span></div>` : ''}</div>
       </details>`;
     }).join('');
-    return `<div class="eyebrow"><span class="n">7</span><b>${esc(d.title || '')}</b></div>
+    return `${head(d.title || '')}
       ${d.lead ? `<p class="lead">${esc(d.lead)}</p>` : ''}${items}`;
   }
 
@@ -65,7 +74,7 @@
       <div class="meal fade"><div class="mh"><div class="ic">${mealIcon[meal.icon] || mealIcon.plate}</div>
       <div><b>${esc(meal.name)}</b><span>${esc(meal.time || '')}</span></div></div>
       ${(meal.options || []).map((o) => `<div class="opt"><em>•</em><span>${esc(o)}</span></div>`).join('')}</div>`).join('');
-    return `<div class="eyebrow"><span class="n">${I.menu.includes('svg') ? '🍽' : ''}</span><b>${esc(m.title || '')}</b></div>
+    return `${head(m.title || '')}
       ${m.lead ? `<p class="lead">${esc(m.lead)}</p>` : ''}${meals}`;
   }
 
@@ -73,7 +82,7 @@
     const s = C.swaps || {};
     const items = (s.items || []).map((x) => `
       <div class="swap fade"><div class="from">${esc(x.from)}</div><div class="arrow">${I.arrow}</div><div class="to">${esc(x.to)}</div></div>`).join('');
-    return `<div class="eyebrow"><span class="n">↔</span><b>${esc(s.title || '')}</b></div>
+    return `${head(s.title || '')}
       ${s.lead ? `<p class="lead">${esc(s.lead)}</p>` : ''}${items}`;
   }
 
@@ -88,15 +97,15 @@
     const checks = get('checks', {});
 
     const wrap = el(`<div>
-      <div class="eyebrow"><span class="n">${I.progress.includes('svg') ? '✓' : ''}</span><b>${esc(p.title || '')}</b></div>
+      ${head(p.title || '')}
       ${p.lead ? `<p class="lead">${esc(p.lead)}</p>` : ''}
       <div class="water"><div class="big"><span class="wn">${water}</span> / ${goal}</div>
         <div style="color:var(--ink-2);font-size:13px">${esc(p.water?.label || '')}</div>
         <div class="cups"></div></div>
-      <div class="eyebrow" style="margin-top:22px"><b>${esc(p.checklist?.title || '')}</b></div>
+      ${head(p.checklist?.title || '')}
       <div class="checks"></div>
       ${C.note ? `<p class="note">${esc(C.note)}</p>` : ''}
-      <p class="brandfoot">${esc(C.brand || '')}</p></div>`);
+      <div class="brandfoot"><img src="icon-192.png" alt="" />${esc(C.brand || '')}</div></div>`);
 
     const cups = wrap.querySelector('.cups');
     const wn = wrap.querySelector('.wn');
