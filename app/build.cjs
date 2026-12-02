@@ -24,7 +24,7 @@ function pixelSnippet(produto, pais) {
 }
 const FLAG = { pt: '🇵🇹', it: '🇮🇹', fr: '🇫🇷' };
 const PAISLABEL = { pt: 'Portugal', it: 'Italia', fr: 'France' };
-const copy = ['style.css', 'app.js', 'sw.js', 'icon.svg', 'icon-192.png', 'icon-512.png', 'monica.webp'];
+const copy = ['style.css', 'app.js', 'roleta.css', 'roleta.js', 'sw.js', 'icon.svg', 'icon-192.png', 'icon-512.png', 'monica.webp'];
 
 function buildApp(contentFile, outDir, meta) {
   const c = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', contentFile), 'utf8'));
