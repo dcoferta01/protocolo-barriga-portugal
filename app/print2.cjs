@@ -11,8 +11,20 @@ const MONICA = 'data:image/webp;base64,' + fs.readFileSync(path.join(ROOT, 'src'
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
 const tipWord = (l) => (l === 'it' ? 'Consiglio' : l === 'fr' ? 'Astuce' : 'Dica');
 const pageWord = (l) => (l === 'it' ? 'Pag.' : l === 'fr' ? 'Page' : 'Pág.');
+const appWord = (l) => (l === 'it' ? "APRI L'APPLICAZIONE" : l === 'fr' ? "OUVRIR L'APPLICATION" : 'ABRIR O APLICATIVO');
+const appHelp = (l) => (l === 'it'
+  ? 'Tocca per aprire la tua guida interattiva — e installala sul telefono.'
+  : l === 'fr'
+  ? "Touchez pour ouvrir votre guide interactif — et installez-le sur le téléphone."
+  : 'Toque para abrir o seu guia interativo — e instale no telemóvel.');
+const ctaTitle = (l) => (l === 'it' ? 'La tua guida è nell’app' : l === 'fr' ? 'Votre guide est dans l’app' : 'O seu guia está no aplicativo');
+const ctaSub = (l) => (l === 'it'
+  ? 'Interattiva, con contatore d’acqua e checklist. Tocca, apri e installa.'
+  : l === 'fr'
+  ? 'Interactif, avec compteur d’eau et checklist. Touchez, ouvrez et installez.'
+  : 'Interativo, com marcador de água e checklist. Toque, abra e instale.');
 
-function buildHTML(c) {
+function buildHTML(c, appUrl) {
   const h = c.home || {};
   const cov = c.cover || { kicker: c.brand, title: h.title, sub: h.subtitle, badges: [] };
   const badges = (cov.badges || []).map((b) => `<span class="badge">${esc(b)}</span>`).join('');
@@ -54,6 +66,7 @@ function buildHTML(c) {
     <div class="rule"></div>
     <p class="csub">${esc(cov.sub || '')}</p>
     <div class="badges">${badges}</div>
+    ${appUrl ? `<a class="appbtn" href="${esc(appUrl)}">▸&nbsp;&nbsp;${esc(appWord(c.lang))}</a><div class="apphelp">${esc(appHelp(c.lang))}</div>` : ''}
     ${c.author ? `<div class="author"><img src="${MONICA}" alt=""><div class="ainfo"><span class="alabel">${esc(c.author.label || '')}</span><b>${esc(c.author.name || '')}</b><span class="arole">${esc(c.author.role || '')}</span></div></div>` : ''}
     <div class="coverfoot">${esc(c.brand || '')} · GUIA DIGITAL</div>
   </section>
@@ -92,6 +105,7 @@ function buildHTML(c) {
     <div class="eyebrow">TODOS OS DIAS</div>
     <h2 class="display sec">${esc(c.progress?.checklist?.title || '')}</h2>
     <div class="checks">${checks}</div>
+    ${appUrl ? `<a class="ctaband" href="${esc(appUrl)}"><div class="ctatxt"><b>${esc(ctaTitle(c.lang))}</b><span>${esc(ctaSub(c.lang))}</span></div><span class="ctabtn">▸&nbsp;${esc(appWord(c.lang))}</span></a>` : ''}
     <div class="note">${esc(c.note || '')}</div>
     <div class="endmark"><img src="${ICON}" alt=""><span>${esc(c.brand || '')}</span></div>
   </section>
@@ -120,6 +134,18 @@ h1,h2,h3{margin:0}
 .badges{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-top:20px}
 .badge{border:1px solid rgba(217,180,91,.55);color:#edd79f;border-radius:99px;padding:6px 14px;font-size:10.5px;font-weight:700;letter-spacing:.12em}
 .coverfoot{position:absolute;bottom:14mm;left:0;right:0;color:#8aa093;font-size:10px;letter-spacing:.24em;font-weight:600}
+.appbtn{display:inline-block;margin-top:24px;background:linear-gradient(90deg,#f0d79a,#d9b45b 55%,#b98f3c);color:#241a06;
+  text-decoration:none;font-weight:800;font-size:15px;letter-spacing:.06em;padding:15px 34px;border-radius:99px;
+  box-shadow:0 10px 26px rgba(217,180,91,.35),inset 0 1px 0 rgba(255,255,255,.4)}
+.apphelp{margin-top:11px;color:#c3cabf;font-size:12px;letter-spacing:.02em}
+.ctaband{display:flex;align-items:center;gap:16px;text-decoration:none;margin-top:24px;
+  border:1px solid rgba(217,180,91,.5);border-radius:16px;padding:18px 20px;
+  background:radial-gradient(120% 140% at 0 0,rgba(217,180,91,.16),transparent 70%),#131c16}
+.ctaband .ctatxt{flex:1}
+.ctaband .ctatxt b{display:block;font-size:16px;color:#f6f1e6}
+.ctaband .ctatxt span{color:#aebbb0;font-size:12.5px}
+.ctaband .ctabtn{flex:none;background:linear-gradient(90deg,#f0d79a,#d9b45b 55%,#b98f3c);color:#241a06;
+  font-weight:800;font-size:12.5px;letter-spacing:.04em;padding:12px 20px;border-radius:99px;white-space:nowrap}
 .cover .author{display:flex;align-items:center;gap:14px;margin-top:26px;border:1px solid rgba(217,180,91,.4);border-radius:16px;padding:12px 18px;background:rgba(20,30,24,.7);position:relative}
 .cover .author img{width:64px;height:64px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #d9b45b,0 6px 18px rgba(0,0,0,.5)}
 .cover .author .ainfo{display:flex;flex-direction:column;text-align:left;line-height:1.3}
@@ -190,10 +216,10 @@ h1,h2,h3{margin:0}
 .endmark img{width:26px;height:26px;border-radius:8px}
 `;
 
-async function render(b, contentFile, outName) {
+async function render(b, contentFile, outName, appUrl) {
   const c = JSON.parse(fs.readFileSync(contentFile, 'utf8'));
   const page = await b.newPage();
-  await page.setContent(buildHTML(c), { waitUntil: 'networkidle' });
+  await page.setContent(buildHTML(c, appUrl), { waitUntil: 'networkidle' });
   const file = path.join(OUT, outName + '.pdf');
   await page.pdf({
     path: file, format: 'A4', printBackground: true, displayHeaderFooter: true, headerTemplate: '<span></span>',
@@ -217,11 +243,24 @@ const SET = [
   ['upsell-fr.json', '3-Upsell-Avance-30jours-FR'],
 ];
 
+// Só os PRINCIPAIS levam botão do app (entrega em formato de aplicativo).
+const BASE = 'https://metodo18h.vercel.app';
+const APPS = [
+  ['pt-PT.json', '1-Principal-Barriga-7dias-PT', `${BASE}/principal/pt/`],
+  ['it.json', '1-Principal-Pancia-7giorni-IT', `${BASE}/principal/it/`],
+  ['fr.json', '1-Principal-Ventre-7jours-FR', `${BASE}/principal/fr/`],
+];
+
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
   const args = process.argv.slice(2);
   const b = await chromium.launch();
-  if (args.length >= 2) await render(b, args[0], args[1]);
-  else for (const [f, name] of SET) await render(b, path.join(ROOT, 'content', f), name);
+  if (args[0] === '--apps') {               // regera só os 3 principais, com botão
+    for (const [f, name, url] of APPS) await render(b, path.join(ROOT, 'content', f), name, url);
+  } else if (args.length >= 2) {
+    await render(b, args[0], args[1], args[2]);
+  } else {
+    for (const [f, name] of SET) await render(b, path.join(ROOT, 'content', f), name);
+  }
   await b.close();
 })();
