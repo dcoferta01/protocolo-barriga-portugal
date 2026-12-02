@@ -17,11 +17,16 @@ const PRODUCTS = [
   { slug: 'avancado', label: { 'pt': 'Avançado · 30 dias', 'it': 'Avanzato · 30 giorni', 'fr': 'Avancé · 30 jours' },
     files: { pt: 'upsell-pt-PT.json', it: 'upsell-it.json', fr: 'upsell-fr.json' } },
 ];
+const PIXEL = process.env.META_PIXEL_ID || '1129937942985856';
+function pixelSnippet(produto, pais) {
+  if (!PIXEL) return '';
+  return `<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${PIXEL}');fbq('track','PageView');fbq('trackCustom','AcessouMembros',{produto:'${produto}',pais:'${pais}'});</script><noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=${PIXEL}&ev=PageView&noscript=1"/></noscript>`;
+}
 const FLAG = { pt: '🇵🇹', it: '🇮🇹', fr: '🇫🇷' };
 const PAISLABEL = { pt: 'Portugal', it: 'Italia', fr: 'France' };
 const copy = ['style.css', 'app.js', 'sw.js', 'icon.svg', 'icon-192.png', 'icon-512.png'];
 
-function buildApp(contentFile, outDir) {
+function buildApp(contentFile, outDir, meta) {
   const c = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', contentFile), 'utf8'));
   fs.rmSync(outDir, { recursive: true, force: true });
   fs.mkdirSync(outDir, { recursive: true });
@@ -31,6 +36,7 @@ function buildApp(contentFile, outDir) {
     .replaceAll('__TITLE__', c.title || c.brand || '')
     .replaceAll('__DESC__', (c.description || '').replace(/"/g, '&quot;'))
     .replaceAll('__SHORT__', c.short || c.brand || '')
+    .replace('__PIXEL__', pixelSnippet(meta.produto, meta.pais))
     .replace('__CONTENT__', JSON.stringify(c));
   fs.writeFileSync(path.join(outDir, 'index.html'), html);
   const manifest = {
@@ -55,7 +61,7 @@ const cards = [];
 for (const p of PRODUCTS) {
   const langs = [];
   for (const pais of ['pt', 'it', 'fr']) {
-    const c = buildApp(p.files[pais], path.join(PUB, p.slug, pais));
+    const c = buildApp(p.files[pais], path.join(PUB, p.slug, pais), { produto: p.slug, pais });
     langs.push({ pais, title: c.title, cover: c.cover?.title || '' });
   }
   cards.push({ slug: p.slug, label: p.label, langs });
@@ -77,6 +83,7 @@ const hub = `<!doctype html><html lang="pt-PT"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Protocolo Barriga · Área de Membros</title>
 <meta name="theme-color" content="#0d1411">
+${pixelSnippet('central', 'todos')}
 <style>
 *{box-sizing:border-box}html,body{margin:0}
 body{background:radial-gradient(90% 50% at 50% 0,#1c3328,#0d1411 65%);color:#f3eee2;
