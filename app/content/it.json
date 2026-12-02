@@ -4,6 +4,21 @@
   "short": "Protocollo Pancia",
   "title": "Protocollo Pancia delle 18",
   "description": "La tua guida di 7 giorni: il percorso di ogni giorno, il menù e le sostituzioni semplici.",
+  "cover": {
+    "kicker": "METODO ESCLUSIVO DELLE 18",
+    "title": "Sgonfia la pancia in 7 giorni",
+    "sub": "Il protocollo semplice che sgonfia, riduce i centimetri e ti ridà fiducia — senza diete folli né palestra.",
+    "badges": ["7 GIORNI", "PASSO DOPO PASSO", "100% A CASA"]
+  },
+  "wins": {
+    "title": "Cosa sentirai, fase per fase",
+    "lead": "Risultati veri, già nei primi giorni — se segui il passo a passo.",
+    "items": [
+      { "tag": "Giorni 1 e 2", "title": "Sgonfiare e alleggerire", "text": "Meno gonfiore e pancia più leggera appena sveglia. La bilancia inizia a muoversi." },
+      { "tag": "Giorni 3 e 4", "title": "I vestiti tornano a entrare", "text": "I pantaloni si chiudono con più agio e molta più energia durante il giorno." },
+      { "tag": "Giorni 5 a 7", "title": "Pancia più piatta", "text": "Pancia visibilmente più piatta, meno centimetri e autostima alle stelle." }
+    ]
+  },
   "tabs": { "home": "Inizio", "days": "7 giorni", "menu": "Menù", "swaps": "Scambi", "progress": "Progressi" },
   "home": {
     "title": "Il tuo protocollo di 7 giorni",

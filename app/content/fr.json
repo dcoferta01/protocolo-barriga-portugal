@@ -4,6 +4,21 @@
   "short": "Protocole Ventre",
   "title": "Protocole Ventre de 18h",
   "description": "Votre guide de 7 jours : le pas à pas de chaque jour, le menu et les substitutions simples.",
+  "cover": {
+    "kicker": "MÉTHODE EXCLUSIVE DE 18H",
+    "title": "Affinez le ventre en 7 jours",
+    "sub": "Le protocole simple qui dégonfle, réduit les centimètres et vous redonne confiance — sans régime fou ni salle de sport.",
+    "badges": ["7 JOURS", "PAS À PAS", "100% À LA MAISON"]
+  },
+  "wins": {
+    "title": "Ce que vous ressentirez, phase par phase",
+    "lead": "Des résultats réels, dès les premiers jours — si vous suivez le pas à pas.",
+    "items": [
+      { "tag": "Jours 1 et 2", "title": "Dégonfler et alléger", "text": "Moins de ballonnements et un ventre plus léger dès le réveil. La balance commence à bouger." },
+      { "tag": "Jours 3 et 4", "title": "Les vêtements reviennent", "text": "Le pantalon se ferme plus facilement et beaucoup plus d'énergie au quotidien." },
+      { "tag": "Jours 5 à 7", "title": "Ventre plus plat", "text": "Ventre visiblement plus plat, moins de centimètres et une confiance au sommet." }
+    ]
+  },
   "tabs": { "home": "Accueil", "days": "7 jours", "menu": "Menu", "swaps": "Échanges", "progress": "Progrès" },
   "home": {
     "title": "Votre protocole de 7 jours",

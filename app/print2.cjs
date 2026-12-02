@@ -197,11 +197,23 @@ async function render(b, contentFile, outName) {
   console.log(`✓ ${outName}.pdf (${Math.round(fs.statSync(file).size / 1024)} KB)`);
 }
 
+const SET = [
+  ['pt-PT.json', '1-Principal-Barriga-7dias-PT'],
+  ['it.json', '1-Principal-Pancia-7giorni-IT'],
+  ['fr.json', '1-Principal-Ventre-7jours-FR'],
+  ['bump-pt-PT.json', '2-Bump-Choque-3dias-PT'],
+  ['bump-it.json', '2-Bump-Scossa-3giorni-IT'],
+  ['bump-fr.json', '2-Bump-Choc-3jours-FR'],
+  ['upsell-pt-PT.json', '3-Upsell-Avancado-30dias-PT'],
+  ['upsell-it.json', '3-Upsell-Avanzato-30giorni-IT'],
+  ['upsell-fr.json', '3-Upsell-Avance-30jours-FR'],
+];
+
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
   const args = process.argv.slice(2);
   const b = await chromium.launch();
   if (args.length >= 2) await render(b, args[0], args[1]);
-  else await render(b, path.join(ROOT, 'content', 'pt-PT.json'), 'AMOSTRA-Principal-PT-premium');
+  else for (const [f, name] of SET) await render(b, path.join(ROOT, 'content', f), name);
   await b.close();
 })();

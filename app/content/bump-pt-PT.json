@@ -1,0 +1,113 @@
+{
+  "lang": "pt-PT",
+  "brand": "Choque Seca-Barriga",
+  "short": "Choque 3 Dias",
+  "title": "Choque Seca-Barriga — 3 Dias",
+  "description": "O acelerador de 3 dias: chás, sucos e receitas que desincham a barriga a tempo recorde.",
+  "cover": {
+    "kicker": "ACELERADOR · 3 DIAS",
+    "title": "Desinche a barriga em 3 dias",
+    "sub": "O choque rápido de chás, sucos e receitas leves para secar o inchaço antes do fim de semana.",
+    "badges": ["3 DIAS", "CHÁS & RECEITAS", "RESULTADO RÁPIDO"]
+  },
+  "wins": {
+    "title": "O que acontece em 3 dias",
+    "lead": "Um empurrão rápido para desinchar — perfeito para dar o pontapé de saída.",
+    "items": [
+      { "tag": "Dia 1", "title": "Começa a drenar", "text": "Menos inchaço já ao fim do primeiro dia, com os chás certos e muita água." },
+      { "tag": "Dia 2", "title": "Barriga mais leve", "text": "O prato leve e o suco verde deixam a barriga mais plana e você com mais energia." },
+      { "tag": "Dia 3", "title": "Roupa a assentar", "text": "Menos retenção, cintura mais definida e aquela sensação de leveza." }
+    ]
+  },
+  "tabs": { "home": "Início", "days": "3 dias", "menu": "Chás & receitas", "swaps": "Trocas", "progress": "Progresso" },
+  "home": {
+    "title": "O seu choque de 3 dias",
+    "subtitle": "Rápido, simples e poderoso. Ideal antes de um evento ou para arrancar com tudo.",
+    "seal": "3 dias · secar o inchaço",
+    "welcome": {
+      "title": "Como usar 👋",
+      "text": "Este é um acelerador de 3 dias: chás certos, sucos e refeições leves que combatem a retenção de líquidos. Beba muita água, reduza o sal e siga o passo a passo de cada dia."
+    },
+    "how": {
+      "title": "Como funciona",
+      "steps": [
+        { "icon": "days", "title": "3 dias intensos", "text": "Cada dia tem um foco: drenar, aligeirar e definir." },
+        { "icon": "menu", "title": "Chás e receitas", "text": "Bebidas e pratos simples que ajudam a desinchar." },
+        { "icon": "progress", "title": "Hidrate e marque", "text": "Água ao longo do dia e checklist para não falhar." }
+      ]
+    },
+    "promise": {
+      "title": "O segredo: menos sal, mais água",
+      "text": "A retenção de líquidos some quando corta o sal em excesso e bebe água. É o que faz a barriga desinchar tão depressa."
+    }
+  },
+  "days": {
+    "title": "Plano de 3 dias",
+    "lead": "Siga na ordem. Comece pelo Dia 1.",
+    "dayWord": "DIA",
+    "items": [
+      {
+        "title": "Drenar",
+        "focus": "Hidratar e eliminar a retenção",
+        "blocks": [
+          { "label": "Manhã", "items": ["Em jejum: água morna com limão", "Chá de gengibre e hortelã"] },
+          { "label": "Tarde", "items": ["Almoço leve: legumes + proteína magra", "Suco verde (couve, maçã, limão)"] },
+          { "label": "Noite", "items": ["Sopa de legumes sem batata", "Chá de cavalinha ou hortelã"] }
+        ],
+        "tip": "Evite o sal e os embutidos hoje. É o maior responsável pelo inchaço."
+      },
+      {
+        "title": "Aligeirar",
+        "focus": "Prato leve e muita água",
+        "blocks": [
+          { "label": "Manhã", "items": ["Iogurte natural + fruta vermelha", "Chá verde"] },
+          { "label": "Tarde", "items": ["Peixe grelhado + salada colorida", "2 litros de água ao longo do dia"] },
+          { "label": "Noite", "items": ["Omelete de legumes", "Chá de camomila antes de dormir"] }
+        ],
+        "tip": "Mastigue devagar. Comer com calma reduz o inchaço depois das refeições."
+      },
+      {
+        "title": "Definir",
+        "focus": "Secar e manter a leveza",
+        "blocks": [
+          { "label": "Manhã", "items": ["Suco verde + chá de gengibre", "Caminhar 20 minutos"] },
+          { "label": "Tarde", "items": ["Frango grelhado + legumes salteados", "Água com rodelas de pepino"] },
+          { "label": "Noite", "items": ["Creme de abóbora leve", "Chá de hortelã"] }
+        ],
+        "tip": "Termine o jantar cedo. Dar descanso à digestão potencia o resultado."
+      }
+    ]
+  },
+  "menu": {
+    "title": "Chás & receitas",
+    "lead": "As bebidas e pratos que fazem a diferença nestes 3 dias.",
+    "meals": [
+      { "icon": "cup", "name": "Chá da manhã", "time": "em jejum", "options": ["Gengibre + hortelã", "Chá verde com limão", "Água morna com limão"] },
+      { "icon": "sun", "name": "Suco verde", "time": "a meio da manhã", "options": ["Couve + maçã + limão", "Pepino + hortelã + gengibre", "Ananás + couve + água de coco"] },
+      { "icon": "plate", "name": "Refeição leve", "time": "almoço ou jantar", "options": ["Peixe grelhado + salada", "Omelete de legumes", "Creme de abóbora ou sopa sem batata"] },
+      { "icon": "moon", "name": "Chá da noite", "time": "antes de dormir", "options": ["Camomila", "Cavalinha", "Hortelã"] }
+    ]
+  },
+  "swaps": {
+    "title": "Trocas destes 3 dias",
+    "lead": "Pequenas trocas que aceleram a drenagem.",
+    "items": [
+      { "from": "Sal em excesso", "to": "Ervas e limão" },
+      { "from": "Refrigerante", "to": "Água com pepino" },
+      { "from": "Pão branco", "to": "Legumes" },
+      { "from": "Café com açúcar", "to": "Chá verde" },
+      { "from": "Enchidos", "to": "Proteína magra grelhada" },
+      { "from": "Snack à noite", "to": "Chá de camomila" }
+    ]
+  },
+  "progress": {
+    "title": "O seu dia",
+    "lead": "Marque o que já fez. Reinicia todos os dias.",
+    "water": { "goal": 8, "label": "copos de água hoje" },
+    "checklist": {
+      "title": "Checklist do choque",
+      "items": ["Bebi os chás do dia", "Tomei o suco verde", "Cortei o sal em excesso", "Bebi 2 litros de água", "Jantei leve e cedo"]
+    }
+  },
+  "note": "Este guia tem fins informativos e de bem-estar e não substitui o acompanhamento de um médico ou nutricionista. Beba água e, em caso de dúvida ou condição de saúde, consulte um profissional."
+}

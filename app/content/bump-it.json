@@ -1,0 +1,113 @@
+{
+  "lang": "it",
+  "brand": "Scossa Sgonfia-Pancia",
+  "short": "Scossa 3 Giorni",
+  "title": "Scossa Sgonfia-Pancia — 3 Giorni",
+  "description": "L'acceleratore di 3 giorni: tisane, succhi e ricette che sgonfiano la pancia in tempi record.",
+  "cover": {
+    "kicker": "ACCELERATORE · 3 GIORNI",
+    "title": "Sgonfia la pancia in 3 giorni",
+    "sub": "La scossa rapida di tisane, succhi e piatti leggeri per sgonfiare prima del fine settimana.",
+    "badges": ["3 GIORNI", "TISANE & RICETTE", "RISULTATO RAPIDO"]
+  },
+  "wins": {
+    "title": "Cosa succede in 3 giorni",
+    "lead": "Una spinta rapida per sgonfiare — perfetta per partire col piede giusto.",
+    "items": [
+      { "tag": "Giorno 1", "title": "Inizia a drenare", "text": "Meno gonfiore già a fine giornata, con le tisane giuste e tanta acqua." },
+      { "tag": "Giorno 2", "title": "Pancia più leggera", "text": "Il piatto leggero e il succo verde rendono la pancia più piatta e ti danno energia." },
+      { "tag": "Giorno 3", "title": "I vestiti entrano", "text": "Meno ritenzione, vita più definita e quella sensazione di leggerezza." }
+    ]
+  },
+  "tabs": { "home": "Inizio", "days": "3 giorni", "menu": "Tisane & ricette", "swaps": "Scambi", "progress": "Progressi" },
+  "home": {
+    "title": "La tua scossa di 3 giorni",
+    "subtitle": "Rapida, semplice e potente. Ideale prima di un evento o per iniziare alla grande.",
+    "seal": "3 giorni · sgonfiare",
+    "welcome": {
+      "title": "Come usarla 👋",
+      "text": "Questo è un acceleratore di 3 giorni: tisane giuste, succhi e pasti leggeri contro la ritenzione idrica. Bevi molta acqua, riduci il sale e segui il passo a passo di ogni giorno."
+    },
+    "how": {
+      "title": "Come funziona",
+      "steps": [
+        { "icon": "days", "title": "3 giorni intensi", "text": "Ogni giorno ha un obiettivo: drenare, alleggerire e definire." },
+        { "icon": "menu", "title": "Tisane e ricette", "text": "Bevande e piatti semplici che aiutano a sgonfiare." },
+        { "icon": "progress", "title": "Idrata e segna", "text": "Acqua durante il giorno e checklist per non sgarrare." }
+      ]
+    },
+    "promise": {
+      "title": "Il segreto: meno sale, più acqua",
+      "text": "La ritenzione idrica sparisce quando togli il sale in eccesso e bevi acqua. È ciò che sgonfia la pancia così in fretta."
+    }
+  },
+  "days": {
+    "title": "Piano di 3 giorni",
+    "lead": "Segui l'ordine. Comincia dal Giorno 1.",
+    "dayWord": "GIORNO",
+    "items": [
+      {
+        "title": "Drenare",
+        "focus": "Idratare ed eliminare la ritenzione",
+        "blocks": [
+          { "label": "Mattina", "items": ["A digiuno: acqua tiepida e limone", "Tisana zenzero e menta"] },
+          { "label": "Pomeriggio", "items": ["Pranzo leggero: verdure + proteina magra", "Succo verde (cavolo, mela, limone)"] },
+          { "label": "Sera", "items": ["Zuppa di verdure senza patate", "Tisana di equiseto o menta"] }
+        ],
+        "tip": "Evita sale e salumi oggi. Sono i principali responsabili del gonfiore."
+      },
+      {
+        "title": "Alleggerire",
+        "focus": "Piatto leggero e tanta acqua",
+        "blocks": [
+          { "label": "Mattina", "items": ["Yogurt naturale + frutti rossi", "Tè verde"] },
+          { "label": "Pomeriggio", "items": ["Pesce alla griglia + insalata colorata", "2 litri d'acqua durante il giorno"] },
+          { "label": "Sera", "items": ["Frittata di verdure", "Camomilla prima di dormire"] }
+        ],
+        "tip": "Mastica lentamente. Mangiare con calma riduce il gonfiore dopo i pasti."
+      },
+      {
+        "title": "Definire",
+        "focus": "Sgonfiare e mantenere la leggerezza",
+        "blocks": [
+          { "label": "Mattina", "items": ["Succo verde + tisana allo zenzero", "Camminare 20 minuti"] },
+          { "label": "Pomeriggio", "items": ["Pollo alla griglia + verdure saltate", "Acqua con fette di cetriolo"] },
+          { "label": "Sera", "items": ["Crema di zucca leggera", "Tisana alla menta"] }
+        ],
+        "tip": "Cena presto. Dare riposo alla digestione potenzia il risultato."
+      }
+    ]
+  },
+  "menu": {
+    "title": "Tisane & ricette",
+    "lead": "Le bevande e i piatti che fanno la differenza in questi 3 giorni.",
+    "meals": [
+      { "icon": "cup", "name": "Tisana del mattino", "time": "a digiuno", "options": ["Zenzero + menta", "Tè verde al limone", "Acqua tiepida e limone"] },
+      { "icon": "sun", "name": "Succo verde", "time": "a metà mattina", "options": ["Cavolo + mela + limone", "Cetriolo + menta + zenzero", "Ananas + cavolo + acqua di cocco"] },
+      { "icon": "plate", "name": "Pasto leggero", "time": "pranzo o cena", "options": ["Pesce alla griglia + insalata", "Frittata di verdure", "Crema di zucca o zuppa senza patate"] },
+      { "icon": "moon", "name": "Tisana della sera", "time": "prima di dormire", "options": ["Camomilla", "Equiseto", "Menta"] }
+    ]
+  },
+  "swaps": {
+    "title": "Scambi di questi 3 giorni",
+    "lead": "Piccoli scambi che accelerano il drenaggio.",
+    "items": [
+      { "from": "Sale in eccesso", "to": "Erbe e limone" },
+      { "from": "Bibita gassata", "to": "Acqua al cetriolo" },
+      { "from": "Pane bianco", "to": "Verdure" },
+      { "from": "Caffè zuccherato", "to": "Tè verde" },
+      { "from": "Salumi", "to": "Proteina magra alla griglia" },
+      { "from": "Spuntino serale", "to": "Camomilla" }
+    ]
+  },
+  "progress": {
+    "title": "La tua giornata",
+    "lead": "Segna ciò che hai fatto. Si azzera ogni giorno.",
+    "water": { "goal": 8, "label": "bicchieri d'acqua oggi" },
+    "checklist": {
+      "title": "Checklist della scossa",
+      "items": ["Ho bevuto le tisane del giorno", "Ho preso il succo verde", "Ho tolto il sale in eccesso", "Ho bevuto 2 litri d'acqua", "Ho cenato leggero e presto"]
+    }
+  },
+  "note": "Questa guida ha finalità informative e di benessere e non sostituisce il parere di un medico o nutrizionista. Bevi acqua e, in caso di dubbi o condizioni di salute, consulta un professionista."
+}
