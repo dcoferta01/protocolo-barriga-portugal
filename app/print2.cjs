@@ -246,9 +246,9 @@ const SET = [
 // Só os PRINCIPAIS levam botão do app (entrega em formato de aplicativo).
 const BASE = 'https://metodo18h.vercel.app';
 const APPS = [
-  ['pt-PT.json', '1-Principal-Barriga-7dias-PT', `${BASE}/principal/pt/`],
-  ['it.json', '1-Principal-Pancia-7giorni-IT', `${BASE}/principal/it/`],
-  ['fr.json', '1-Principal-Ventre-7jours-FR', `${BASE}/principal/fr/`],
+  ['pt-PT.json', '1-Principal-Barriga-7dias-PT', `${BASE}/principal/pt/#home`],
+  ['it.json', '1-Principal-Pancia-7giorni-IT', `${BASE}/principal/it/#home`],
+  ['fr.json', '1-Principal-Ventre-7jours-FR', `${BASE}/principal/fr/#home`],
 ];
 
 (async () => {
