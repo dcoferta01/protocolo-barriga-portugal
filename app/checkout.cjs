@@ -71,7 +71,7 @@ function faixa() {
     ${item('lock', 'Pagamento<br>seguro')}<div class="sep"></div>
     ${item('bolt', 'Acesso<br>imediato')}<div class="sep"></div>
     ${item('phone', 'Formato<br>aplicativo')}<div class="sep"></div>
-    ${item('shield', 'Garantia<br>7 dias')}
+    ${item('shield', 'Garantia<br>14 dias')}
   </div></div>`;
 }
 
@@ -89,7 +89,7 @@ function selo() {
   .sub{margin-top:10px;font-size:17px;color:var(--mut);letter-spacing:.1em;text-transform:uppercase}
   </style><div class="bg"><div class="wrap"><div class="seal">
     <div style="margin-bottom:6px">${icon('shield', 70)}</div>
-    <div class="big">7</div><div class="d">Dias</div>
+    <div class="big">14</div><div class="d">Dias</div>
     <div class="txt">Garantia de satisfação ou o seu dinheiro de volta</div>
     <div class="sub">Risco zero</div>
   </div></div></div>`;
