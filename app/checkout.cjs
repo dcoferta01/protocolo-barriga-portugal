@@ -129,16 +129,20 @@ const JOBS = [
   ['4-O-Que-Recebe-PT', recebe(), 1080, 1080],
 ];
 
+// Hotmart exige imagens < 2000px. Escala por imagem para o maior lado ficar <= 1800px.
+const MAX = 1800;
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
   const b = await chromium.launch();
   for (const [name, h, w, ht] of JOBS) {
-    const p = await b.newPage({ viewport: { width: w, height: ht }, deviceScaleFactor: 2 });
+    const dsf = Math.min(2, MAX / Math.max(w, ht)); // nunca acima de 2x nem estourando 1800px
+    const p = await b.newPage({ viewport: { width: w, height: ht }, deviceScaleFactor: dsf });
     await p.setContent(h, { waitUntil: 'networkidle' });
     const dest = path.join(OUT, name + '.png');
     await p.screenshot({ path: dest, clip: { x: 0, y: 0, width: w, height: ht } });
     await p.close();
-    console.log(`✓ ${name}.png (${w}x${ht}, ${Math.round(fs.statSync(dest).size / 1024)} KB)`);
+    const ow = Math.round(w * dsf), oh = Math.round(ht * dsf);
+    console.log(`✓ ${name}.png (${ow}x${oh}px, ${Math.round(fs.statSync(dest).size / 1024)} KB)`);
   }
   await b.close();
 })();
