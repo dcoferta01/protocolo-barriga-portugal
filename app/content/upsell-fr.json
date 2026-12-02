@@ -8,19 +8,45 @@
     "kicker": "NIVEAU AVANCÉ · 30 JOURS",
     "title": "Transformez le corps en 30 jours",
     "sub": "L'étape suivante : 4 semaines de méthode pour affiner, dessiner et maintenir les résultats.",
-    "badges": ["30 JOURS", "4 SEMAINES", "MÉTHODE COMPLÈTE"]
+    "badges": [
+      "30 JOURS",
+      "4 SEMAINES",
+      "MÉTHODE COMPLÈTE"
+    ]
   },
   "wins": {
     "title": "Votre évolution en 4 semaines",
     "lead": "Chaque semaine vous mène plus loin — du dégonflement à la transformation complète.",
     "items": [
-      { "tag": "Semaine 1", "title": "Dégonfler et démarrer", "text": "Vous éliminez la rétention, créez la routine et sentez le ventre plus léger." },
-      { "tag": "Semaine 2", "title": "Brûler et énergiser", "text": "Le corps puise dans les réserves : plus d'énergie et la balance qui descend." },
-      { "tag": "Semaine 3", "title": "Dessiner et réduire", "text": "Moins de centimètres, des vêtements plus larges et un corps qui prend forme." },
-      { "tag": "Semaine 4", "title": "Consolider", "text": "Vous ancrez l'habitude pour ne pas revenir en arrière et gardez le résultat." }
+      {
+        "tag": "Semaine 1",
+        "title": "Dégonfler et démarrer",
+        "text": "Vous éliminez la rétention, créez la routine et sentez le ventre plus léger."
+      },
+      {
+        "tag": "Semaine 2",
+        "title": "Brûler et énergiser",
+        "text": "Le corps puise dans les réserves : plus d'énergie et la balance qui descend."
+      },
+      {
+        "tag": "Semaine 3",
+        "title": "Dessiner et réduire",
+        "text": "Moins de centimètres, des vêtements plus larges et un corps qui prend forme."
+      },
+      {
+        "tag": "Semaine 4",
+        "title": "Consolider",
+        "text": "Vous ancrez l'habitude pour ne pas revenir en arrière et gardez le résultat."
+      }
     ]
   },
-  "tabs": { "home": "Accueil", "days": "4 semaines", "menu": "Menu", "swaps": "Échanges", "progress": "Progrès" },
+  "tabs": {
+    "home": "Accueil",
+    "days": "4 semaines",
+    "menu": "Menu",
+    "swaps": "Échanges",
+    "progress": "Progrès"
+  },
   "home": {
     "title": "Votre plan de 30 jours",
     "subtitle": "Plus complet, en 4 semaines. Un objectif à la fois, des résultats qui durent.",
@@ -32,10 +58,26 @@
     "how": {
       "title": "Comment ça marche",
       "steps": [
-        { "icon": "days", "title": "Une semaine à la fois", "text": "Chaque semaine a un objectif : alimentation, mouvement et habitude clé." },
-        { "icon": "menu", "title": "Menu complet", "text": "Plus d'options pour chaque repas, pour ne pas se lasser." },
-        { "icon": "swaps", "title": "Échanges malins", "text": "Des substitutions qui maintiennent le déficit sans frustration." },
-        { "icon": "progress", "title": "Suivez tout", "text": "Eau et habitudes chaque jour, pour voir l'évolution." }
+        {
+          "icon": "days",
+          "title": "Une semaine à la fois",
+          "text": "Chaque semaine a un objectif : alimentation, mouvement et habitude clé."
+        },
+        {
+          "icon": "menu",
+          "title": "Menu complet",
+          "text": "Plus d'options pour chaque repas, pour ne pas se lasser."
+        },
+        {
+          "icon": "swaps",
+          "title": "Échanges malins",
+          "text": "Des substitutions qui maintiennent le déficit sans frustration."
+        },
+        {
+          "icon": "progress",
+          "title": "Suivez tout",
+          "text": "Eau et habitudes chaque jour, pour voir l'évolution."
+        }
       ]
     },
     "promise": {
@@ -52,9 +94,26 @@
         "title": "Dégonfler et créer la routine",
         "focus": "Base : hydratation, dîner de 18h et moins de sel",
         "blocks": [
-          { "label": "Alimentation", "items": ["Moitié de l'assiette en légumes", "Dîner léger avant 18h", "Couper le sel en excès"] },
-          { "label": "Mouvement", "items": ["Marcher 20 min, 4x par semaine"] },
-          { "label": "Habitude clé", "items": ["2 litres d'eau par jour"] }
+          {
+            "label": "Alimentation",
+            "items": [
+              "Moitié de l'assiette en légumes",
+              "Dîner léger avant 18h",
+              "Couper le sel en excès"
+            ]
+          },
+          {
+            "label": "Mouvement",
+            "items": [
+              "Marcher 20 min, 4x par semaine"
+            ]
+          },
+          {
+            "label": "Habitude clé",
+            "items": [
+              "2 litres d'eau par jour"
+            ]
+          }
         ],
         "tip": "La première semaine, c'est la routine. Respectez les bases chaque jour."
       },
@@ -62,9 +121,27 @@
         "title": "Brûler et énergiser",
         "focus": "Protéines, fibres et plus de mouvement",
         "blocks": [
-          { "label": "Alimentation", "items": ["Protéines à chaque repas", "Fibres (avoine, légumes, légumineuses)", "Un fruit à la place du dessert"] },
-          { "label": "Mouvement", "items": ["Marcher 30 min, 5x", "Prendre les escaliers dès que possible"] },
-          { "label": "Habitude clé", "items": ["Pas de grignotage après le dîner"] }
+          {
+            "label": "Alimentation",
+            "items": [
+              "Protéines à chaque repas",
+              "Fibres (avoine, légumes, légumineuses)",
+              "Un fruit à la place du dessert"
+            ]
+          },
+          {
+            "label": "Mouvement",
+            "items": [
+              "Marcher 30 min, 5x",
+              "Prendre les escaliers dès que possible"
+            ]
+          },
+          {
+            "label": "Habitude clé",
+            "items": [
+              "Pas de grignotage après le dîner"
+            ]
+          }
         ],
         "tip": "Commencez les repas par les légumes : ils remplissent l'estomac avec moins de calories."
       },
@@ -72,9 +149,27 @@
         "title": "Dessiner et réduire les centimètres",
         "focus": "Affiner l'assiette et accélérer",
         "blocks": [
-          { "label": "Alimentation", "items": ["Réduire les féculents le soir", "Plus de légumes et de protéine maigre", "Thé vert en fin d'après-midi"] },
-          { "label": "Mouvement", "items": ["Marche rapide 30-40 min", "10 min d'exercices à la maison, 3x"] },
-          { "label": "Habitude clé", "items": ["Dormir 7 à 8 heures"] }
+          {
+            "label": "Alimentation",
+            "items": [
+              "Réduire les féculents le soir",
+              "Plus de légumes et de protéine maigre",
+              "Thé vert en fin d'après-midi"
+            ]
+          },
+          {
+            "label": "Mouvement",
+            "items": [
+              "Marche rapide 30-40 min",
+              "10 min d'exercices à la maison, 3x"
+            ]
+          },
+          {
+            "label": "Habitude clé",
+            "items": [
+              "Dormir 7 à 8 heures"
+            ]
+          }
         ],
         "tip": "Mesurez le tour de taille en début et fin de semaine. Voir le chiffre baisser motive."
       },
@@ -82,9 +177,25 @@
         "title": "Consolider la transformation",
         "focus": "Ancrer l'habitude pour toujours",
         "blocks": [
-          { "label": "Alimentation", "items": ["Garder l'assiette équilibrée", "Règle 80/20 : 80% juste, 20% flexible"] },
-          { "label": "Mouvement", "items": ["Le mouvement quotidien est devenu naturel"] },
-          { "label": "Habitude clé", "items": ["Choisir 3 habitudes à garder toujours"] }
+          {
+            "label": "Alimentation",
+            "items": [
+              "Garder l'assiette équilibrée",
+              "Règle 80/20 : 80% juste, 20% flexible"
+            ]
+          },
+          {
+            "label": "Mouvement",
+            "items": [
+              "Le mouvement quotidien est devenu naturel"
+            ]
+          },
+          {
+            "label": "Habitude clé",
+            "items": [
+              "Choisir 3 habitudes à garder toujours"
+            ]
+          }
         ],
         "tip": "Maintenant c'est à vous. Gardez ce qui a marché et recommencez le cycle quand vous voulez."
       }
@@ -94,36 +205,122 @@
     "title": "Menu complet",
     "lead": "Plus d'options pour varier sur les 4 semaines.",
     "meals": [
-      { "icon": "sun", "name": "Petit-déjeuner", "time": "au réveil", "options": ["Œufs + pain complet + fruit", "Yaourt nature + avoine + fruits rouges", "Porridge d'avoine cannelle et banane", "Pancake d'avoine et œuf"] },
-      { "icon": "plate", "name": "Déjeuner", "time": "repas principal", "options": ["Poulet grillé + légumes + riz complet", "Poisson + patate douce + salade", "Salade de pois chiches au thon et œuf", "Viande maigre + légumes sautés"] },
-      { "icon": "cup", "name": "Collation", "time": "après-midi", "options": ["Fruit + fruits secs", "Yaourt nature", "Tartine complète au fromage frais", "Thé vert + 2 carrés de chocolat noir"] },
-      { "icon": "moon", "name": "Dîner (avant 18h)", "time": "léger et tôt", "options": ["Soupe de légumes + omelette", "Salade tiède au poulet", "Velouté de légumes", "Poisson vapeur + légumes"] }
+      {
+        "icon": "sun",
+        "name": "Petit-déjeuner",
+        "time": "au réveil",
+        "options": [
+          "Œufs + pain complet + fruit",
+          "Yaourt nature + avoine + fruits rouges",
+          "Porridge d'avoine cannelle et banane",
+          "Pancake d'avoine et œuf"
+        ]
+      },
+      {
+        "icon": "plate",
+        "name": "Déjeuner",
+        "time": "repas principal",
+        "options": [
+          "Poulet grillé + légumes + riz complet",
+          "Poisson + patate douce + salade",
+          "Salade de pois chiches au thon et œuf",
+          "Viande maigre + légumes sautés"
+        ]
+      },
+      {
+        "icon": "cup",
+        "name": "Collation",
+        "time": "après-midi",
+        "options": [
+          "Fruit + fruits secs",
+          "Yaourt nature",
+          "Tartine complète au fromage frais",
+          "Thé vert + 2 carrés de chocolat noir"
+        ]
+      },
+      {
+        "icon": "moon",
+        "name": "Dîner (avant 18h)",
+        "time": "léger et tôt",
+        "options": [
+          "Soupe de légumes + omelette",
+          "Salade tiède au poulet",
+          "Velouté de légumes",
+          "Poisson vapeur + légumes"
+        ]
+      }
     ]
   },
   "swaps": {
     "title": "Échanges malins",
     "lead": "Gardez ces échanges pendant les 30 jours.",
     "items": [
-      { "from": "Soda", "to": "Eau citron-menthe" },
-      { "from": "Pain blanc", "to": "Pain complet" },
-      { "from": "Frites", "to": "Patate douce au four" },
-      { "from": "Sucre dans le café", "to": "Café nature ou à la cannelle" },
-      { "from": "Biscuits", "to": "Fruits secs" },
-      { "from": "Jus en brique", "to": "Fruit entier" },
-      { "from": "Sauces crémeuses", "to": "Huile d'olive + herbes" },
-      { "from": "Grignotage du soir", "to": "Tisane sans sucre" },
-      { "from": "Fritures", "to": "Grillé ou au four" },
-      { "from": "Glace", "to": "Yaourt glacé aux fruits" }
+      {
+        "from": "Soda",
+        "to": "Eau citron-menthe"
+      },
+      {
+        "from": "Pain blanc",
+        "to": "Pain complet"
+      },
+      {
+        "from": "Frites",
+        "to": "Patate douce au four"
+      },
+      {
+        "from": "Sucre dans le café",
+        "to": "Café nature ou à la cannelle"
+      },
+      {
+        "from": "Biscuits",
+        "to": "Fruits secs"
+      },
+      {
+        "from": "Jus en brique",
+        "to": "Fruit entier"
+      },
+      {
+        "from": "Sauces crémeuses",
+        "to": "Huile d'olive + herbes"
+      },
+      {
+        "from": "Grignotage du soir",
+        "to": "Tisane sans sucre"
+      },
+      {
+        "from": "Fritures",
+        "to": "Grillé ou au four"
+      },
+      {
+        "from": "Glace",
+        "to": "Yaourt glacé aux fruits"
+      }
     ]
   },
   "progress": {
     "title": "Votre journée",
     "lead": "Cochez ce que vous avez fait aujourd'hui. Remis à zéro chaque jour.",
-    "water": { "goal": 8, "label": "verres d'eau aujourd'hui" },
+    "water": {
+      "goal": 8,
+      "label": "verres d'eau aujourd'hui"
+    },
     "checklist": {
       "title": "Habitudes du jour",
-      "items": ["J'ai bu 2 litres d'eau", "J'ai mangé protéines et légumes", "J'ai dîné léger et tôt", "J'ai bougé aujourd'hui", "J'ai assez dormi", "Je n'ai pas grignoté le soir"]
+      "items": [
+        "J'ai bu 2 litres d'eau",
+        "J'ai mangé protéines et légumes",
+        "J'ai dîné léger et tôt",
+        "J'ai bougé aujourd'hui",
+        "J'ai assez dormi",
+        "Je n'ai pas grignoté le soir"
+      ]
     }
   },
-  "note": "Ce guide a une visée informative et de bien-être et ne remplace pas l'avis d'un médecin ou d'un nutritionniste. En cas de doute ou de problème de santé, consultez un professionnel avant de commencer."
+  "note": "Ce guide a une visée informative et de bien-être et ne remplace pas l'avis d'un médecin ou d'un nutritionniste. En cas de doute ou de problème de santé, consultez un professionnel avant de commencer.",
+  "author": {
+    "photo": "monica.webp",
+    "name": "Dre Mônica Dalmacio",
+    "role": "Master et Doctorat (PhD) · Nutritionniste",
+    "label": "Créé par"
+  }
 }

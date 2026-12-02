@@ -7,6 +7,7 @@ const { chromium } = require('playwright');
 const ROOT = __dirname;
 const OUT = path.join(ROOT, 'pdf');
 const ICON = 'data:image/png;base64,' + fs.readFileSync(path.join(ROOT, 'src', 'icon-512.png')).toString('base64');
+const MONICA = 'data:image/webp;base64,' + fs.readFileSync(path.join(ROOT, 'src', 'monica.webp')).toString('base64');
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
 const tipWord = (l) => (l === 'it' ? 'Consiglio' : l === 'fr' ? 'Astuce' : 'Dica');
 const pageWord = (l) => (l === 'it' ? 'Pag.' : l === 'fr' ? 'Page' : 'Pág.');
@@ -53,6 +54,7 @@ function buildHTML(c) {
     <div class="rule"></div>
     <p class="csub">${esc(cov.sub || '')}</p>
     <div class="badges">${badges}</div>
+    ${c.author ? `<div class="author"><img src="${MONICA}" alt=""><div class="ainfo"><span class="alabel">${esc(c.author.label || '')}</span><b>${esc(c.author.name || '')}</b><span class="arole">${esc(c.author.role || '')}</span></div></div>` : ''}
     <div class="coverfoot">${esc(c.brand || '')} · GUIA DIGITAL</div>
   </section>
 
@@ -118,6 +120,12 @@ h1,h2,h3{margin:0}
 .badges{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-top:20px}
 .badge{border:1px solid rgba(217,180,91,.55);color:#edd79f;border-radius:99px;padding:6px 14px;font-size:10.5px;font-weight:700;letter-spacing:.12em}
 .coverfoot{position:absolute;bottom:14mm;left:0;right:0;color:#8aa093;font-size:10px;letter-spacing:.24em;font-weight:600}
+.cover .author{display:flex;align-items:center;gap:14px;margin-top:26px;border:1px solid rgba(217,180,91,.4);border-radius:16px;padding:12px 18px;background:rgba(20,30,24,.7);position:relative}
+.cover .author img{width:64px;height:64px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #d9b45b,0 6px 18px rgba(0,0,0,.5)}
+.cover .author .ainfo{display:flex;flex-direction:column;text-align:left;line-height:1.3}
+.cover .author .alabel{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:#d9b45b;font-weight:800}
+.cover .author b{font-size:15px;color:#f6f1e6;margin:1px 0}
+.cover .author .arole{font-size:11.5px;color:#c3cabf}
 /* ---------- PÁGINAS ---------- */
 .page{page-break-before:always}
 .eyebrow{color:#d9b45b;font-size:11px;letter-spacing:.26em;font-weight:700;text-transform:uppercase;margin-bottom:6px}

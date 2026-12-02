@@ -8,18 +8,40 @@
     "kicker": "ACCÉLÉRATEUR · 3 JOURS",
     "title": "Dégonflez le ventre en 3 jours",
     "sub": "Le choc rapide de tisanes, jus et plats légers pour dégonfler avant le week-end.",
-    "badges": ["3 JOURS", "TISANES & RECETTES", "RÉSULTAT RAPIDE"]
+    "badges": [
+      "3 JOURS",
+      "TISANES & RECETTES",
+      "RÉSULTAT RAPIDE"
+    ]
   },
   "wins": {
     "title": "Ce qui se passe en 3 jours",
     "lead": "Un coup d'accélérateur pour dégonfler — parfait pour bien démarrer.",
     "items": [
-      { "tag": "Jour 1", "title": "Le drainage commence", "text": "Moins de ballonnements dès la fin du premier jour, avec les bonnes tisanes et beaucoup d'eau." },
-      { "tag": "Jour 2", "title": "Ventre plus léger", "text": "L'assiette légère et le jus vert rendent le ventre plus plat et vous donnent de l'énergie." },
-      { "tag": "Jour 3", "title": "Les vêtements reviennent", "text": "Moins de rétention, une taille plus dessinée et cette sensation de légèreté." }
+      {
+        "tag": "Jour 1",
+        "title": "Le drainage commence",
+        "text": "Moins de ballonnements dès la fin du premier jour, avec les bonnes tisanes et beaucoup d'eau."
+      },
+      {
+        "tag": "Jour 2",
+        "title": "Ventre plus léger",
+        "text": "L'assiette légère et le jus vert rendent le ventre plus plat et vous donnent de l'énergie."
+      },
+      {
+        "tag": "Jour 3",
+        "title": "Les vêtements reviennent",
+        "text": "Moins de rétention, une taille plus dessinée et cette sensation de légèreté."
+      }
     ]
   },
-  "tabs": { "home": "Accueil", "days": "3 jours", "menu": "Tisanes & recettes", "swaps": "Échanges", "progress": "Progrès" },
+  "tabs": {
+    "home": "Accueil",
+    "days": "3 jours",
+    "menu": "Tisanes & recettes",
+    "swaps": "Échanges",
+    "progress": "Progrès"
+  },
   "home": {
     "title": "Votre choc de 3 jours",
     "subtitle": "Rapide, simple et puissant. Idéal avant un événement ou pour démarrer fort.",
@@ -31,9 +53,21 @@
     "how": {
       "title": "Comment ça marche",
       "steps": [
-        { "icon": "days", "title": "3 jours intenses", "text": "Chaque jour a un objectif : drainer, alléger et dessiner." },
-        { "icon": "menu", "title": "Tisanes et recettes", "text": "Des boissons et plats simples qui aident à dégonfler." },
-        { "icon": "progress", "title": "Hydratez et cochez", "text": "De l'eau tout au long de la journée et une checklist pour ne rien lâcher." }
+        {
+          "icon": "days",
+          "title": "3 jours intenses",
+          "text": "Chaque jour a un objectif : drainer, alléger et dessiner."
+        },
+        {
+          "icon": "menu",
+          "title": "Tisanes et recettes",
+          "text": "Des boissons et plats simples qui aident à dégonfler."
+        },
+        {
+          "icon": "progress",
+          "title": "Hydratez et cochez",
+          "text": "De l'eau tout au long de la journée et une checklist pour ne rien lâcher."
+        }
       ]
     },
     "promise": {
@@ -50,9 +84,27 @@
         "title": "Drainer",
         "focus": "Hydrater et éliminer la rétention",
         "blocks": [
-          { "label": "Matin", "items": ["À jeun : eau tiède citronnée", "Tisane gingembre et menthe"] },
-          { "label": "Après-midi", "items": ["Déjeuner léger : légumes + protéine maigre", "Jus vert (chou, pomme, citron)"] },
-          { "label": "Soir", "items": ["Soupe de légumes sans pomme de terre", "Tisane de prêle ou menthe"] }
+          {
+            "label": "Matin",
+            "items": [
+              "À jeun : eau tiède citronnée",
+              "Tisane gingembre et menthe"
+            ]
+          },
+          {
+            "label": "Après-midi",
+            "items": [
+              "Déjeuner léger : légumes + protéine maigre",
+              "Jus vert (chou, pomme, citron)"
+            ]
+          },
+          {
+            "label": "Soir",
+            "items": [
+              "Soupe de légumes sans pomme de terre",
+              "Tisane de prêle ou menthe"
+            ]
+          }
         ],
         "tip": "Évitez le sel et la charcuterie aujourd'hui. Ce sont les grands responsables des ballonnements."
       },
@@ -60,9 +112,27 @@
         "title": "Alléger",
         "focus": "Assiette légère et beaucoup d'eau",
         "blocks": [
-          { "label": "Matin", "items": ["Yaourt nature + fruits rouges", "Thé vert"] },
-          { "label": "Après-midi", "items": ["Poisson grillé + salade colorée", "2 litres d'eau dans la journée"] },
-          { "label": "Soir", "items": ["Omelette de légumes", "Camomille avant de dormir"] }
+          {
+            "label": "Matin",
+            "items": [
+              "Yaourt nature + fruits rouges",
+              "Thé vert"
+            ]
+          },
+          {
+            "label": "Après-midi",
+            "items": [
+              "Poisson grillé + salade colorée",
+              "2 litres d'eau dans la journée"
+            ]
+          },
+          {
+            "label": "Soir",
+            "items": [
+              "Omelette de légumes",
+              "Camomille avant de dormir"
+            ]
+          }
         ],
         "tip": "Mâchez lentement. Manger calmement réduit les ballonnements après les repas."
       },
@@ -70,9 +140,27 @@
         "title": "Dessiner",
         "focus": "Dégonfler et garder la légèreté",
         "blocks": [
-          { "label": "Matin", "items": ["Jus vert + tisane au gingembre", "Marcher 20 minutes"] },
-          { "label": "Après-midi", "items": ["Poulet grillé + légumes sautés", "Eau aux rondelles de concombre"] },
-          { "label": "Soir", "items": ["Velouté de potiron léger", "Tisane à la menthe"] }
+          {
+            "label": "Matin",
+            "items": [
+              "Jus vert + tisane au gingembre",
+              "Marcher 20 minutes"
+            ]
+          },
+          {
+            "label": "Après-midi",
+            "items": [
+              "Poulet grillé + légumes sautés",
+              "Eau aux rondelles de concombre"
+            ]
+          },
+          {
+            "label": "Soir",
+            "items": [
+              "Velouté de potiron léger",
+              "Tisane à la menthe"
+            ]
+          }
         ],
         "tip": "Dînez tôt. Laisser la digestion se reposer renforce le résultat."
       }
@@ -82,32 +170,101 @@
     "title": "Tisanes & recettes",
     "lead": "Les boissons et plats qui font la différence sur ces 3 jours.",
     "meals": [
-      { "icon": "cup", "name": "Tisane du matin", "time": "à jeun", "options": ["Gingembre + menthe", "Thé vert au citron", "Eau tiède citronnée"] },
-      { "icon": "sun", "name": "Jus vert", "time": "en milieu de matinée", "options": ["Chou + pomme + citron", "Concombre + menthe + gingembre", "Ananas + chou + eau de coco"] },
-      { "icon": "plate", "name": "Repas léger", "time": "déjeuner ou dîner", "options": ["Poisson grillé + salade", "Omelette de légumes", "Velouté de potiron ou soupe sans pomme de terre"] },
-      { "icon": "moon", "name": "Tisane du soir", "time": "avant de dormir", "options": ["Camomille", "Prêle", "Menthe"] }
+      {
+        "icon": "cup",
+        "name": "Tisane du matin",
+        "time": "à jeun",
+        "options": [
+          "Gingembre + menthe",
+          "Thé vert au citron",
+          "Eau tiède citronnée"
+        ]
+      },
+      {
+        "icon": "sun",
+        "name": "Jus vert",
+        "time": "en milieu de matinée",
+        "options": [
+          "Chou + pomme + citron",
+          "Concombre + menthe + gingembre",
+          "Ananas + chou + eau de coco"
+        ]
+      },
+      {
+        "icon": "plate",
+        "name": "Repas léger",
+        "time": "déjeuner ou dîner",
+        "options": [
+          "Poisson grillé + salade",
+          "Omelette de légumes",
+          "Velouté de potiron ou soupe sans pomme de terre"
+        ]
+      },
+      {
+        "icon": "moon",
+        "name": "Tisane du soir",
+        "time": "avant de dormir",
+        "options": [
+          "Camomille",
+          "Prêle",
+          "Menthe"
+        ]
+      }
     ]
   },
   "swaps": {
     "title": "Échanges de ces 3 jours",
     "lead": "De petits échanges qui accélèrent le drainage.",
     "items": [
-      { "from": "Sel en excès", "to": "Herbes et citron" },
-      { "from": "Soda", "to": "Eau au concombre" },
-      { "from": "Pain blanc", "to": "Légumes" },
-      { "from": "Café sucré", "to": "Thé vert" },
-      { "from": "Charcuterie", "to": "Protéine maigre grillée" },
-      { "from": "Grignotage du soir", "to": "Camomille" }
+      {
+        "from": "Sel en excès",
+        "to": "Herbes et citron"
+      },
+      {
+        "from": "Soda",
+        "to": "Eau au concombre"
+      },
+      {
+        "from": "Pain blanc",
+        "to": "Légumes"
+      },
+      {
+        "from": "Café sucré",
+        "to": "Thé vert"
+      },
+      {
+        "from": "Charcuterie",
+        "to": "Protéine maigre grillée"
+      },
+      {
+        "from": "Grignotage du soir",
+        "to": "Camomille"
+      }
     ]
   },
   "progress": {
     "title": "Votre journée",
     "lead": "Cochez ce que vous avez fait. Remis à zéro chaque jour.",
-    "water": { "goal": 8, "label": "verres d'eau aujourd'hui" },
+    "water": {
+      "goal": 8,
+      "label": "verres d'eau aujourd'hui"
+    },
     "checklist": {
       "title": "Checklist du choc",
-      "items": ["J'ai bu les tisanes du jour", "J'ai pris le jus vert", "J'ai coupé le sel en excès", "J'ai bu 2 litres d'eau", "J'ai dîné léger et tôt"]
+      "items": [
+        "J'ai bu les tisanes du jour",
+        "J'ai pris le jus vert",
+        "J'ai coupé le sel en excès",
+        "J'ai bu 2 litres d'eau",
+        "J'ai dîné léger et tôt"
+      ]
     }
   },
-  "note": "Ce guide a une visée informative et de bien-être et ne remplace pas l'avis d'un médecin ou d'un nutritionniste. Buvez de l'eau et, en cas de doute ou de problème de santé, consultez un professionnel."
+  "note": "Ce guide a une visée informative et de bien-être et ne remplace pas l'avis d'un médecin ou d'un nutritionniste. Buvez de l'eau et, en cas de doute ou de problème de santé, consultez un professionnel.",
+  "author": {
+    "photo": "monica.webp",
+    "name": "Dre Mônica Dalmacio",
+    "role": "Master et Doctorat (PhD) · Nutritionniste",
+    "label": "Créé par"
+  }
 }

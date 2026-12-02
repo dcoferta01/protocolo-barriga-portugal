@@ -8,19 +8,45 @@
     "kicker": "NÍVEL AVANÇADO · 30 DIAS",
     "title": "Transforme o corpo em 30 dias",
     "sub": "O passo seguinte: 4 semanas de método para secar, definir e manter os resultados para sempre.",
-    "badges": ["30 DIAS", "4 SEMANAS", "MÉTODO COMPLETO"]
+    "badges": [
+      "30 DIAS",
+      "4 SEMANAS",
+      "MÉTODO COMPLETO"
+    ]
   },
   "wins": {
     "title": "A sua evolução em 4 semanas",
     "lead": "Cada semana leva-a mais longe — do desinchar à transformação completa.",
     "items": [
-      { "tag": "Semana 1", "title": "Desinchar e arrancar", "text": "Elimina a retenção, cria a rotina e sente a barriga mais leve." },
-      { "tag": "Semana 2", "title": "Queimar e energizar", "text": "O corpo começa a usar as reservas: mais energia e a balança a descer." },
-      { "tag": "Semana 3", "title": "Definir e reduzir", "text": "Menos medidas, roupa mais larga e o corpo a ganhar forma." },
-      { "tag": "Semana 4", "title": "Consolidar", "text": "Fixa o hábito para não voltar atrás e mantém o resultado para sempre." }
+      {
+        "tag": "Semana 1",
+        "title": "Desinchar e arrancar",
+        "text": "Elimina a retenção, cria a rotina e sente a barriga mais leve."
+      },
+      {
+        "tag": "Semana 2",
+        "title": "Queimar e energizar",
+        "text": "O corpo começa a usar as reservas: mais energia e a balança a descer."
+      },
+      {
+        "tag": "Semana 3",
+        "title": "Definir e reduzir",
+        "text": "Menos medidas, roupa mais larga e o corpo a ganhar forma."
+      },
+      {
+        "tag": "Semana 4",
+        "title": "Consolidar",
+        "text": "Fixa o hábito para não voltar atrás e mantém o resultado para sempre."
+      }
     ]
   },
-  "tabs": { "home": "Início", "days": "4 semanas", "menu": "Ementa", "swaps": "Trocas", "progress": "Progresso" },
+  "tabs": {
+    "home": "Início",
+    "days": "4 semanas",
+    "menu": "Ementa",
+    "swaps": "Trocas",
+    "progress": "Progresso"
+  },
   "home": {
     "title": "O seu plano de 30 dias",
     "subtitle": "Mais completo, dividido em 4 semanas. Um foco de cada vez, resultados que ficam.",
@@ -32,10 +58,26 @@
     "how": {
       "title": "Como funciona",
       "steps": [
-        { "icon": "days", "title": "Uma semana de cada vez", "text": "Cada semana tem um foco: alimentação, movimento e hábito-chave." },
-        { "icon": "menu", "title": "Ementa completa", "text": "Mais opções para cada refeição, para não enjoar." },
-        { "icon": "swaps", "title": "Trocas inteligentes", "text": "Substituições que mantêm o défice sem sofrimento." },
-        { "icon": "progress", "title": "Acompanhe tudo", "text": "Água e hábitos todos os dias, para ver a evolução." }
+        {
+          "icon": "days",
+          "title": "Uma semana de cada vez",
+          "text": "Cada semana tem um foco: alimentação, movimento e hábito-chave."
+        },
+        {
+          "icon": "menu",
+          "title": "Ementa completa",
+          "text": "Mais opções para cada refeição, para não enjoar."
+        },
+        {
+          "icon": "swaps",
+          "title": "Trocas inteligentes",
+          "text": "Substituições que mantêm o défice sem sofrimento."
+        },
+        {
+          "icon": "progress",
+          "title": "Acompanhe tudo",
+          "text": "Água e hábitos todos os dias, para ver a evolução."
+        }
       ]
     },
     "promise": {
@@ -52,9 +94,26 @@
         "title": "Desinchar e criar rotina",
         "focus": "Base: hidratação, jantar das 18h e menos sal",
         "blocks": [
-          { "label": "Alimentação", "items": ["Metade do prato de legumes", "Jantar leve até às 18h", "Cortar o sal em excesso"] },
-          { "label": "Movimento", "items": ["Caminhar 20 min, 4x na semana"] },
-          { "label": "Hábito-chave", "items": ["2 litros de água por dia"] }
+          {
+            "label": "Alimentação",
+            "items": [
+              "Metade do prato de legumes",
+              "Jantar leve até às 18h",
+              "Cortar o sal em excesso"
+            ]
+          },
+          {
+            "label": "Movimento",
+            "items": [
+              "Caminhar 20 min, 4x na semana"
+            ]
+          },
+          {
+            "label": "Hábito-chave",
+            "items": [
+              "2 litros de água por dia"
+            ]
+          }
         ],
         "tip": "A primeira semana é sobre rotina. Cumpra o básico todos os dias."
       },
@@ -62,9 +121,27 @@
         "title": "Queimar e energizar",
         "focus": "Proteína, fibra e mais movimento",
         "blocks": [
-          { "label": "Alimentação", "items": ["Proteína em todas as refeições", "Fibra (aveia, legumes, leguminosas)", "Fruta no lugar do doce"] },
-          { "label": "Movimento", "items": ["Caminhar 30 min, 5x", "Subir escadas sempre que der"] },
-          { "label": "Hábito-chave", "items": ["Sem petiscos depois do jantar"] }
+          {
+            "label": "Alimentação",
+            "items": [
+              "Proteína em todas as refeições",
+              "Fibra (aveia, legumes, leguminosas)",
+              "Fruta no lugar do doce"
+            ]
+          },
+          {
+            "label": "Movimento",
+            "items": [
+              "Caminhar 30 min, 5x",
+              "Subir escadas sempre que der"
+            ]
+          },
+          {
+            "label": "Hábito-chave",
+            "items": [
+              "Sem petiscos depois do jantar"
+            ]
+          }
         ],
         "tip": "Comece as refeições pelos legumes: enche o estômago com menos calorias."
       },
@@ -72,9 +149,27 @@
         "title": "Definir e reduzir medidas",
         "focus": "Afinar o prato e acelerar",
         "blocks": [
-          { "label": "Alimentação", "items": ["Reduzir hidratos à noite", "Mais vegetais e proteína magra", "Chá verde ao fim da tarde"] },
-          { "label": "Movimento", "items": ["Caminhada rápida 30-40 min", "10 min de exercícios em casa, 3x"] },
-          { "label": "Hábito-chave", "items": ["Dormir 7 a 8 horas"] }
+          {
+            "label": "Alimentação",
+            "items": [
+              "Reduzir hidratos à noite",
+              "Mais vegetais e proteína magra",
+              "Chá verde ao fim da tarde"
+            ]
+          },
+          {
+            "label": "Movimento",
+            "items": [
+              "Caminhada rápida 30-40 min",
+              "10 min de exercícios em casa, 3x"
+            ]
+          },
+          {
+            "label": "Hábito-chave",
+            "items": [
+              "Dormir 7 a 8 horas"
+            ]
+          }
         ],
         "tip": "Meça a cintura no início e no fim da semana. Ver o número descer motiva."
       },
@@ -82,9 +177,25 @@
         "title": "Consolidar a transformação",
         "focus": "Fixar o hábito para sempre",
         "blocks": [
-          { "label": "Alimentação", "items": ["Manter o prato equilibrado", "Regra 80/20: 80% certo, 20% flexível"] },
-          { "label": "Movimento", "items": ["Movimento diário já natural"] },
-          { "label": "Hábito-chave", "items": ["Escolher 3 hábitos para manter sempre"] }
+          {
+            "label": "Alimentação",
+            "items": [
+              "Manter o prato equilibrado",
+              "Regra 80/20: 80% certo, 20% flexível"
+            ]
+          },
+          {
+            "label": "Movimento",
+            "items": [
+              "Movimento diário já natural"
+            ]
+          },
+          {
+            "label": "Hábito-chave",
+            "items": [
+              "Escolher 3 hábitos para manter sempre"
+            ]
+          }
         ],
         "tip": "Agora é seu. Mantenha o que funcionou e repita o ciclo quando quiser."
       }
@@ -94,36 +205,122 @@
     "title": "Ementa completa",
     "lead": "Mais opções para variar ao longo das 4 semanas.",
     "meals": [
-      { "icon": "sun", "name": "Pequeno-almoço", "time": "ao acordar", "options": ["Ovos + pão integral + fruta", "Iogurte natural + aveia + frutos vermelhos", "Papas de aveia com canela e banana", "Panqueca de aveia e ovo"] },
-      { "icon": "plate", "name": "Almoço", "time": "refeição principal", "options": ["Frango grelhado + legumes + arroz integral", "Peixe + batata-doce + salada", "Salada de grão com atum e ovo", "Carne magra + legumes salteados"] },
-      { "icon": "cup", "name": "Lanche", "time": "fim da tarde", "options": ["Fruta + frutos secos", "Iogurte natural", "Tosta integral com queijo fresco", "Chá verde + 2 quadrados de chocolate preto"] },
-      { "icon": "moon", "name": "Jantar (até às 18h)", "time": "leve e cedo", "options": ["Sopa de legumes + omelete", "Salada morna com frango", "Creme de legumes", "Peixe cozido + legumes"] }
+      {
+        "icon": "sun",
+        "name": "Pequeno-almoço",
+        "time": "ao acordar",
+        "options": [
+          "Ovos + pão integral + fruta",
+          "Iogurte natural + aveia + frutos vermelhos",
+          "Papas de aveia com canela e banana",
+          "Panqueca de aveia e ovo"
+        ]
+      },
+      {
+        "icon": "plate",
+        "name": "Almoço",
+        "time": "refeição principal",
+        "options": [
+          "Frango grelhado + legumes + arroz integral",
+          "Peixe + batata-doce + salada",
+          "Salada de grão com atum e ovo",
+          "Carne magra + legumes salteados"
+        ]
+      },
+      {
+        "icon": "cup",
+        "name": "Lanche",
+        "time": "fim da tarde",
+        "options": [
+          "Fruta + frutos secos",
+          "Iogurte natural",
+          "Tosta integral com queijo fresco",
+          "Chá verde + 2 quadrados de chocolate preto"
+        ]
+      },
+      {
+        "icon": "moon",
+        "name": "Jantar (até às 18h)",
+        "time": "leve e cedo",
+        "options": [
+          "Sopa de legumes + omelete",
+          "Salada morna com frango",
+          "Creme de legumes",
+          "Peixe cozido + legumes"
+        ]
+      }
     ]
   },
   "swaps": {
     "title": "Trocas inteligentes",
     "lead": "Mantenha estas trocas durante os 30 dias.",
     "items": [
-      { "from": "Refrigerante", "to": "Água com limão e hortelã" },
-      { "from": "Pão branco", "to": "Pão integral" },
-      { "from": "Batata frita", "to": "Batata-doce no forno" },
-      { "from": "Açúcar no café", "to": "Café simples ou com canela" },
-      { "from": "Bolachas", "to": "Frutos secos" },
-      { "from": "Sumo de pacote", "to": "Fruta inteira" },
-      { "from": "Molhos cremosos", "to": "Azeite + ervas" },
-      { "from": "Petisco à noite", "to": "Chá sem açúcar" },
-      { "from": "Fritos", "to": "Grelhados ou no forno" },
-      { "from": "Gelado", "to": "Iogurte gelado com fruta" }
+      {
+        "from": "Refrigerante",
+        "to": "Água com limão e hortelã"
+      },
+      {
+        "from": "Pão branco",
+        "to": "Pão integral"
+      },
+      {
+        "from": "Batata frita",
+        "to": "Batata-doce no forno"
+      },
+      {
+        "from": "Açúcar no café",
+        "to": "Café simples ou com canela"
+      },
+      {
+        "from": "Bolachas",
+        "to": "Frutos secos"
+      },
+      {
+        "from": "Sumo de pacote",
+        "to": "Fruta inteira"
+      },
+      {
+        "from": "Molhos cremosos",
+        "to": "Azeite + ervas"
+      },
+      {
+        "from": "Petisco à noite",
+        "to": "Chá sem açúcar"
+      },
+      {
+        "from": "Fritos",
+        "to": "Grelhados ou no forno"
+      },
+      {
+        "from": "Gelado",
+        "to": "Iogurte gelado com fruta"
+      }
     ]
   },
   "progress": {
     "title": "O seu dia",
     "lead": "Marque o que já fez hoje. Reinicia todos os dias.",
-    "water": { "goal": 8, "label": "copos de água hoje" },
+    "water": {
+      "goal": 8,
+      "label": "copos de água hoje"
+    },
     "checklist": {
       "title": "Hábitos de hoje",
-      "items": ["Bebi 2 litros de água", "Comi proteína e legumes", "Jantei leve e cedo", "Mexi-me hoje", "Dormi o suficiente", "Fiquei sem petiscar à noite"]
+      "items": [
+        "Bebi 2 litros de água",
+        "Comi proteína e legumes",
+        "Jantei leve e cedo",
+        "Mexi-me hoje",
+        "Dormi o suficiente",
+        "Fiquei sem petiscar à noite"
+      ]
     }
   },
-  "note": "Este guia tem fins informativos e de bem-estar e não substitui o acompanhamento de um médico ou nutricionista. Em caso de dúvida ou condição de saúde, consulte um profissional antes de iniciar."
+  "note": "Este guia tem fins informativos e de bem-estar e não substitui o acompanhamento de um médico ou nutricionista. Em caso de dúvida ou condição de saúde, consulte um profissional antes de iniciar.",
+  "author": {
+    "photo": "monica.webp",
+    "name": "Dra. Mônica Dalmacio",
+    "role": "Mestre e Doutora (PhD) · Nutricionista",
+    "label": "Criado por"
+  }
 }

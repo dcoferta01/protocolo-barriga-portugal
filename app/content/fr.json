@@ -8,18 +8,40 @@
     "kicker": "MÉTHODE EXCLUSIVE DE 18H",
     "title": "Affinez le ventre en 7 jours",
     "sub": "Le protocole simple qui dégonfle, réduit les centimètres et vous redonne confiance — sans régime fou ni salle de sport.",
-    "badges": ["7 JOURS", "PAS À PAS", "100% À LA MAISON"]
+    "badges": [
+      "7 JOURS",
+      "PAS À PAS",
+      "100% À LA MAISON"
+    ]
   },
   "wins": {
     "title": "Ce que vous ressentirez, phase par phase",
     "lead": "Des résultats réels, dès les premiers jours — si vous suivez le pas à pas.",
     "items": [
-      { "tag": "Jours 1 et 2", "title": "Dégonfler et alléger", "text": "Moins de ballonnements et un ventre plus léger dès le réveil. La balance commence à bouger." },
-      { "tag": "Jours 3 et 4", "title": "Les vêtements reviennent", "text": "Le pantalon se ferme plus facilement et beaucoup plus d'énergie au quotidien." },
-      { "tag": "Jours 5 à 7", "title": "Ventre plus plat", "text": "Ventre visiblement plus plat, moins de centimètres et une confiance au sommet." }
+      {
+        "tag": "Jours 1 et 2",
+        "title": "Dégonfler et alléger",
+        "text": "Moins de ballonnements et un ventre plus léger dès le réveil. La balance commence à bouger."
+      },
+      {
+        "tag": "Jours 3 et 4",
+        "title": "Les vêtements reviennent",
+        "text": "Le pantalon se ferme plus facilement et beaucoup plus d'énergie au quotidien."
+      },
+      {
+        "tag": "Jours 5 à 7",
+        "title": "Ventre plus plat",
+        "text": "Ventre visiblement plus plat, moins de centimètres et une confiance au sommet."
+      }
     ]
   },
-  "tabs": { "home": "Accueil", "days": "7 jours", "menu": "Menu", "swaps": "Échanges", "progress": "Progrès" },
+  "tabs": {
+    "home": "Accueil",
+    "days": "7 jours",
+    "menu": "Menu",
+    "swaps": "Échanges",
+    "progress": "Progrès"
+  },
   "home": {
     "title": "Votre protocole de 7 jours",
     "subtitle": "Un pas à la fois. Des habitudes simples qui tiennent dans votre journée.",
@@ -31,10 +53,26 @@
     "how": {
       "title": "Comment ça marche",
       "steps": [
-        { "icon": "days", "title": "Suivez un jour à la fois", "text": "Chaque jour a un objectif et de petites actions pour le matin, l'après-midi et le soir." },
-        { "icon": "menu", "title": "Utilisez le menu comme guide", "text": "Des options légères et faciles pour chaque repas — choisissez celle que vous préférez." },
-        { "icon": "swaps", "title": "Échangez intelligemment", "text": "Des substitutions simples qui réduisent le sucre et le poids sans frustration." },
-        { "icon": "progress", "title": "Notez vos progrès", "text": "L'eau et les habitudes du jour, pour garder la constance." }
+        {
+          "icon": "days",
+          "title": "Suivez un jour à la fois",
+          "text": "Chaque jour a un objectif et de petites actions pour le matin, l'après-midi et le soir."
+        },
+        {
+          "icon": "menu",
+          "title": "Utilisez le menu comme guide",
+          "text": "Des options légères et faciles pour chaque repas — choisissez celle que vous préférez."
+        },
+        {
+          "icon": "swaps",
+          "title": "Échangez intelligemment",
+          "text": "Des substitutions simples qui réduisent le sucre et le poids sans frustration."
+        },
+        {
+          "icon": "progress",
+          "title": "Notez vos progrès",
+          "text": "L'eau et les habitudes du jour, pour garder la constance."
+        }
       ]
     },
     "promise": {
@@ -51,9 +89,27 @@
         "title": "Démarrer en douceur",
         "focus": "Hydratation et routine",
         "blocks": [
-          { "label": "Matin", "items": ["Boire un verre d'eau au réveil", "Petit-déjeuner avec des protéines (œufs ou yaourt nature)"] },
-          { "label": "Après-midi", "items": ["Déjeuner avec la moitié de l'assiette en légumes", "Boire de l'eau entre les repas"] },
-          { "label": "Soir", "items": ["Dîner léger, de préférence avant 18h", "Tisane sans sucre après le dîner"] }
+          {
+            "label": "Matin",
+            "items": [
+              "Boire un verre d'eau au réveil",
+              "Petit-déjeuner avec des protéines (œufs ou yaourt nature)"
+            ]
+          },
+          {
+            "label": "Après-midi",
+            "items": [
+              "Déjeuner avec la moitié de l'assiette en légumes",
+              "Boire de l'eau entre les repas"
+            ]
+          },
+          {
+            "label": "Soir",
+            "items": [
+              "Dîner léger, de préférence avant 18h",
+              "Tisane sans sucre après le dîner"
+            ]
+          }
         ],
         "tip": "Remplissez une bouteille d'eau et gardez-la en vue. Ce que l'on voit, on le boit."
       },
@@ -61,9 +117,27 @@
         "title": "Dîner plus tôt",
         "focus": "La règle de 18h en pratique",
         "blocks": [
-          { "label": "Matin", "items": ["Petit-déjeuner plus consistant pour tenir la matinée", "Un fruit en milieu de matinée si vous avez faim"] },
-          { "label": "Après-midi", "items": ["Déjeuner complet et coloré", "Collation légère en fin d'après-midi"] },
-          { "label": "Soir", "items": ["Avancez le dîner : soupe ou omelette de légumes", "Évitez de grignoter après le dîner"] }
+          {
+            "label": "Matin",
+            "items": [
+              "Petit-déjeuner plus consistant pour tenir la matinée",
+              "Un fruit en milieu de matinée si vous avez faim"
+            ]
+          },
+          {
+            "label": "Après-midi",
+            "items": [
+              "Déjeuner complet et coloré",
+              "Collation légère en fin d'après-midi"
+            ]
+          },
+          {
+            "label": "Soir",
+            "items": [
+              "Avancez le dîner : soupe ou omelette de légumes",
+              "Évitez de grignoter après le dîner"
+            ]
+          }
         ],
         "tip": "Si dîner tôt vous semble difficile, avancez de 30 minutes par jour jusqu'à votre horaire idéal."
       },
@@ -71,9 +145,26 @@
         "title": "Mettre le corps en mouvement",
         "focus": "Mouvement doux",
         "blocks": [
-          { "label": "Matin", "items": ["S'étirer 5 minutes au réveil"] },
-          { "label": "Après-midi", "items": ["Marcher 20 à 30 minutes", "Prendre les escaliers plutôt que l'ascenseur"] },
-          { "label": "Soir", "items": ["Dîner léger et tôt", "Petite promenade après le dîner, si possible"] }
+          {
+            "label": "Matin",
+            "items": [
+              "S'étirer 5 minutes au réveil"
+            ]
+          },
+          {
+            "label": "Après-midi",
+            "items": [
+              "Marcher 20 à 30 minutes",
+              "Prendre les escaliers plutôt que l'ascenseur"
+            ]
+          },
+          {
+            "label": "Soir",
+            "items": [
+              "Dîner léger et tôt",
+              "Petite promenade après le dîner, si possible"
+            ]
+          }
         ],
         "tip": "Pas besoin de salle de sport. Marcher chaque jour fait déjà la différence."
       },
@@ -81,9 +172,25 @@
         "title": "Plus de fibres, plus de satiété",
         "focus": "Manger et se sentir rassasiée",
         "blocks": [
-          { "label": "Matin", "items": ["Avoine ou pain complet au petit-déjeuner"] },
-          { "label": "Après-midi", "items": ["Légumes et légumineuses (pois chiches, haricots, lentilles) au déjeuner"] },
-          { "label": "Soir", "items": ["Soupe de légumes au dîner", "Boire de l'eau tout au long de la journée"] }
+          {
+            "label": "Matin",
+            "items": [
+              "Avoine ou pain complet au petit-déjeuner"
+            ]
+          },
+          {
+            "label": "Après-midi",
+            "items": [
+              "Légumes et légumineuses (pois chiches, haricots, lentilles) au déjeuner"
+            ]
+          },
+          {
+            "label": "Soir",
+            "items": [
+              "Soupe de légumes au dîner",
+              "Boire de l'eau tout au long de la journée"
+            ]
+          }
         ],
         "tip": "Les fibres rassasient. Commencez les repas par les légumes."
       },
@@ -91,9 +198,25 @@
         "title": "Moins de sucre caché",
         "focus": "Réduire le sucré sans souffrir",
         "blocks": [
-          { "label": "Matin", "items": ["Remplacer le jus en brique par un fruit entier"] },
-          { "label": "Après-midi", "items": ["Fruit ou fruits secs à la place des biscuits"] },
-          { "label": "Soir", "items": ["Dîner léger avant 18h", "Tisane ou eau citronnée plutôt qu'un dessert"] }
+          {
+            "label": "Matin",
+            "items": [
+              "Remplacer le jus en brique par un fruit entier"
+            ]
+          },
+          {
+            "label": "Après-midi",
+            "items": [
+              "Fruit ou fruits secs à la place des biscuits"
+            ]
+          },
+          {
+            "label": "Soir",
+            "items": [
+              "Dîner léger avant 18h",
+              "Tisane ou eau citronnée plutôt qu'un dessert"
+            ]
+          }
         ],
         "tip": "L'envie de sucré passe souvent en 10 minutes. Buvez de l'eau et patientez."
       },
@@ -101,9 +224,25 @@
         "title": "Bien se reposer",
         "focus": "Sommeil et récupération",
         "blocks": [
-          { "label": "Matin", "items": ["Prendre la lumière du jour dès le réveil"] },
-          { "label": "Après-midi", "items": ["Réduire le café à partir de l'après-midi"] },
-          { "label": "Soir", "items": ["Dîner léger et tôt", "Éteindre les écrans 30 minutes avant de dormir"] }
+          {
+            "label": "Matin",
+            "items": [
+              "Prendre la lumière du jour dès le réveil"
+            ]
+          },
+          {
+            "label": "Après-midi",
+            "items": [
+              "Réduire le café à partir de l'après-midi"
+            ]
+          },
+          {
+            "label": "Soir",
+            "items": [
+              "Dîner léger et tôt",
+              "Éteindre les écrans 30 minutes avant de dormir"
+            ]
+          }
         ],
         "tip": "Bien dormir aide à mieux maîtriser la faim le lendemain."
       },
@@ -111,9 +250,25 @@
         "title": "Ancrer l'habitude",
         "focus": "Tout rassembler",
         "blocks": [
-          { "label": "Matin", "items": ["De l'eau au réveil + petit-déjeuner protéiné"] },
-          { "label": "Après-midi", "items": ["Déjeuner équilibré + marche"] },
-          { "label": "Soir", "items": ["Dîner léger avant 18h", "Célébrer la semaine accomplie"] }
+          {
+            "label": "Matin",
+            "items": [
+              "De l'eau au réveil + petit-déjeuner protéiné"
+            ]
+          },
+          {
+            "label": "Après-midi",
+            "items": [
+              "Déjeuner équilibré + marche"
+            ]
+          },
+          {
+            "label": "Soir",
+            "items": [
+              "Dîner léger avant 18h",
+              "Célébrer la semaine accomplie"
+            ]
+          }
         ],
         "tip": "Choisissez les 2 ou 3 habitudes que vous avez préférées et gardez-les la semaine suivante."
       }
@@ -123,36 +278,117 @@
     "title": "Menu d'appui",
     "lead": "Des idées légères pour chaque repas. Choisissez-en une par repas.",
     "meals": [
-      { "icon": "sun", "name": "Petit-déjeuner", "time": "au réveil", "options": ["Yaourt nature + fruit + avoine", "Œufs brouillés + pain complet", "Porridge d'avoine à la cannelle"] },
-      { "icon": "plate", "name": "Déjeuner", "time": "le repas principal", "options": ["Poisson ou poulet grillé + légumes + riz/pommes de terre", "Salade complète aux pois chiches et thon", "Légumes sautés avec un œuf"] },
-      { "icon": "cup", "name": "Collation", "time": "en fin d'après-midi", "options": ["Fruit + une poignée de fruits secs", "Yaourt nature", "Tisane sans sucre + tartine complète"] },
-      { "icon": "moon", "name": "Dîner (avant 18h)", "time": "léger et tôt", "options": ["Soupe de légumes", "Omelette de légumes", "Salade tiède de légumes rôtis"] }
+      {
+        "icon": "sun",
+        "name": "Petit-déjeuner",
+        "time": "au réveil",
+        "options": [
+          "Yaourt nature + fruit + avoine",
+          "Œufs brouillés + pain complet",
+          "Porridge d'avoine à la cannelle"
+        ]
+      },
+      {
+        "icon": "plate",
+        "name": "Déjeuner",
+        "time": "le repas principal",
+        "options": [
+          "Poisson ou poulet grillé + légumes + riz/pommes de terre",
+          "Salade complète aux pois chiches et thon",
+          "Légumes sautés avec un œuf"
+        ]
+      },
+      {
+        "icon": "cup",
+        "name": "Collation",
+        "time": "en fin d'après-midi",
+        "options": [
+          "Fruit + une poignée de fruits secs",
+          "Yaourt nature",
+          "Tisane sans sucre + tartine complète"
+        ]
+      },
+      {
+        "icon": "moon",
+        "name": "Dîner (avant 18h)",
+        "time": "léger et tôt",
+        "options": [
+          "Soupe de légumes",
+          "Omelette de légumes",
+          "Salade tiède de légumes rôtis"
+        ]
+      }
     ]
   },
   "swaps": {
     "title": "Échanges malins",
     "lead": "De petites substitutions au grand effet sur la semaine.",
     "items": [
-      { "from": "Soda", "to": "Eau citron-menthe" },
-      { "from": "Pain blanc", "to": "Pain complet" },
-      { "from": "Frites", "to": "Pommes de terre au four" },
-      { "from": "Sucre dans le café", "to": "Café nature ou à la cannelle" },
-      { "from": "Biscuits", "to": "Fruits secs" },
-      { "from": "Jus en brique", "to": "Fruit entier" },
-      { "from": "Sauces crémeuses", "to": "Huile d'olive + herbes" },
-      { "from": "Grignotage du soir", "to": "Tisane sans sucre" },
-      { "from": "Lait chocolaté", "to": "Yaourt nature" },
-      { "from": "Fritures", "to": "Grillé ou au four" }
+      {
+        "from": "Soda",
+        "to": "Eau citron-menthe"
+      },
+      {
+        "from": "Pain blanc",
+        "to": "Pain complet"
+      },
+      {
+        "from": "Frites",
+        "to": "Pommes de terre au four"
+      },
+      {
+        "from": "Sucre dans le café",
+        "to": "Café nature ou à la cannelle"
+      },
+      {
+        "from": "Biscuits",
+        "to": "Fruits secs"
+      },
+      {
+        "from": "Jus en brique",
+        "to": "Fruit entier"
+      },
+      {
+        "from": "Sauces crémeuses",
+        "to": "Huile d'olive + herbes"
+      },
+      {
+        "from": "Grignotage du soir",
+        "to": "Tisane sans sucre"
+      },
+      {
+        "from": "Lait chocolaté",
+        "to": "Yaourt nature"
+      },
+      {
+        "from": "Fritures",
+        "to": "Grillé ou au four"
+      }
     ]
   },
   "progress": {
     "title": "Votre journée",
     "lead": "Cochez ce que vous avez déjà fait aujourd'hui. Remis à zéro chaque jour.",
-    "water": { "goal": 8, "label": "verres d'eau aujourd'hui" },
+    "water": {
+      "goal": 8,
+      "label": "verres d'eau aujourd'hui"
+    },
     "checklist": {
       "title": "Habitudes du jour",
-      "items": ["J'ai bu de l'eau au long de la journée", "J'ai dîné léger et tôt (règle de 18h)", "J'ai bougé au moins 20 minutes", "J'ai évité le sucre entre les repas", "J'ai assez dormi"]
+      "items": [
+        "J'ai bu de l'eau au long de la journée",
+        "J'ai dîné léger et tôt (règle de 18h)",
+        "J'ai bougé au moins 20 minutes",
+        "J'ai évité le sucre entre les repas",
+        "J'ai assez dormi"
+      ]
     }
   },
-  "note": "Ce guide a une visée informative et de bien-être et ne remplace pas l'avis d'un médecin ou d'un nutritionniste. En cas de doute ou de problème de santé, consultez un professionnel."
+  "note": "Ce guide a une visée informative et de bien-être et ne remplace pas l'avis d'un médecin ou d'un nutritionniste. En cas de doute ou de problème de santé, consultez un professionnel.",
+  "author": {
+    "photo": "monica.webp",
+    "name": "Dre Mônica Dalmacio",
+    "role": "Master et Doctorat (PhD) · Nutritionniste",
+    "label": "Créé par"
+  }
 }

@@ -8,19 +8,45 @@
     "kicker": "LIVELLO AVANZATO · 30 GIORNI",
     "title": "Trasforma il corpo in 30 giorni",
     "sub": "Il passo successivo: 4 settimane di metodo per sgonfiare, definire e mantenere i risultati.",
-    "badges": ["30 GIORNI", "4 SETTIMANE", "METODO COMPLETO"]
+    "badges": [
+      "30 GIORNI",
+      "4 SETTIMANE",
+      "METODO COMPLETO"
+    ]
   },
   "wins": {
     "title": "La tua evoluzione in 4 settimane",
     "lead": "Ogni settimana ti porta più lontano — dallo sgonfiare alla trasformazione completa.",
     "items": [
-      { "tag": "Settimana 1", "title": "Sgonfiare e partire", "text": "Elimini la ritenzione, crei la routine e senti la pancia più leggera." },
-      { "tag": "Settimana 2", "title": "Bruciare ed energizzare", "text": "Il corpo inizia a usare le riserve: più energia e la bilancia che scende." },
-      { "tag": "Settimana 3", "title": "Definire e ridurre", "text": "Meno centimetri, vestiti più larghi e il corpo che prende forma." },
-      { "tag": "Settimana 4", "title": "Consolidare", "text": "Fissi l'abitudine per non tornare indietro e mantieni il risultato per sempre." }
+      {
+        "tag": "Settimana 1",
+        "title": "Sgonfiare e partire",
+        "text": "Elimini la ritenzione, crei la routine e senti la pancia più leggera."
+      },
+      {
+        "tag": "Settimana 2",
+        "title": "Bruciare ed energizzare",
+        "text": "Il corpo inizia a usare le riserve: più energia e la bilancia che scende."
+      },
+      {
+        "tag": "Settimana 3",
+        "title": "Definire e ridurre",
+        "text": "Meno centimetri, vestiti più larghi e il corpo che prende forma."
+      },
+      {
+        "tag": "Settimana 4",
+        "title": "Consolidare",
+        "text": "Fissi l'abitudine per non tornare indietro e mantieni il risultato per sempre."
+      }
     ]
   },
-  "tabs": { "home": "Inizio", "days": "4 settimane", "menu": "Menù", "swaps": "Scambi", "progress": "Progressi" },
+  "tabs": {
+    "home": "Inizio",
+    "days": "4 settimane",
+    "menu": "Menù",
+    "swaps": "Scambi",
+    "progress": "Progressi"
+  },
   "home": {
     "title": "Il tuo piano di 30 giorni",
     "subtitle": "Più completo, diviso in 4 settimane. Un obiettivo alla volta, risultati che restano.",
@@ -32,10 +58,26 @@
     "how": {
       "title": "Come funziona",
       "steps": [
-        { "icon": "days", "title": "Una settimana alla volta", "text": "Ogni settimana ha un focus: alimentazione, movimento e abitudine chiave." },
-        { "icon": "menu", "title": "Menù completo", "text": "Più opzioni per ogni pasto, per non stancarti." },
-        { "icon": "swaps", "title": "Scambi intelligenti", "text": "Sostituzioni che mantengono il deficit senza sacrifici." },
-        { "icon": "progress", "title": "Monitora tutto", "text": "Acqua e abitudini ogni giorno, per vedere i progressi." }
+        {
+          "icon": "days",
+          "title": "Una settimana alla volta",
+          "text": "Ogni settimana ha un focus: alimentazione, movimento e abitudine chiave."
+        },
+        {
+          "icon": "menu",
+          "title": "Menù completo",
+          "text": "Più opzioni per ogni pasto, per non stancarti."
+        },
+        {
+          "icon": "swaps",
+          "title": "Scambi intelligenti",
+          "text": "Sostituzioni che mantengono il deficit senza sacrifici."
+        },
+        {
+          "icon": "progress",
+          "title": "Monitora tutto",
+          "text": "Acqua e abitudini ogni giorno, per vedere i progressi."
+        }
       ]
     },
     "promise": {
@@ -52,9 +94,26 @@
         "title": "Sgonfiare e creare la routine",
         "focus": "Base: idratazione, cena alle 18 e meno sale",
         "blocks": [
-          { "label": "Alimentazione", "items": ["Metà piatto di verdure", "Cena leggera entro le 18", "Togliere il sale in eccesso"] },
-          { "label": "Movimento", "items": ["Camminare 20 min, 4 volte a settimana"] },
-          { "label": "Abitudine chiave", "items": ["2 litri d'acqua al giorno"] }
+          {
+            "label": "Alimentazione",
+            "items": [
+              "Metà piatto di verdure",
+              "Cena leggera entro le 18",
+              "Togliere il sale in eccesso"
+            ]
+          },
+          {
+            "label": "Movimento",
+            "items": [
+              "Camminare 20 min, 4 volte a settimana"
+            ]
+          },
+          {
+            "label": "Abitudine chiave",
+            "items": [
+              "2 litri d'acqua al giorno"
+            ]
+          }
         ],
         "tip": "La prima settimana è la routine. Rispetta le basi ogni giorno."
       },
@@ -62,9 +121,27 @@
         "title": "Bruciare ed energizzare",
         "focus": "Proteine, fibre e più movimento",
         "blocks": [
-          { "label": "Alimentazione", "items": ["Proteine a ogni pasto", "Fibre (avena, verdure, legumi)", "Frutta al posto del dolce"] },
-          { "label": "Movimento", "items": ["Camminare 30 min, 5 volte", "Fare le scale quando puoi"] },
-          { "label": "Abitudine chiave", "items": ["Niente spuntini dopo cena"] }
+          {
+            "label": "Alimentazione",
+            "items": [
+              "Proteine a ogni pasto",
+              "Fibre (avena, verdure, legumi)",
+              "Frutta al posto del dolce"
+            ]
+          },
+          {
+            "label": "Movimento",
+            "items": [
+              "Camminare 30 min, 5 volte",
+              "Fare le scale quando puoi"
+            ]
+          },
+          {
+            "label": "Abitudine chiave",
+            "items": [
+              "Niente spuntini dopo cena"
+            ]
+          }
         ],
         "tip": "Inizia i pasti dalle verdure: riempiono lo stomaco con meno calorie."
       },
@@ -72,9 +149,27 @@
         "title": "Definire e ridurre i centimetri",
         "focus": "Affinare il piatto e accelerare",
         "blocks": [
-          { "label": "Alimentazione", "items": ["Ridurre i carboidrati la sera", "Più verdure e proteina magra", "Tè verde nel tardo pomeriggio"] },
-          { "label": "Movimento", "items": ["Camminata veloce 30-40 min", "10 min di esercizi a casa, 3 volte"] },
-          { "label": "Abitudine chiave", "items": ["Dormire 7-8 ore"] }
+          {
+            "label": "Alimentazione",
+            "items": [
+              "Ridurre i carboidrati la sera",
+              "Più verdure e proteina magra",
+              "Tè verde nel tardo pomeriggio"
+            ]
+          },
+          {
+            "label": "Movimento",
+            "items": [
+              "Camminata veloce 30-40 min",
+              "10 min di esercizi a casa, 3 volte"
+            ]
+          },
+          {
+            "label": "Abitudine chiave",
+            "items": [
+              "Dormire 7-8 ore"
+            ]
+          }
         ],
         "tip": "Misura il girovita a inizio e fine settimana. Vedere il numero scendere motiva."
       },
@@ -82,9 +177,25 @@
         "title": "Consolidare la trasformazione",
         "focus": "Fissare l'abitudine per sempre",
         "blocks": [
-          { "label": "Alimentazione", "items": ["Mantenere il piatto equilibrato", "Regola 80/20: 80% giusto, 20% flessibile"] },
-          { "label": "Movimento", "items": ["Movimento quotidiano ormai naturale"] },
-          { "label": "Abitudine chiave", "items": ["Scegliere 3 abitudini da mantenere sempre"] }
+          {
+            "label": "Alimentazione",
+            "items": [
+              "Mantenere il piatto equilibrato",
+              "Regola 80/20: 80% giusto, 20% flessibile"
+            ]
+          },
+          {
+            "label": "Movimento",
+            "items": [
+              "Movimento quotidiano ormai naturale"
+            ]
+          },
+          {
+            "label": "Abitudine chiave",
+            "items": [
+              "Scegliere 3 abitudini da mantenere sempre"
+            ]
+          }
         ],
         "tip": "Ora è tuo. Mantieni ciò che ha funzionato e ripeti il ciclo quando vuoi."
       }
@@ -94,36 +205,122 @@
     "title": "Menù completo",
     "lead": "Più opzioni per variare durante le 4 settimane.",
     "meals": [
-      { "icon": "sun", "name": "Colazione", "time": "al risveglio", "options": ["Uova + pane integrale + frutta", "Yogurt naturale + avena + frutti rossi", "Porridge d'avena con cannella e banana", "Pancake di avena e uovo"] },
-      { "icon": "plate", "name": "Pranzo", "time": "pasto principale", "options": ["Pollo alla griglia + verdure + riso integrale", "Pesce + patata dolce + insalata", "Insalata di ceci con tonno e uovo", "Carne magra + verdure saltate"] },
-      { "icon": "cup", "name": "Spuntino", "time": "pomeriggio", "options": ["Frutta + frutta secca", "Yogurt naturale", "Fetta integrale con formaggio fresco", "Tè verde + 2 quadretti di cioccolato fondente"] },
-      { "icon": "moon", "name": "Cena (entro le 18)", "time": "leggera e presto", "options": ["Zuppa di verdure + frittata", "Insalata tiepida con pollo", "Crema di verdure", "Pesce lesso + verdure"] }
+      {
+        "icon": "sun",
+        "name": "Colazione",
+        "time": "al risveglio",
+        "options": [
+          "Uova + pane integrale + frutta",
+          "Yogurt naturale + avena + frutti rossi",
+          "Porridge d'avena con cannella e banana",
+          "Pancake di avena e uovo"
+        ]
+      },
+      {
+        "icon": "plate",
+        "name": "Pranzo",
+        "time": "pasto principale",
+        "options": [
+          "Pollo alla griglia + verdure + riso integrale",
+          "Pesce + patata dolce + insalata",
+          "Insalata di ceci con tonno e uovo",
+          "Carne magra + verdure saltate"
+        ]
+      },
+      {
+        "icon": "cup",
+        "name": "Spuntino",
+        "time": "pomeriggio",
+        "options": [
+          "Frutta + frutta secca",
+          "Yogurt naturale",
+          "Fetta integrale con formaggio fresco",
+          "Tè verde + 2 quadretti di cioccolato fondente"
+        ]
+      },
+      {
+        "icon": "moon",
+        "name": "Cena (entro le 18)",
+        "time": "leggera e presto",
+        "options": [
+          "Zuppa di verdure + frittata",
+          "Insalata tiepida con pollo",
+          "Crema di verdure",
+          "Pesce lesso + verdure"
+        ]
+      }
     ]
   },
   "swaps": {
     "title": "Scambi intelligenti",
     "lead": "Mantieni questi scambi durante i 30 giorni.",
     "items": [
-      { "from": "Bibita gassata", "to": "Acqua con limone e menta" },
-      { "from": "Pane bianco", "to": "Pane integrale" },
-      { "from": "Patatine fritte", "to": "Patata dolce al forno" },
-      { "from": "Zucchero nel caffè", "to": "Caffè semplice o con cannella" },
-      { "from": "Biscotti", "to": "Frutta secca" },
-      { "from": "Succo confezionato", "to": "Frutta intera" },
-      { "from": "Salse cremose", "to": "Olio d'oliva + erbe" },
-      { "from": "Spuntino serale", "to": "Tisana senza zucchero" },
-      { "from": "Fritti", "to": "Alla griglia o al forno" },
-      { "from": "Gelato", "to": "Yogurt gelato con frutta" }
+      {
+        "from": "Bibita gassata",
+        "to": "Acqua con limone e menta"
+      },
+      {
+        "from": "Pane bianco",
+        "to": "Pane integrale"
+      },
+      {
+        "from": "Patatine fritte",
+        "to": "Patata dolce al forno"
+      },
+      {
+        "from": "Zucchero nel caffè",
+        "to": "Caffè semplice o con cannella"
+      },
+      {
+        "from": "Biscotti",
+        "to": "Frutta secca"
+      },
+      {
+        "from": "Succo confezionato",
+        "to": "Frutta intera"
+      },
+      {
+        "from": "Salse cremose",
+        "to": "Olio d'oliva + erbe"
+      },
+      {
+        "from": "Spuntino serale",
+        "to": "Tisana senza zucchero"
+      },
+      {
+        "from": "Fritti",
+        "to": "Alla griglia o al forno"
+      },
+      {
+        "from": "Gelato",
+        "to": "Yogurt gelato con frutta"
+      }
     ]
   },
   "progress": {
     "title": "La tua giornata",
     "lead": "Segna ciò che hai fatto oggi. Si azzera ogni giorno.",
-    "water": { "goal": 8, "label": "bicchieri d'acqua oggi" },
+    "water": {
+      "goal": 8,
+      "label": "bicchieri d'acqua oggi"
+    },
     "checklist": {
       "title": "Abitudini di oggi",
-      "items": ["Ho bevuto 2 litri d'acqua", "Ho mangiato proteine e verdure", "Ho cenato leggero e presto", "Mi sono mossa oggi", "Ho dormito a sufficienza", "Non ho fatto spuntini la sera"]
+      "items": [
+        "Ho bevuto 2 litri d'acqua",
+        "Ho mangiato proteine e verdure",
+        "Ho cenato leggero e presto",
+        "Mi sono mossa oggi",
+        "Ho dormito a sufficienza",
+        "Non ho fatto spuntini la sera"
+      ]
     }
   },
-  "note": "Questa guida ha finalità informative e di benessere e non sostituisce il parere di un medico o nutrizionista. In caso di dubbi o condizioni di salute, consulta un professionista prima di iniziare."
+  "note": "Questa guida ha finalità informative e di benessere e non sostituisce il parere di un medico o nutrizionista. In caso di dubbi o condizioni di salute, consulta un professionista prima di iniziare.",
+  "author": {
+    "photo": "monica.webp",
+    "name": "Dott.ssa Mônica Dalmacio",
+    "role": "Master e Dottorato (PhD) · Nutrizionista",
+    "label": "Creato da"
+  }
 }

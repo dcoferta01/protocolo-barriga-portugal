@@ -44,6 +44,7 @@
         <p>${esc(cov.sub || '')}</p>
         ${badges ? `<div class="badges">${badges}</div>` : ''}
       </div>
+      ${C.author ? `<div class="author"><img src="${esc(C.author.photo || 'monica.webp')}" alt="" /><div class="ainfo"><span class="alabel">${esc(C.author.label || '')}</span><b>${esc(C.author.name || '')}</b><span class="arole">${esc(C.author.role || '')}</span></div></div>` : ''}
       ${C.wins ? `${head(C.wins.title)}${C.wins.lead ? `<p class="lead">${esc(C.wins.lead)}</p>` : ''}<div class="wins">${wins}</div>` : ''}
       ${h.welcome ? `<div class="card" style="margin-top:14px"><h3>${esc(h.welcome.title)}</h3><p>${esc(h.welcome.text)}</p></div>` : ''}
       ${head(h.how?.title || '')}
