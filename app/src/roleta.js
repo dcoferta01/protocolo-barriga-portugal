@@ -77,7 +77,7 @@
   <div class="rlt-head">
     <span class="rlt-kicker">Oferta relâmpago</span>
     <h2 class="rlt-title" id="rltTitle">Rode e ganhe até <em>50%</em> de desconto</h2>
-    <p class="rlt-sub">Um giro rápido e o seu desconto aparece de imediato. Válido só hoje.</p>
+    <p class="rlt-sub">Um giro rápido e o seu desconto aparece de imediato. Válido apenas hoje.</p>
   </div>
 
   <div class="rlt-stage">
@@ -115,7 +115,7 @@
   <div class="rlt-steps" aria-hidden="true">
     <span><b>1</b> Rode</span><i></i>
     <span><b>2</b> Veja o preço</span><i></i>
-    <span><b>3</b> Finalize</span>
+    <span><b>3</b> Conclua</span>
   </div>
 
   <button class="rlt-reserved" id="rltReserved" type="button" hidden>
@@ -136,14 +136,14 @@
       </div>
 
       <h3 id="rltModalTitle">O seu novo preço</h3>
-      <p class="rlt-win-text">Finalize no checkout seguro da Hotmart antes que o tempo acabe.</p>
+      <p class="rlt-win-text">Conclua a compra no pagamento seguro da Hotmart antes que o tempo termine.</p>
 
       <a class="rlt-cta" id="rltCta" href="#" target="_blank" rel="noopener">
         APROVEITAR POR <span id="rltCtaPrice">8,99 €</span> <span>→</span>
       </a>
 
-      <p class="rlt-timer">Preço reservado por <b id="rltTimer">15:00</b></p>
-      <p class="rlt-fine">Oferta de uso único · não acumulável com outras promoções</p>
+      <p class="rlt-timer">Preço reservado durante <b id="rltTimer">15:00</b></p>
+      <p class="rlt-fine">Oferta de utilização única · não acumulável com outras promoções</p>
       <button class="rlt-later" id="rltLater" type="button">Continuar a ver o guia</button>
     </div>
   </div>
