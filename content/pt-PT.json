@@ -1022,24 +1022,7 @@
     },
     "authority": {
       "title": "Quem montou o seu protocolo",
-      "proofs": [
-        {
-          "imageUrl": "assets/msc-prova-globo.webp",
-          "caption": "Entrevistada pela TV Globo (Brasil)"
-        },
-        {
-          "imageUrl": "assets/msc-prova-anamaria.webp",
-          "caption": "Entrevistada por Ana Maria Braga (Brasil)"
-        },
-        {
-          "imageUrl": "assets/msc-prova-artistas.webp",
-          "caption": "Cuidou da alimentação de Heloísa Périssé"
-        },
-        {
-          "imageUrl": "assets/msc-prova-g1.webp",
-          "caption": "Especialista no G1 (Brasil)"
-        }
-      ],
+      "proofs": [],
       "imageUrl": "assets/msc-bio-monica-horizontal.webp",
       "imageAlt": "Dra. Mônica Dalmacio, mestre e doutorada (PhD)"
     },
@@ -1151,32 +1134,32 @@
     "testimonialsTitle": "E o que elas escreveram:",
     "testimonials": [
       {
-        "name": "Katia, SP (Brasil)",
+        "name": "Katia",
         "stars": 4,
         "imageUrl": "assets/katia.webp",
         "text": "Queria escrever aqui só para agradecer mesmo por esta conquista. Muito obrigada!!! Depois de tentar imensas coisas, finalmente encontrei algo que consegui fazer."
       },
       {
-        "name": "Taty, RJ (Brasil)",
+        "name": "Taty",
         "stars": 4,
         "imageUrl": "assets/taty.webp",
         "text": "Finalmente consegui o que queria. Obrigada por esta prenda. Em tão pouco tempo, consegui perder quase 3 kg. Muito obrigada."
       },
       {
-        "name": "Raphaela, SP (Brasil)",
+        "name": "Raphaela",
         "stars": 4,
         "imageUrl": "assets/raphaela.webp",
-        "text": "Não acredito que consegui perder 4 kg e meio em apenas uma semana. Este protocolo funciona mesmo. Muito obrigada, doutora Mônica."
+        "text": "Não acredito que consegui perder 4 kg e meio em apenas uma semana. Este protocolo funciona mesmo. Muito obrigada, doutora Mónica."
       },
       {
-        "name": "Claudia, MG (Brasil)",
+        "name": "Claudia",
         "stars": 5,
         "imageUrl": "assets/claudia.webp",
         "text": "Estou tão feliz! Nunca imaginei que conseguiria perder esta quantidade de peso em tão pouco tempo. Muito obrigada a toda a equipa!"
       },
       {
-        "name": "E. Teixeira, paciente da Mônica (Brasil)",
-        "text": "Já tinha procurado inúmeros profissionais e, quando encontrei a Mônica, ela foi muito mais do que apenas uma nutricionista. Com todo o cuidado e paciência do mundo, encontrou o ponto cego que bloqueava o meu emagrecimento, corrigiu-o, e consegui chegar à minha melhor versão sem qualquer sofrimento. Obrigada, Mônica!",
+        "name": "E. Teixeira",
+        "text": "Já tinha procurado inúmeros profissionais e, quando encontrei a Mónica, ela foi muito mais do que apenas uma nutricionista. Com todo o cuidado e paciência do mundo, encontrou o ponto cego que bloqueava o meu emagrecimento, corrigiu-o, e consegui chegar à minha melhor versão sem qualquer sofrimento. Obrigada, Mónica!",
         "stars": 0,
         "imageUrl": "assets/e-teixeira.webp"
       }

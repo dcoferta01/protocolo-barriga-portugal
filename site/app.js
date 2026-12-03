@@ -235,7 +235,7 @@
       '<div class="bonus"><span>' + esc(p.bonus.eyebrow) + '</span><img src="' + esc(p.bonus.imageUrl) + '" alt="' + esc(p.bonus.alt) + '" loading="lazy"><h4>' + md(p.bonus.title) + '</h4><p>' + md(p.bonus.desc) + '</p></div>' +
       priceBox + cta(p.cta, 'data-buy') + '<p class="secure">🔒 ' + md(p.secureLine) + '</p>' +
       '<div class="guarantee"><img src="' + esc(p.guarantee.imageUrl) + '" alt="" loading="lazy"><div><h3>' + md(p.guarantee.title) + '</h3><p>' + md(p.guarantee.text) + '</p></div></div>' +
-      '<h2>' + md(p.authority.title) + '</h2><img class="step-img" src="' + esc(p.authority.imageUrl) + '" alt="' + esc(p.authority.imageAlt) + '" loading="lazy"><div class="proofs">' + proofs + '</div>' +
+      '<h2>' + md(p.authority.title) + '</h2><img class="step-img" src="' + esc(p.authority.imageUrl) + '" alt="' + esc(p.authority.imageAlt) + '" loading="lazy">' + (proofs ? '<div class="proofs">' + proofs + '</div>' : '') +
       '<div class="access"><h3>' + md(p.accessBox.title) + '</h3><p>' + md(p.accessBox.body) + '</p></div>' +
       '<p class="small center">' + md(p.ciencia.label) + '</p><div class="logos">' + logos + '</div>' +
       (S.hideBuyVideo ? '' : '<h3 class="center">' + md(p.buyVideo.label) + '</h3><video class="step-img" src="' + esc(p.buyVideo.videoUrl) + '" poster="' + esc(p.buyVideo.posterUrl) + '" controls playsinline preload="none"></video>') +
