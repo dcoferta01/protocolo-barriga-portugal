@@ -175,9 +175,12 @@
 
   function loading(st) {
     var proofs = (st.proofs || []).slice(0, st.proofCount || 1).map(testimonial).join('');
+    var hasProof = proofs || st.proofImageUrl;
     return '<h2>' + md(st.title) + '</h2><div class="loader"><div class="loader-bar"><span id="lb"></span></div><output id="lp">0%</output></div>' +
       (st.alert ? '<div class="note">' + md(st.alert) + '</div>' : '') +
-      (proofs ? '<p class="lead-sm">' + md(st.proofTitle) + '</p>' + proofs : '');
+      (hasProof && st.proofTitle ? '<p class="lead-sm">' + md(st.proofTitle) + '</p>' : '') +
+      (st.proofImageUrl ? '<img class="wa-print" src="' + esc(st.proofImageUrl) + '" alt="" loading="lazy">' : '') +
+      proofs;
   }
   function runLoading(st) {
     var ms = (st.seconds || 4) * 1000, t0 = Date.now();

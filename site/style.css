@@ -159,3 +159,6 @@ strong.hl { background: var(--yellow-soft); padding: 0 4px; border-radius: 4px; 
 .ba img { border-radius: 12px; }
 .trust { list-style: none; padding: 0; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; font-size: 13px; font-weight: 700; color: var(--green); }
 @media (min-width: 520px) { #app { border-left: 1px solid var(--line); border-right: 1px solid var(--line); } }
+
+/* Print de WhatsApp na tela de carregamento */
+.wa-print{display:block;width:100%;max-width:320px;margin:14px auto 0;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.14);border:1px solid rgba(0,0,0,.06)}
