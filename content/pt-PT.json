@@ -4,8 +4,8 @@
     "titleLead": "Perca até 5 kg em 7 dias com o",
     "titleHighlight": "Protocolo Barriga das 18h",
     "expertImageUrl": "assets/msc-capa-monica-consultorio.webp",
-    "expertImageAlt": "A nutricionista Mônica Dalmacio, de bata",
-    "expertCaption": "Dra. Mônica Dalmacio · Mestre e Doutora (PhD)",
+    "expertImageAlt": "A nutricionista Mónica Dalmacio, de bata",
+    "expertCaption": "Dra. Mónica Dalmacio · Mestre e Doutora (PhD)",
     "topLine": "PROTOCOLO DE 7 DIAS PARA MULHERES",
     "body": "A sua barriga acorda mais pequena e às 18h já está inchada? Descubra em qual dos **4 níveis** o seu corpo bloqueou e receba o seu **protocolo para desbloquear o emagrecimento**.",
     "alert": "Se fechar esta página, o protocolo perde-se.",
@@ -451,12 +451,12 @@
       "key": "quem_e_monica",
       "title": "Quem desenhou o seu protocolo",
       "body": [
-        "**Dra. Mônica Dalmacio**, mestre pela UFF e doutorada (PhD) pela UERJ, no Brasil.",
-        "Há mais de 20 anos que ajuda mulheres a emagrecer e já foi ouvida como especialista pela TV Globo e pelo G1, no Brasil.",
+        "**Dra. Mónica Dalmacio**, mestre e doutorada (PhD).",
+        "Há mais de 20 anos que ajuda mulheres a emagrecer.",
         "Os seus 7 dias seguem o desenho que ela usa em consulta."
       ],
       "imageUrl": "assets/msc-bio-monica-horizontal.webp",
-      "caption": "Dra. Mônica Dalmacio · Mestre e Doutora (PhD)",
+      "caption": "Dra. Mónica Dalmacio · Mestre e Doutora (PhD)",
       "cta": "CONTINUAR"
     },
     {
@@ -773,7 +773,7 @@
       },
       "title": "{nome}, a sua meta tem caminho.",
       "body": [
-        "Veja o antes e depois de uma aluna da Mônica:"
+        "Veja o antes e depois de uma aluna da Mónica:"
       ],
       "imageUrl": "assets/msc-mon-ad-12.webp",
       "caption": "Os resultados variam de pessoa para pessoa.",
@@ -790,7 +790,7 @@
       },
       "title": "{nome}, a sua meta tem caminho.",
       "body": [
-        "Veja o antes e depois de uma aluna da Mônica:"
+        "Veja o antes e depois de uma aluna da Mónica:"
       ],
       "imageUrl": "assets/msc-mon-ad-16.webp",
       "caption": "Os resultados variam de pessoa para pessoa.",
@@ -807,7 +807,7 @@
       },
       "title": "{nome}, a sua meta tem caminho.",
       "body": [
-        "Veja o antes e depois de uma aluna da Mônica:"
+        "Veja o antes e depois de uma aluna da Mónica:"
       ],
       "imageUrl": "assets/msc-mon-ad-10.webp",
       "caption": "Os resultados variam de pessoa para pessoa.",
@@ -824,7 +824,7 @@
       },
       "title": "{nome}, a sua meta tem caminho.",
       "body": [
-        "Veja o antes e depois de uma aluna da Mônica:"
+        "Veja o antes e depois de uma aluna da Mónica:"
       ],
       "imageUrl": "assets/msc-mon-ad-14.webp",
       "caption": "Os resultados variam de pessoa para pessoa.",
@@ -841,7 +841,7 @@
       },
       "title": "{nome}, a sua meta tem caminho.",
       "body": [
-        "Veja o antes e depois de uma aluna da Mônica:"
+        "Veja o antes e depois de uma aluna da Mónica:"
       ],
       "imageUrl": "assets/msc-mon-ad-17.webp",
       "caption": "Os resultados variam de pessoa para pessoa.",
@@ -944,7 +944,7 @@
         "text": "Até 5 kg a menos numa semana"
       }
     ],
-    "proofLead": "Veja o antes e depois de uma aluna da Mônica. Pode ser a próxima!",
+    "proofLead": "Veja o antes e depois de uma aluna da Mónica. Pode ser a próxima!",
     "beforeAfterUrl": "assets/msc-mon-ad-11.webp",
     "proofNote": "Os resultados variam de pessoa para pessoa.",
     "cta": "QUERO DESBLOQUEAR O MEU CORPO EM 7 DIAS"
@@ -1001,7 +1001,7 @@
     "price": {
       "title": "Tudo isto, junto, no seu telemóvel",
       "bundleImageUrl": "assets/msc-bundle-7.webp",
-      "bundleAlt": "Os ecrãs da aplicação do Protocolo Barriga das 18h, com a Mônica",
+      "bundleAlt": "Os ecrãs da aplicação do Protocolo Barriga das 18h, com a Mónica",
       "normalLabel": "O valor normal do Protocolo Barriga das 18h é",
       "struck": "{struck}",
       "discountBadge": "{discount}",
@@ -1024,7 +1024,7 @@
       "title": "Quem montou o seu protocolo",
       "proofs": [],
       "imageUrl": "assets/msc-bio-monica-horizontal.webp",
-      "imageAlt": "Dra. Mônica Dalmacio, mestre e doutorada (PhD)"
+      "imageAlt": "Dra. Mónica Dalmacio, mestre e doutorada (PhD)"
     },
     "accessBox": {
       "title": "Tudo numa aplicação, na palma da sua mão",
@@ -1130,7 +1130,7 @@
       "assets/msc-mon-ad-16.webp",
       "assets/msc-mon-ad-12.webp"
     ],
-    "beforeAfterCaption": "Alunas da Mônica · Os resultados variam de pessoa para pessoa.",
+    "beforeAfterCaption": "Alunas da Mónica · Os resultados variam de pessoa para pessoa.",
     "testimonialsTitle": "E o que elas escreveram:",
     "testimonials": [
       {
