@@ -947,13 +947,6 @@
     "proofLead": "Veja o antes e depois de uma aluna da Mônica. Pode ser a próxima!",
     "beforeAfterUrl": "assets/msc-mon-ad-11.webp",
     "proofNote": "Os resultados variam de pessoa para pessoa.",
-    "testimonialLead": "E veja o que a Renata, de Mato Grosso do Sul (Brasil), escreveu:",
-    "proof": {
-      "name": "Renata, MS (Brasil)",
-      "stars": 5,
-      "imageUrl": "assets/renata.webp",
-      "text": "Estou muito grata por ter conhecido este protocolo. Muito obrigada à Dra. Mônica e à Maya. Sem o vosso apoio, não teria conseguido perder 5 kg em apenas uma semana. Gratidão."
-    },
     "cta": "QUERO DESBLOQUEAR O MEU CORPO EM 7 DIAS"
   },
   "precheckout": {
@@ -1023,7 +1016,7 @@
       "afterNote": "Pagamento único, {payment}. Acesso imediato no seu telemóvel."
     },
     "guarantee": {
-      "title": "Garantia de 30 dias",
+      "title": "Garantia de 14 dias",
       "text": "Faz os 7 dias completos e ainda tem tempo de sobra para decidir. Se achar que não valeu a pena, devolvemos o seu dinheiro, por inteiro, e ainda fica com o material. O risco é todo nosso.",
       "imageUrl": "assets/msc-selo-30-dias.webp"
     },
@@ -1139,7 +1132,7 @@
       },
       {
         "q": "E se eu não gostar?",
-        "a": "Tem 30 dias de garantia. Basta responder ao e-mail do 1.º dia a dizer que quer o reembolso, e devolvemos o que pagou, por inteiro. Sem formulários e sem perguntas difíceis."
+        "a": "Tem 14 dias de garantia. Basta responder ao e-mail do 1.º dia a dizer que quer o reembolso, e devolvemos o que pagou, por inteiro. Sem formulários e sem perguntas difíceis."
       },
       {
         "q": "O pagamento é seguro?",
@@ -1193,7 +1186,7 @@
     "trust": [
       "Acesso imediato",
       "Materiais de apoio",
-      "Garantia de 30 dias"
+      "Garantia de 14 dias"
     ],
     "cta": "QUERO O MEU PROTOCOLO →"
   }

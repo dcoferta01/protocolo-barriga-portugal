@@ -208,7 +208,7 @@
       '<div class="levels">' + scale + '</div><div class="card" style="border-color:' + lv.color + '"><h3 style="color:' + lv.color + '">' + esc(UI.level) + ' ' + lv.number + ': ' + esc(lv.name) + '</h3><p>' + md(lv.paragraph) + '</p></div>' +
       '<p>' + md(r.explanation) + '</p><p class="argument">' + md(r.argument) + '</p><ol class="days">' + days + '</ol>' +
       '<p class="lead-sm">' + md(r.proofLead) + '</p><img class="step-img" src="' + esc(r.beforeAfterUrl) + '" alt="" loading="lazy"><p class="caption">' + md(r.proofNote) + '</p>' +
-      '<p class="lead-sm">' + md(r.testimonialLead) + '</p>' + testimonial(r.proof) + cta(r.cta, 'data-precheckout') + '</main>');
+      (r.proof ? '<p class="lead-sm">' + md(r.testimonialLead) + '</p>' + testimonial(r.proof) : '') + cta(r.cta, 'data-precheckout') + '</main>');
   }
 
   // ---------- página de oferta ----------
