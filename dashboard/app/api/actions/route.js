@@ -2,11 +2,15 @@ import crypto from 'node:crypto';
 import { isLoggedIn } from '../../../lib/auth.js';
 import { readActions, setActionState, setActionNote, pendingQueue } from '../../../lib/actions.js';
 
+function keyMatch(got, k) {
+  return !!k && got.length === k.length && crypto.timingSafeEqual(Buffer.from(got), Buffer.from(k));
+}
+// Aceita a chave geral (CLAUDE_API_KEY) ou a chave de automação (AUTOMATION_KEY),
+// esta última limitada a esta rota (ler a fila e marcar 'feita').
 function apiKeyOk(req) {
-  const k = process.env.CLAUDE_API_KEY;
-  if (!k) return false;
   const got = (req.headers.get('x-api-key') || (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, ''));
-  return got.length === k.length && crypto.timingSafeEqual(Buffer.from(got), Buffer.from(k));
+  if (!got) return false;
+  return keyMatch(got, process.env.CLAUDE_API_KEY) || keyMatch(got, process.env.AUTOMATION_KEY);
 }
 
 // GET: estado de todas as recomendações. ?fila=1 devolve só a fila confirmada (para o Claude aplicar).
