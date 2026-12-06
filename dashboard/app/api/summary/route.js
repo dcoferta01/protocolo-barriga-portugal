@@ -5,6 +5,15 @@ import { aggregate, combineOffers } from '../../../lib/aggregate.js';
 import { readMeta, metaMetrics, metaConfigured, anyMetaConfigured } from '../../../lib/meta.js';
 import { OFFERS } from '../../../lib/offers.js';
 import { fetchOfferSummary } from '../../../lib/ugc.js';
+import { buildRecs, stampStatus } from '../../../lib/recommend.js';
+import { readActions } from '../../../lib/actions.js';
+
+// marca de conferência completa: um "lote" a cada 40 visitas
+function reviewOf(view) {
+  const v = Number(view?.totals?.visitors || 0);
+  const level = Math.floor(v / 40);
+  return { visitors: v, level, next: (level + 1) * 40, faltam: Math.max(0, (level + 1) * 40 - v) };
+}
 
 function apiKeyOk(req) {
   const k = process.env.CLAUDE_API_KEY;
@@ -92,6 +101,19 @@ export async function GET(req) {
       agg.combined.meta = combineMeta(agg.byOffer);
       agg.combined.metaOn = anyMetaConfigured();
       agg.metaOn = anyMetaConfigured();
+
+      // recomendações + estado (confirmar/dispensar) + marca de conferência a cada 40 visitas
+      const actions = await readActions();
+      for (const o of OFFERS) {
+        const bo = agg.byOffer[o.id];
+        if (!bo) continue;
+        bo.recs = stampStatus(buildRecs(bo, o.id), actions.items);
+        bo.review = reviewOf(bo);
+      }
+      agg.combined.recs = stampStatus(buildRecs(agg.combined, 'all'), actions.items);
+      agg.combined.review = reviewOf(agg.combined);
+      agg.actionsUpdatedAt = actions.updatedAt;
+
       agg.updatedAt = new Date().toISOString();
 
       g.__sum = agg;

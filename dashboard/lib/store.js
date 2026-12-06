@@ -108,5 +108,5 @@ export async function readDoc(prefix) {
     } catch { return null; }
   }
   const fs = await import('node:fs'); const path = await import('node:path');
-  try { return JSON.parse(fs.readFileSync(path.join(process.cwd(), '.data', prefix + '.json'), 'utf8')); } catch { return null; }
+  try { return JSON.parse(fs.readFileSync(path.join(process.cwd(), '.data', prefix), 'utf8')); } catch { return null; }
 }

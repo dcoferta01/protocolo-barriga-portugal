@@ -150,3 +150,25 @@ nav.tabs a.on { color: var(--fg); background: var(--panel); border-color: var(--
 .ocard-grid div { display: flex; flex-direction: column; }
 .ocard-grid b { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.1; }
 .ocard-grid span { font-size: 11px; color: var(--fg-2); margin-top: 1px; }
+
+/* ---- aba Análise (conferência + confirmar) ---- */
+.review-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; flex-wrap: wrap; }
+.review-card { background: var(--panel); border: 1px solid var(--border); border-left-width: 3px; border-radius: 13px; padding: 14px 16px; margin-top: 12px; }
+.review-card.acao { border-left-color: #ff6b6b; }
+.review-card.atencao { border-left-color: #ffcc33; }
+.review-card.bom { border-left-color: var(--sale); }
+.review-card.queued { border-left-color: var(--it); background: var(--panel-2); }
+.review-card.ok { border-left-color: var(--sale); opacity: .85; }
+.review-card-top { display: flex; align-items: center; gap: 9px; font-size: 15px; }
+.review-detail { color: var(--fg); font-size: 13.5px; margin-top: 7px; line-height: 1.5; }
+.review-action { color: var(--fg-2); font-size: 13px; margin-top: 8px; line-height: 1.5; }
+.review-action .muted { color: var(--fg-2); font-weight: 600; }
+.review-btns { display: flex; gap: 9px; margin-top: 12px; }
+.tag.acao { color: #ff6b6b; border-color: #ff6b6b; }
+.tag.atencao { color: #ffcc33; border-color: #ffcc33; }
+.tag.bom, .tag.ok, .tag.go { color: #06240f; background: var(--sale); border-color: var(--sale); font-weight: 700; }
+.tag.go { color: #05121f; background: var(--it); border-color: var(--it); }
+button.btn.go { background: var(--sale); color: #05110a; font-weight: 800; border-color: var(--sale); }
+button.btn.go:hover { filter: brightness(1.05); }
+button.btn.ghost { background: transparent; color: var(--fg-2); }
+button.btn:disabled { opacity: .55; cursor: default; }

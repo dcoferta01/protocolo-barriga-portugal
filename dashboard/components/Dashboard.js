@@ -26,7 +26,7 @@ const STAGES = [
   ['Clicou checkout', 'checkout'], ['Comprou', 'sales'],
 ];
 const PT_COLOR = { visit: '#7b8aa0', lead: '#4a9eff', checkout: '#ff9f0a', sale: '#2fe08a' };
-const TABS = [['geral', 'Visão geral'], ['gerenciador', 'Gerenciador'], ['paises', 'Países'], ['criativos', 'Criativos'], ['funil', 'Funil'], ['dicas', 'Recomendações']];
+const TABS = [['geral', 'Visão geral'], ['gerenciador', 'Gerenciador'], ['paises', 'Países'], ['criativos', 'Criativos'], ['funil', 'Funil'], ['analise', 'Análise']];
 const money = (v, cur = 'EUR') => { if (v == null) return '—'; const n = Number(v || 0); const sym = cur === 'BRL' ? 'R$' : cur === 'USD' ? 'US$' : '€'; return `${sym} ${n.toFixed(2).replace('.', ',')}`; };
 const num1 = (v) => (v == null ? '—' : Number(v).toFixed(1).replace('.', ','));
 const fmt = (n) => Number(n || 0).toLocaleString('pt-PT');
@@ -53,6 +53,7 @@ export default function Dashboard() {
   const worldRef = useRef(null);
   const dataRef = useRef(null);
   const offerRef = useRef('all');
+  const pullRef = useRef(() => {});
 
   useEffect(() => {
     const fromHash = () => { const h = (location.hash || '').replace('#', ''); if (TABS.some((t) => t[0] === h)) setTab(h); };
@@ -72,6 +73,7 @@ export default function Dashboard() {
         dataRef.current = j; setData(j); setErr(false); paint(sliceFor(j, offerRef.current));
       } catch { if (alive) setErr(true); }
     };
+    pullRef.current = pull;
     pull();
     const t = setInterval(pull, 30000);
     return () => { alive = false; clearInterval(t); };
@@ -174,7 +176,7 @@ export default function Dashboard() {
         <div className="card"><Trend daily={view?.daily || []} /></div>
 
         <h2>O que fazer agora</h2>
-        <Recs view={view} countries={countries} limit={3} />
+        <Recs recs={view?.recs} limit={3} />
       </div>
 
       {/* ---------- GERENCIADOR ---------- */}
@@ -230,10 +232,9 @@ export default function Dashboard() {
         </div>
       </div>
 
-      {/* ---------- RECOMENDAÇÕES ---------- */}
-      <div hidden={tab !== 'dicas'}>
-        <h2>Recomendações para escalar</h2>
-        <Recs view={view} countries={countries} limit={20} />
+      {/* ---------- ANÁLISE (conferência + confirmar) ---------- */}
+      <div hidden={tab !== 'analise'}>
+        <ReviewPanel view={view} offer={offer} data={data} onChange={() => pullRef.current()} />
       </div>
 
       <p className="muted" style={{ marginTop: 22, fontSize: 12 }}>Atualiza sozinho a cada 30 s. {data ? `Última atualização: ${when(data.updatedAt)}.` : ''}</p>
@@ -400,35 +401,87 @@ function biggestDrop(rows) {
   return worst && worst.d > 0.15 ? worst : null;
 }
 
-function Recs({ view, countries, limit }) {
-  const list = recommend(view, countries).slice(0, limit);
+// Lista curta (texto) — usada na Visão geral. Mostra primeiro as que exigem acção.
+function Recs({ recs, limit }) {
+  const order = { acao: 0, atencao: 1, bom: 2 };
+  const list = [...(recs || [])]
+    .filter((r) => r.status !== 'dispensada')
+    .sort((a, b) => (order[a.lvl] ?? 9) - (order[b.lvl] ?? 9))
+    .slice(0, limit);
   if (!list.length) return <div className="muted">Sem recomendações no momento.</div>;
-  return <div className="recs">{list.map((r, i) => (
-    <div className={`rec ${r.lvl}`} key={i}><span className="rec-dot" />{r.t}</div>
+  return <div className="recs">{list.map((r) => (
+    <div className={`rec ${r.lvl}`} key={r.id}><span className="rec-dot" /><b>{r.title}.</b> {r.detail}</div>
   ))}</div>;
 }
-function recommend(d, countries) {
-  const r = [];
-  if (!d) return r;
-  const t = d.totals;
-  if (t.checkout > 0 && t.sales === 0) r.push({ lvl: 'acao', t: `Há ${t.checkout} cliques no checkout e nenhuma compra. Confirme que o link de pagamento está configurado e a funcionar — pode estar a perder vendas aqui.` });
-  const withVol = (d.creatives || []).filter((c) => c.visitors >= 20).map((c) => ({ ...c, lr: c.leads / c.visitors }));
-  const best = [...withVol].sort((a, b) => b.lr - a.lr)[0];
-  if (best && best.lr > 0) r.push({ lvl: 'bom', t: `Escale o criativo "${best.key}": ${Math.round(best.lr * 100)}% dos visitantes deixam e-mail — é o que mais converte. Suba o orçamento dele.` });
-  const bad = withVol.find((c) => c.leads === 0 && c.visitors >= 25);
-  if (bad) r.push({ lvl: 'acao', t: `Corte ou troque o criativo "${bad.key}": ${bad.visitors} visitantes e 0 e-mails. Está a gastar sem retorno.` });
-  let worst = null;
-  for (const c of (countries || [])) { const p = d.perLoc?.[c.loc]; if (p && p.visitors >= 25) { const cr = p.checkout / p.visitors; if (!worst || cr < worst.cr) worst = { name: c.name, cr }; } }
-  if (worst && worst.cr < 0.02) r.push({ lvl: 'atencao', t: `Em ${worst.name} poucos chegam ao checkout (${(worst.cr * 100).toFixed(1)}%). Teste outros criativos ou reveja a oferta/preço para esse país.` });
-  const stages = ['visitors', 'started', 'half', 'leads', 'result', 'offer', 'checkout', 'sales'];
-  const labels = { visitors: 'início', started: 'começar', half: 'metade', leads: 'deixar e-mail', result: 'resultado', offer: 'oferta', checkout: 'checkout', sales: 'compra' };
-  let big = null;
-  for (let i = 1; i < stages.length; i++) { const a = t[stages[i - 1]], b = t[stages[i]]; if (a >= 30) { const drop = (a - b) / a; if (!big || drop > big.drop) big = { from: labels[stages[i - 1]], to: labels[stages[i]], drop }; } }
-  if (big && big.drop > 0.6) r.push({ lvl: 'atencao', t: `A maior perda é entre "${big.from}" e "${big.to}" (${Math.round(big.drop * 100)}% desistem aí). Veja a aba Funil e simplifique essa parte.` });
-  if (t.visitors < 50) r.push({ lvl: 'atencao', t: `Tráfego ainda baixo (${t.visitors} visitantes). Para decidir com segurança, suba o investimento e teste mais criativos — como o mentor recomenda.` });
-  if (t.leads > 0 && t.sales > 0) r.push({ lvl: 'bom', t: `Conversão visita→venda em ${pct(t.sales, t.visitors)}. Mantenha os criativos vencedores e troque os fracos por novos a cada lote.` });
-  if (!r.length) r.push({ lvl: 'bom', t: 'Sem alertas. Continue subindo criativos novos e acompanhando as taxas por país.' });
-  return r;
+
+// Painel de Análise: conferência por lote de 40 visitas + confirmar/dispensar cada acção.
+const LVL_TXT = { acao: 'Ação', atencao: 'Atenção', bom: 'Positivo' };
+function ReviewPanel({ view, offer, data, onChange }) {
+  const [busy, setBusy] = useState('');
+  const [ov, setOv] = useState({}); // override otimista enquanto o /api/summary (cache 15s) não reflete
+  if (!view) return <div className="muted">A carregar…</div>;
+  const review = view.review || { visitors: 0, level: 0, faltam: 40 };
+  const offerName = offer === 'all' ? 'todas as ofertas' : (data?.offers?.find((o) => o.id === offer)?.label || offer);
+  const recs = (view.recs || []).map((r) => ({ ...r, status: ov[r.id] || r.status || 'pendente' }));
+
+  const act = async (r, status) => {
+    setBusy(r.id + status);
+    setOv((p) => ({ ...p, [r.id]: status })); // move o cartão já
+    try {
+      await fetch('/api/actions', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: r.id, status, rec: r }) });
+      await onChange();
+    } finally { setBusy(''); }
+  };
+
+  const pend = recs.filter((r) => r.status === 'pendente');
+  const confirmed = recs.filter((r) => r.status === 'confirmada');
+  const done = recs.filter((r) => r.status === 'feita');
+  const dismissed = recs.filter((r) => r.status === 'dispensada');
+
+  return (
+    <>
+      <div className="review-head">
+        <div>
+          <h2 style={{ margin: 0 }}>Análise — {offerName}</h2>
+          <p className="muted" style={{ margin: '4px 0 0', fontSize: 13 }}>
+            Conferência automática a cada <b>40 visitas</b>. Lote atual: <b>#{review.level}</b> ·
+            {review.faltam === 0 ? ' nova conferência agora' : ` faltam ${review.faltam} visitas para a próxima`} ({review.visitors} no total).
+          </p>
+        </div>
+      </div>
+      <p className="muted" style={{ fontSize: 13, marginTop: 10 }}>
+        Carrega em <b>Confirmar</b> no que queres que eu faça. O que confirmares entra numa fila que eu executo; o que dispensares desaparece. Nada é feito sem a tua confirmação.
+      </p>
+
+      {pend.length === 0 && confirmed.length === 0 ? <div className="banner">Sem ações pendentes neste lote. Está tudo saudável. ✅</div> : null}
+
+      {pend.map((r) => (
+        <div className={`review-card ${r.lvl}`} key={r.id}>
+          <div className="review-card-top"><span className={`tag ${r.lvl}`}>{LVL_TXT[r.lvl] || '•'}</span><b>{r.title}</b></div>
+          <div className="review-detail">{r.detail}</div>
+          <div className="review-action"><span className="muted">Se confirmares, eu:</span> {r.action}</div>
+          <div className="review-btns">
+            <button className="btn go" disabled={!!busy} onClick={() => act(r, 'confirmada')}>{busy === r.id + 'confirmada' ? '…' : '✓ Confirmar'}</button>
+            <button className="btn ghost" disabled={!!busy} onClick={() => act(r, 'dispensada')}>{busy === r.id + 'dispensada' ? '…' : '✕ Dispensar'}</button>
+          </div>
+        </div>
+      ))}
+
+      {confirmed.length ? <><h3 style={{ marginTop: 22 }}>Na fila (vou fazer)</h3>
+        {confirmed.map((r) => (
+          <div className="review-card queued" key={r.id}>
+            <div className="review-card-top"><span className="tag go">Na fila</span><b>{r.title}</b></div>
+            <div className="review-action">{r.action}</div>
+            <div className="review-btns"><button className="btn ghost" disabled={!!busy} onClick={() => act(r, 'dispensada')}>Cancelar</button></div>
+          </div>
+        ))}</> : null}
+
+      {done.length ? <><h3 style={{ marginTop: 22 }}>Feitas</h3>
+        {done.map((r) => <div className="review-card ok" key={r.id}><span className="tag ok">Feito ✓</span> <b>{r.title}</b>{r.rec?.note || r.note ? <div className="review-detail">{r.note || r.rec?.note}</div> : null}</div>)}</> : null}
+
+      {dismissed.length ? <p className="muted" style={{ marginTop: 18, fontSize: 12 }}>{dismissed.length} dispensada(s).</p> : null}
+    </>
+  );
 }
 
 function MetaView({ view }) {
