@@ -14,6 +14,10 @@ export const OFFERS = [
     hotmartProduct: process.env.HOTMART_PRODUCT_BARRIGA || '',
     // Meta Ads desta oferta (env com sufixo _BARRIGA, senão usa o global)
     metaEnvSuffix: 'BARRIGA',
+    // conta partilhada com a UGC: separa o gasto pelo NOME da campanha (regex, i)
+    metaCampaignMatch: process.env.META_CAMPAIGN_MATCH_BARRIGA || 'EMG|EMAGRE',
+    // pixel desta oferta (público; usado no site, aqui só para referência)
+    pixelId: '1129937942985856',
   },
   {
     id: 'ugc',
@@ -26,6 +30,8 @@ export const OFFERS = [
     locs: ['pt-PT'],
     hotmartProduct: process.env.HOTMART_PRODUCT_UGC || '',
     metaEnvSuffix: 'UGC',
+    metaCampaignMatch: process.env.META_CAMPAIGN_MATCH_UGC || 'TRILHA|UGC',
+    pixelId: '1008240232291877',
   },
 ];
 

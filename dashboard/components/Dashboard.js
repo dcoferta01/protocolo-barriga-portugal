@@ -214,6 +214,7 @@ export default function Dashboard() {
 
       {/* ---------- CRIATIVOS ---------- */}
       <div hidden={tab !== 'criativos'}>
+        <CreativeHub view={view} offer={offer} data={data} onChange={() => pullRef.current()} />
         <h2>Por anúncio (criativo)</h2>
         <p className="muted" style={{ marginTop: -4, fontSize: 12 }}>Vem do <code>utm_content</code> do link. Mostra qual criativo traz mais visita, e-mail e checkout.</p>
         <Table rows={view?.creatives} empty="Ainda sem dados de anúncios — use os links de baixo nos seus anúncios." cols={[['Criativo', (r) => r.key], ['Visitantes', (r) => fmt(r.visitors)], ['E-mails', (r) => fmt(r.leads)], ['Taxa e-mail', (r) => pct(r.leads, r.visitors)], ['Checkout', (r) => fmt(r.checkouts)]]} />
@@ -480,6 +481,99 @@ function ReviewPanel({ view, offer, data, onChange }) {
         {done.map((r) => <div className="review-card ok" key={r.id}><span className="tag ok">Feito ✓</span> <b>{r.title}</b>{r.rec?.note || r.note ? <div className="review-detail">{r.note || r.rec?.note}</div> : null}</div>)}</> : null}
 
       {dismissed.length ? <p className="muted" style={{ marginTop: 18, fontSize: 12 }}>{dismissed.length} dispensada(s).</p> : null}
+    </>
+  );
+}
+
+// Central de Criativos: cruza funil do site (por utm_content) com o Meta (gasto/compras por anúncio),
+// dá veredito e sugere variações dos vencedores, com botão para pedir a produção.
+const normK = (s) => String(s || '').trim().toLowerCase();
+function variationsFor(key) {
+  return [
+    { t: 'Vídeo', d: `Mesma estrutura do “${key}”, mas troca os 3 primeiros segundos por um gancho novo (pergunta ou choque). O miolo que já converte fica igual.` },
+    { t: 'Carrossel', d: 'Versão em 4–5 cards: card 1 = promessa, cards 2–4 = prova/passo a passo, card 5 = chamada para o quiz.' },
+    { t: 'Imagem', d: 'Imagem estática: headline da promessa + antes/depois + selo de garantia de 14 dias.' },
+  ];
+}
+function CreativeHub({ view, offer, data, onChange }) {
+  const [busy, setBusy] = useState('');
+  const [sent, setSent] = useState({});
+  if (!view) return null;
+  const metaOn = view.metaOn && view.meta && Array.isArray(view.meta.ads);
+  const cur = view.meta?.currency || 'EUR';
+  const adByKey = new Map();
+  if (metaOn) for (const a of view.meta.ads) adByKey.set(normK(a.ad_name), a);
+
+  const rows = (view.creatives || []).map((c) => {
+    const m = adByKey.get(normK(c.key)) || null;
+    const leadRate = c.visitors ? c.leads / c.visitors : 0;
+    const purchases = m ? Number(m.purchases || 0) : null;
+    const spend = m ? Number(m.spend || 0) : null;
+    const cpa = m && purchases ? spend / purchases : null;
+    let verdict = 'testar';
+    if ((purchases != null && purchases >= 2) || (c.visitors >= 25 && leadRate >= 0.25)) verdict = 'escalar';
+    else if ((c.visitors >= 25 && c.leads === 0) || (spend != null && spend > 0 && purchases === 0 && c.visitors >= 40)) verdict = 'cortar';
+    return { ...c, m, leadRate, purchases, spend, cpa, verdict };
+  }).sort((a, b) => {
+    const rank = { escalar: 0, testar: 1, cortar: 2 };
+    return (rank[a.verdict] - rank[b.verdict]) || ((b.purchases || 0) - (a.purchases || 0)) || (b.visitors - a.visitors);
+  });
+
+  if (!rows.length) {
+    return <div className="banner">Ainda sem dados de criativos. Use os links de baixo nos seus anúncios (com <code>utm_content</code>) e os criativos aparecem aqui.</div>;
+  }
+
+  const pedir = async (c) => {
+    const id = `criativo:${offer}:${normK(c.key)}`;
+    setBusy(id); setSent((p) => ({ ...p, [id]: true }));
+    const rec = {
+      id, offer, lvl: 'bom',
+      title: `Variações do criativo “${c.key}”`,
+      detail: `${c.visitors} visitas · ${c.leads} e-mails${c.purchases != null ? ` · ${c.purchases} compras` : ''}${c.cpa != null ? ` · CPA ${money(c.cpa, cur)}` : ''}.`,
+      action: `Produzir 2 variações (vídeo com gancho novo + carrossel) do criativo “${c.key}” e deixar na Central de Criativos para download.`,
+    };
+    try {
+      await fetch('/api/actions', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id, status: 'confirmada', rec }) });
+      await onChange();
+    } finally { setBusy(''); }
+  };
+
+  const V = { escalar: 'Escalar', testar: 'Testar', cortar: 'Cortar' };
+  return (
+    <>
+      <div className="section-head"><h2 style={{ margin: 0 }}>🎬 Central de Criativos</h2><span className="muted" style={{ fontSize: 12 }}>vencedor = escalar + pedir variação · fraco = cortar</span></div>
+      {!metaOn ? <p className="muted" style={{ marginTop: -2, fontSize: 12 }}>Sem o Meta ligado desta oferta, mostro o funil do site (visitas/e-mails). Com o Meta, entram gasto, compras e CPA por criativo.</p> : null}
+      <div className="chub">
+        {rows.map((c) => (
+          <div className={`ccard ${c.verdict}`} key={c.key}>
+            <div className="ccard-head">
+              <span className={`tag ${c.verdict === 'escalar' ? 'bom' : c.verdict === 'cortar' ? 'acao' : 'atencao'}`}>{V[c.verdict]}</span>
+              <b title={c.key}>{c.key}</b>
+            </div>
+            <div className="ccard-stats">
+              <div><b>{fmt(c.visitors)}</b><span>visitas</span></div>
+              <div><b>{fmt(c.leads)}</b><span>e-mails ({pct(c.leads, c.visitors)})</span></div>
+              <div><b>{fmt(c.checkouts)}</b><span>checkout</span></div>
+              {c.purchases != null ? <div><b>{fmt(c.purchases)}</b><span>compras</span></div> : null}
+              {c.spend != null ? <div><b>{money(c.spend, cur)}</b><span>gasto</span></div> : null}
+              {c.cpa != null ? <div><b>{money(c.cpa, cur)}</b><span>CPA</span></div> : null}
+            </div>
+            {c.verdict === 'escalar' ? (
+              <div className="ccard-var">
+                <div className="muted" style={{ fontSize: 12, marginBottom: 6 }}>Está a ganhar — sugestões de variação:</div>
+                <ul>{variationsFor(c.key).map((v) => <li key={v.t}><b>{v.t}:</b> {v.d}</li>)}</ul>
+                <button className="btn go" disabled={!!busy || sent[`criativo:${offer}:${normK(c.key)}`]} onClick={() => pedir(c)}>
+                  {sent[`criativo:${offer}:${normK(c.key)}`] ? 'Pedido ✓ (na fila)' : '＋ Pedir variações'}
+                </button>
+              </div>
+            ) : c.verdict === 'cortar' ? (
+              <div className="ccard-var"><div className="muted" style={{ fontSize: 12 }}>Gasta sem retorno — sugestão: pausar e substituir por um criativo novo.</div></div>
+            ) : (
+              <div className="ccard-var"><div className="muted" style={{ fontSize: 12 }}>Ainda em teste — precisa de mais volume para decidir.</div></div>
+            )}
+          </div>
+        ))}
+      </div>
     </>
   );
 }

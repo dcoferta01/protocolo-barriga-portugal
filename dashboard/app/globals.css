@@ -172,3 +172,20 @@ button.btn.go { background: var(--sale); color: #05110a; font-weight: 800; borde
 button.btn.go:hover { filter: brightness(1.05); }
 button.btn.ghost { background: transparent; color: var(--fg-2); }
 button.btn:disabled { opacity: .55; cursor: default; }
+
+/* ---- Central de Criativos ---- */
+.chub { display: grid; grid-template-columns: repeat(auto-ffill, minmax(320px, 1fr)); gap: 12px; margin: 10px 0 18px; }
+.chub { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+.ccard { background: var(--panel); border: 1px solid var(--border); border-left-width: 3px; border-radius: 13px; padding: 14px 15px; }
+.ccard.escalar { border-left-color: var(--sale); }
+.ccard.cortar { border-left-color: #ff6b6b; }
+.ccard.testar { border-left-color: #ffcc33; }
+.ccard-head { display: flex; align-items: center; gap: 8px; }
+.ccard-head b { font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ccard-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0 10px; }
+.ccard-stats div { display: flex; flex-direction: column; }
+.ccard-stats b { font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.ccard-stats span { font-size: 10.5px; color: var(--fg-2); margin-top: 1px; }
+.ccard-var { border-top: 1px solid var(--border); padding-top: 10px; }
+.ccard-var ul { margin: 0 0 10px; padding-left: 16px; }
+.ccard-var li { font-size: 12.5px; margin-bottom: 5px; line-height: 1.45; }

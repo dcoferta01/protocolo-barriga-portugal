@@ -4,15 +4,10 @@
 import { put, list } from '@vercel/blob';
 import { getOffer, OFFERS, DEFAULT_OFFER } from './offers.js';
 
-// env por oferta: META_ACCESS_TOKEN_UGC tem prioridade. O global (sem sufixo) só serve de
-// recurso para a oferta padrão (Barriga), para a UGC não herdar as credenciais da Barriga.
+// env por oferta: META_ACCESS_TOKEN_UGC tem prioridade; senão usa o global.
+// (As duas ofertas partilham a mesma conta/token; a separação é pelo NOME da campanha.)
 const sfx = (offer) => getOffer(offer).metaEnvSuffix || '';
-const envFor = (base, offer) => {
-  const s = sfx(offer);
-  const suffixed = s ? process.env[`${base}_${s}`] : '';
-  if (suffixed) return suffixed;
-  return (offer === DEFAULT_OFFER || !offer) ? (process.env[base] || '') : '';
-};
+const envFor = (base, offer) => process.env[`${base}_${sfx(offer)}`] || process.env[base] || '';
 const TOKEN = (offer) => envFor('META_ACCESS_TOKEN', offer);
 const ACCOUNT = (offer) => String(envFor('META_AD_ACCOUNT_ID', offer)).replace(/^act_/, '');
 const VERSION = process.env.META_API_VERSION || 'v21.0';
@@ -53,12 +48,16 @@ export async function syncMeta({ days = 14, offer = DEFAULT_OFFER } = {}) {
   try { const acc = await (await fetch(`${base}?fields=currency&access_token=${tk}`)).json(); if (acc.currency) currency = acc.currency; } catch {}
   const rows = await fetchAll(`${base}/insights?level=ad&time_range=${tr}&fields=${fields}&limit=400&access_token=${tk}`);
 
-  const ads = rows.map((r) => ({
+  const allAds = rows.map((r) => ({
     ad_id: r.ad_id, ad_name: r.ad_name, campaign_id: r.campaign_id, campaign_name: r.campaign_name,
     spend: Number(r.spend || 0), impressions: Number(r.impressions || 0),
     clicks: Number(r.inline_link_clicks ?? r.clicks ?? 0),
     purchases: Math.round(pick(r.actions, PURCHASE)), leads: Math.round(pick(r.actions, LEADS)),
   }));
+  // conta partilhada: fica só com as campanhas desta oferta (pelo nome). Sem regra = tudo.
+  const matchSrc = getOffer(offer).metaCampaignMatch;
+  let re = null; try { re = matchSrc ? new RegExp(matchSrc, 'i') : null; } catch { re = null; }
+  const ads = re ? allAds.filter((a) => re.test(a.campaign_name || '')) : allAds;
   const campaigns = {};
   for (const a of ads) {
     const c = campaigns[a.campaign_id] || (campaigns[a.campaign_id] = { id: a.campaign_id, name: a.campaign_name, spend: 0, impressions: 0, clicks: 0, purchases: 0, leads: 0 });
