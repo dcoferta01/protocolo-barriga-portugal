@@ -10,7 +10,7 @@ export default async function Home() {
     <>
       <header className="top">
         <div className="wrap">
-          <div className="brand">🌍 Protocolo Barriga<small>Quiz · Portugal · Itália · França</small></div>
+          <div className="brand">🌍 Painel de Ofertas<small>Protocolo Barriga · Trilha UGC</small></div>
           <span className="live"><span className="dot" />ao vivo</span>
           <form action={logoutAction}><button className="btn" type="submit">Sair</button></form>
         </div>

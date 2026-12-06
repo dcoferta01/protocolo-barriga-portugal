@@ -1,5 +1,6 @@
 import { writeEvent } from '../../../lib/store.js';
 import { geoFrom } from '../../../lib/auth.js';
+import { isOffer, DEFAULT_OFFER } from '../../../lib/offers.js';
 
 const TYPES = new Set(['pageview', 'start', 'step', 'lead', 'checkout', 'result']);
 const LOCS = new Set(['pt-PT', 'it', 'fr']);
@@ -29,6 +30,7 @@ export async function POST(req) {
       type: b.type, step_idx,
       country: geo.country, lat: geo.lat, lon: geo.lon,
       cmp: b.cmp || null, ad: b.ad || null,
+      offer: isOffer(b.offer) ? b.offer : DEFAULT_OFFER,
     });
   } catch { /* não bloqueia o visitante se o armazenamento falhar */ }
   // nome/e-mail do visitante NÃO são guardados aqui; vão para o LEAD_WEBHOOK (CRM) no próprio quiz.

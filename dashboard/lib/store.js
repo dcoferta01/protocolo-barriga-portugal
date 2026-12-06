@@ -14,14 +14,14 @@ const intOr = (n) => (n == null || !Number.isFinite(Number(n)) ? '-' : String(Ma
 export async function writeEvent(e) {
   const latI = e.lat == null ? '-' : Math.round(e.lat * 1000);
   const lonI = e.lon == null ? '-' : Math.round(e.lon * 1000);
-  const name = `ev/${Date.now()}-${rand()}__${encLoc(e.loc)}__${enc(e.type)}__${e.step_idx ?? '-'}__${latI}__${lonI}__${enc(e.v)}__${enc(e.country)}__${enc(e.cmp)}__${enc(e.ad)}.json`;
+  const name = `ev/${Date.now()}-${rand()}__${encLoc(e.loc)}__${enc(e.type)}__${e.step_idx ?? '-'}__${latI}__${lonI}__${enc(e.v)}__${enc(e.country)}__${enc(e.cmp)}__${enc(e.ad)}__${enc(e.offer || 'barriga')}.json`;
   await write(name);
 }
 export async function writeSale(s) {
   const latI = s.lat == null ? '-' : Math.round(s.lat * 1000);
   const lonI = s.lon == null ? '-' : Math.round(s.lon * 1000);
   const cents = Math.round(Number(s.value || 0) * 100);
-  const name = `sale/${Date.now()}-${rand()}__${encLoc(s.loc)}__${cents}__${latI}__${lonI}__${enc(s.country)}__${enc(s.tx)}.json`;
+  const name = `sale/${Date.now()}-${rand()}__${encLoc(s.loc)}__${cents}__${latI}__${lonI}__${enc(s.country)}__${enc(s.tx)}__${enc(s.offer || 'barriga')}.json`;
   await write(name);
 }
 
@@ -39,7 +39,7 @@ async function write(name) {
 // ---------- leitura ----------
 function parseEv(pathname) {
   const base = pathname.replace(/^ev\//, '').replace(/\.json$/, '');
-  const [head, loc, type, idx, latI, lonI, v, country, cmp, ad] = base.split('__');
+  const [head, loc, type, idx, latI, lonI, v, country, cmp, ad, offer] = base.split('__');
   if (!type) return null;
   const u = (x) => (x == null || x === '-' ? null : x);
   return {
@@ -49,17 +49,19 @@ function parseEv(pathname) {
     lat: latI === '-' || latI == null ? null : Number(latI) / 1000,
     lon: lonI === '-' || lonI == null ? null : Number(lonI) / 1000,
     v: v || '?', country: u(country), cmp: u(cmp), ad: u(ad),
+    offer: offer && offer !== '-' ? offer : 'barriga',
   };
 }
 function parseSale(pathname) {
   const base = pathname.replace(/^sale\//, '').replace(/\.json$/, '');
-  const [head, loc, cents, latI, lonI, country] = base.split('__');
+  const [head, loc, cents, latI, lonI, country, tx, offer] = base.split('__');
   return {
     ts: Number((head || '').split('-')[0]) || 0,
     loc: loc === '-' ? null : loc, value: (Number(cents) || 0) / 100,
     lat: latI === '-' || latI == null ? null : Number(latI) / 1000,
     lon: lonI === '-' || lonI == null ? null : Number(lonI) / 1000,
     country: country === '-' ? null : country,
+    offer: offer && offer !== '-' ? offer : 'barriga',
   };
 }
 

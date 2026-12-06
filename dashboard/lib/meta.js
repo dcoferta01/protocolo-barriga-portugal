@@ -2,13 +2,18 @@
 // Precisa de META_ACCESS_TOKEN (permissão ads_read) e META_AD_ACCOUNT_ID (só o número).
 // O resultado é guardado num snapshot no Blob (meta/latest.json) e lido pelo dashboard.
 import { put, list } from '@vercel/blob';
+import { getOffer, OFFERS, DEFAULT_OFFER } from './offers.js';
 
-const TOKEN = () => process.env.META_ACCESS_TOKEN || '';
-const ACCOUNT = () => String(process.env.META_AD_ACCOUNT_ID || '').replace(/^act_/, '');
+// env por oferta: META_ACCESS_TOKEN_UGC tem prioridade sobre META_ACCESS_TOKEN (global).
+const sfx = (offer) => getOffer(offer).metaEnvSuffix || '';
+const envFor = (base, offer) => process.env[`${base}_${sfx(offer)}`] || process.env[base] || '';
+const TOKEN = (offer) => envFor('META_ACCESS_TOKEN', offer);
+const ACCOUNT = (offer) => String(envFor('META_AD_ACCOUNT_ID', offer)).replace(/^act_/, '');
 const VERSION = process.env.META_API_VERSION || 'v21.0';
 const BLOB = () => process.env.BLOB_READ_WRITE_TOKEN || '';
 
-export function metaConfigured() { return TOKEN().length > 0 && ACCOUNT().length > 0; }
+export function metaConfigured(offer = DEFAULT_OFFER) { return TOKEN(offer).length > 0 && ACCOUNT(offer).length > 0; }
+export function anyMetaConfigured() { return OFFERS.some((o) => metaConfigured(o.id)); }
 
 const PURCHASE = ['omni_purchase', 'purchase', 'offsite_conversion.fb_pixel_purchase'];
 const LEADS = ['lead', 'offsite_conversion.fb_pixel_lead'];
@@ -30,10 +35,10 @@ async function fetchAll(url) {
   return out;
 }
 
-export async function syncMeta({ days = 14 } = {}) {
-  if (!metaConfigured()) throw new Error('META não configurada (falta token e/ou ID da conta).');
-  const base = `https://graph.facebook.com/${VERSION}/act_${ACCOUNT()}`;
-  const tk = encodeURIComponent(TOKEN());
+export async function syncMeta({ days = 14, offer = DEFAULT_OFFER } = {}) {
+  if (!metaConfigured(offer)) throw new Error('META não configurada (falta token e/ou ID da conta).');
+  const base = `https://graph.facebook.com/${VERSION}/act_${ACCOUNT(offer)}`;
+  const tk = encodeURIComponent(TOKEN(offer));
   const since = new Date(Date.now() - days * 86400000).toISOString().slice(0, 10);
   const until = new Date().toISOString().slice(0, 10);
   const tr = encodeURIComponent(JSON.stringify({ since, until }));
@@ -62,21 +67,26 @@ export async function syncMeta({ days = 14 } = {}) {
   else if (currency === 'BRL') fxRate = 1;
   else { try { const fr = await (await fetch(`https://open.er-api.com/v6/latest/${currency}`)).json(); if (fr?.rates?.BRL) fxRate = fr.rates.BRL; } catch {} }
 
-  const snapshot = { ts: Date.now(), account: ACCOUNT(), currency, since, until, totals, campaigns: Object.values(campaigns), ads, fx: { to: 'BRL', rate: fxRate } };
-  await put('meta/latest.json', JSON.stringify(snapshot), { access: 'public', addRandomSuffix: false, token: BLOB(), contentType: 'application/json', cacheControlMaxAge: 0 });
-  return { ads: ads.length };
+  const snapshot = { ts: Date.now(), offer, account: ACCOUNT(offer), currency, since, until, totals, campaigns: Object.values(campaigns), ads, fx: { to: 'BRL', rate: fxRate } };
+  await put(`meta/${offer}.json`, JSON.stringify(snapshot), { access: 'public', addRandomSuffix: false, token: BLOB(), contentType: 'application/json', cacheControlMaxAge: 0 });
+  // retrocompat: mantém o nome antigo para a oferta principal
+  if (offer === DEFAULT_OFFER) await put('meta/latest.json', JSON.stringify(snapshot), { access: 'public', addRandomSuffix: false, token: BLOB(), contentType: 'application/json', cacheControlMaxAge: 0 });
+  return { offer, ads: ads.length };
 }
 
-export async function readMeta() {
+export async function readMeta(offer = DEFAULT_OFFER) {
   if (!BLOB()) return null;
-  try {
-    const r = await list({ prefix: 'meta/latest', limit: 1, token: BLOB() });
-    const b = r.blobs[0];
-    if (!b) return null;
-    const res = await fetch(b.url + '?t=' + Date.now());
-    if (!res.ok) return null;
-    return await res.json();
-  } catch { return null; }
+  const tryPrefix = async (prefix) => {
+    try {
+      const r = await list({ prefix, limit: 1, token: BLOB() });
+      const b = r.blobs[0];
+      if (!b) return null;
+      const res = await fetch(b.url + '?t=' + Date.now());
+      if (!res.ok) return null;
+      return await res.json();
+    } catch { return null; }
+  };
+  return (await tryPrefix(`meta/${offer}`)) || (offer === DEFAULT_OFFER ? await tryPrefix('meta/latest') : null);
 }
 
 // métricas derivadas, combinando o gasto do Meta com leads/vendas do site

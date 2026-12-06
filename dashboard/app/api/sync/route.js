@@ -1,6 +1,7 @@
 import crypto from 'node:crypto';
 import { isLoggedIn } from '../../../lib/auth.js';
-import { syncMeta, metaConfigured } from '../../../lib/meta.js';
+import { syncMeta, metaConfigured, anyMetaConfigured } from '../../../lib/meta.js';
+import { OFFERS } from '../../../lib/offers.js';
 
 function authed(req) {
   const cron = process.env.CRON_SECRET, auth = req.headers.get('authorization') || '';
@@ -12,7 +13,12 @@ function authed(req) {
 
 export async function GET(req) {
   if (!authed(req) && !(await isLoggedIn())) return Response.json({ erro: 'não autorizado' }, { status: 401 });
-  if (!metaConfigured()) return Response.json({ ok: false, erro: 'Meta não configurada (falta token/conta).' });
-  try { return Response.json({ ok: true, ...(await syncMeta()) }); }
-  catch (e) { return Response.json({ ok: false, erro: String(e?.message || e) }); }
+  if (!anyMetaConfigured()) return Response.json({ ok: false, erro: 'Meta não configurada (falta token/conta).' });
+  const out = [];
+  for (const o of OFFERS) {
+    if (!metaConfigured(o.id)) { out.push({ offer: o.id, ok: false, erro: 'sem token/conta' }); continue; }
+    try { out.push({ offer: o.id, ok: true, ...(await syncMeta({ offer: o.id })) }); }
+    catch (e) { out.push({ offer: o.id, ok: false, erro: String(e?.message || e) }); }
+  }
+  return Response.json({ ok: out.some((r) => r.ok), offers: out });
 }

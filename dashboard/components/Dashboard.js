@@ -2,11 +2,24 @@
 import { useEffect, useRef, useState } from 'react';
 import CopyField from './CopyField.js';
 
-const COUNTRIES = [
-  { loc: 'pt-PT', flag: '🇵🇹', name: 'Portugal', color: '#34c759' },
-  { loc: 'it', flag: '🇮🇹', name: 'Itália', color: '#5ac8fa' },
-  { loc: 'fr', flag: '🇫🇷', name: 'França', color: '#ff9f0a' },
-];
+// metadados de idioma (bandeira/nome/cor) — usados conforme os idiomas da oferta
+const COUNTRY_META = {
+  'pt-PT': { flag: '🇵🇹', name: 'Portugal', color: '#34c759' },
+  it: { flag: '🇮🇹', name: 'Itália', color: '#5ac8fa' },
+  fr: { flag: '🇫🇷', name: 'França', color: '#ff9f0a' },
+  'pt-BR': { flag: '🇧🇷', name: 'Brasil', color: '#2fe08a' },
+  br: { flag: '🇧🇷', name: 'Brasil', color: '#2fe08a' },
+};
+const metaOf = (loc) => COUNTRY_META[loc] || { flag: '🌐', name: loc || '—', color: '#8a93a6' };
+const countriesFor = (locs) => (locs && locs.length ? locs : ['pt-PT']).map((loc) => ({ loc, ...metaOf(loc) }));
+
+// base dos links de anúncio por oferta
+const OFFER_AD_BASE = {
+  barriga: (loc) => `https://protocolo-barriga-${loc === 'pt-PT' ? 'pt' : loc}.vercel.app/`,
+  ugc: () => 'https://trilha-ugc.vercel.app/',
+};
+const AD_PARAMS = '?utm_source=facebook&utm_campaign={{campaign.name}}&utm_medium={{adset.name}}&utm_content={{ad.name}}';
+
 const STAGES = [
   ['Visitantes', 'visitors'], ['Começaram', 'started'], ['Metade do quiz', 'half'],
   ['Deixou e-mail', 'leads'], ['Viu o resultado', 'result'], ['Viu a oferta', 'offer'],
@@ -16,8 +29,9 @@ const PT_COLOR = { visit: '#7b8aa0', lead: '#4a9eff', checkout: '#ff9f0a', sale:
 const TABS = [['geral', 'Visão geral'], ['gerenciador', 'Gerenciador'], ['paises', 'Países'], ['criativos', 'Criativos'], ['funil', 'Funil'], ['dicas', 'Recomendações']];
 const money = (v, cur = 'EUR') => { if (v == null) return '—'; const n = Number(v || 0); const sym = cur === 'BRL' ? 'R$' : cur === 'USD' ? 'US$' : '€'; return `${sym} ${n.toFixed(2).replace('.', ',')}`; };
 const num1 = (v) => (v == null ? '—' : Number(v).toFixed(1).replace('.', ','));
-const AD_PARAMS = '?utm_source=facebook&utm_campaign={{campaign.name}}&utm_medium={{adset.name}}&utm_content={{ad.name}}';
-const AD_LINKS = COUNTRIES.map((c) => ({ ...c, url: `https://protocolo-barriga-${c.loc === 'pt-PT' ? 'pt' : c.loc}.vercel.app/${AD_PARAMS}` }));
+const fmt = (n) => Number(n || 0).toLocaleString('pt-PT');
+const pct = (a, b) => (b ? `${Math.round((Number(a || 0) / b) * 100)}%` : '—');
+const when = (ts) => { if (!ts) return '—'; try { return new Date(ts).toLocaleString('pt-PT', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }); } catch { return '—'; } };
 
 function loadGlobe() {
   return new Promise((resolve) => {
@@ -29,18 +43,16 @@ function loadGlobe() {
     document.head.appendChild(s);
   });
 }
-const fmt = (n) => Number(n || 0).toLocaleString('pt-PT');
-const pct = (a, b) => (b ? `${Math.round((Number(a || 0) / b) * 100)}%` : '—');
-const flag = (loc) => { const c = COUNTRIES.find((x) => x.loc === loc); return c ? `${c.flag} ${c.name}` : (loc || '—'); };
-const when = (ts) => { if (!ts) return '—'; try { return new Date(ts).toLocaleString('pt-PT', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }); } catch { return '—'; } };
 
 export default function Dashboard() {
   const [data, setData] = useState(null);
   const [err, setErr] = useState(false);
   const [tab, setTab] = useState('geral');
+  const [offer, setOffer] = useState('all');
   const globeEl = useRef(null);
   const worldRef = useRef(null);
   const dataRef = useRef(null);
+  const offerRef = useRef('all');
 
   useEffect(() => {
     const fromHash = () => { const h = (location.hash || '').replace('#', ''); if (TABS.some((t) => t[0] === h)) setTab(h); };
@@ -57,7 +69,7 @@ export default function Dashboard() {
         if (!r.ok) throw new Error();
         const j = await r.json();
         if (!alive) return;
-        dataRef.current = j; setData(j); setErr(false); paint(j);
+        dataRef.current = j; setData(j); setErr(false); paint(sliceFor(j, offerRef.current));
       } catch { if (alive) setErr(true); }
     };
     pull();
@@ -85,30 +97,51 @@ export default function Dashboard() {
       world.pointOfView({ lat: 44, lng: 6, altitude: 2.1 }, 0);
       worldRef.current = world;
       window.addEventListener('resize', size);
-      if (dataRef.current) paint(dataRef.current);
+      if (dataRef.current) paint(sliceFor(dataRef.current, offerRef.current));
     });
     return () => { disposed = true; };
   }, []);
 
   useEffect(() => { if (tab === 'geral' && worldRef.current && globeEl.current) { const el = globeEl.current; setTimeout(() => worldRef.current.width(el.clientWidth).height(el.clientHeight), 50); } }, [tab]);
+  useEffect(() => { offerRef.current = offer; if (dataRef.current) paint(sliceFor(dataRef.current, offer)); }, [offer]);
 
-  function paint(j) {
+  function paint(v) {
     const world = worldRef.current;
-    if (!world || !j) return;
+    if (!world || !v) return;
     const pts = [];
-    for (const p of j.globe.visitors) pts.push({ ...p, color: PT_COLOR.visit, alt: 0.01, r: 0.18 });
-    for (const p of j.globe.leads) pts.push({ ...p, color: PT_COLOR.lead, alt: 0.02, r: 0.28 });
-    for (const p of j.globe.checkouts) pts.push({ ...p, color: PT_COLOR.checkout, alt: 0.04, r: 0.34 });
-    for (const p of j.globe.sales) pts.push({ ...p, color: PT_COLOR.sale, alt: 0.09, r: 0.55 });
+    for (const p of v.globe.visitors) pts.push({ ...p, color: PT_COLOR.visit, alt: 0.01, r: 0.18 });
+    for (const p of v.globe.leads) pts.push({ ...p, color: PT_COLOR.lead, alt: 0.02, r: 0.28 });
+    for (const p of v.globe.checkouts) pts.push({ ...p, color: PT_COLOR.checkout, alt: 0.04, r: 0.34 });
+    for (const p of v.globe.sales) pts.push({ ...p, color: PT_COLOR.sale, alt: 0.09, r: 0.55 });
     world.pointsData(pts);
-    world.ringsData(j.globe.sales.map((p) => ({ lat: p.lat, lon: p.lon })));
+    world.ringsData(v.globe.sales.map((p) => ({ lat: p.lat, lon: p.lon })));
   }
 
   if (err && !data) return <div className="banner">A ligar ao servidor de dados… recarregue daqui a instantes.</div>;
-  const t = data?.totals || { visitors: 0, started: 0, half: 0, leads: 0, result: 0, offer: 0, checkout: 0, sales: 0, revenue: 0 };
+
+  const offersList = data?.offers || [];
+  const view = sliceFor(data, offer);
+  const t = view?.totals || { visitors: 0, started: 0, half: 0, leads: 0, result: 0, offer: 0, checkout: 0, sales: 0, revenue: 0 };
+  const countries = countriesFor(view?.locs);
 
   return (
     <>
+      {/* ---------- SELETOR DE OFERTA ---------- */}
+      {offersList.length > 0 && (
+        <div className="offerbar">
+          <button className={`offerchip ${offer === 'all' ? 'on' : ''}`} onClick={() => setOffer('all')}>📊 Todas</button>
+          {offersList.map((o) => (
+            <button key={o.id} className={`offerchip ${offer === o.id ? 'on' : ''}`} onClick={() => setOffer(o.id)}>
+              {o.emoji} {o.label}
+              {data?.byOffer?.[o.id]?.remote && data.byOffer[o.id].remote.on === false ? <span className="offwarn" title="sem ligação">•</span> : null}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {/* comparação compacta das ofertas (só na visão Todas) */}
+      {offer === 'all' && data?.byOffer ? <OffersCompare data={data} onPick={setOffer} /> : null}
+
       <nav className="tabs">
         {TABS.map(([id, label]) => (
           <a key={id} href={`#${id}`} className={tab === id ? 'on' : ''} onClick={() => setTab(id)}>{label}</a>
@@ -118,7 +151,7 @@ export default function Dashboard() {
       {/* ---------- VISÃO GERAL ---------- */}
       <div hidden={tab !== 'geral'}>
         <section className="kpis">
-          <Kpi icon="eye" label="Visitantes" value={fmt(t.visitors)} sub="3 países" />
+          <Kpi icon="eye" label="Visitantes" value={fmt(t.visitors)} sub={`${countries.length} ${countries.length === 1 ? 'país' : 'países'}`} />
           <Kpi icon="mail" label="Deixaram e-mail" value={fmt(t.leads)} sub={`${pct(t.leads, t.visitors)} dos visitantes`} />
           <Kpi icon="cart" label="Checkout" value={fmt(t.checkout)} sub={`${pct(t.checkout, t.visitors)} dos visitantes`} />
           <Kpi icon="trend" label="Conversão" value={pct(t.sales, t.visitors)} sub="visita → venda" />
@@ -138,22 +171,22 @@ export default function Dashboard() {
         </div>
 
         <h2>Evolução (14 dias)</h2>
-        <div className="card"><Trend daily={data?.daily || []} /></div>
+        <div className="card"><Trend daily={view?.daily || []} /></div>
 
         <h2>O que fazer agora</h2>
-        <Recs data={data} limit={3} />
+        <Recs view={view} countries={countries} limit={3} />
       </div>
 
       {/* ---------- GERENCIADOR ---------- */}
       <div hidden={tab !== 'gerenciador'}>
-        <MetaView data={data} />
+        <MetaView view={view} />
       </div>
 
       {/* ---------- PAÍSES ---------- */}
       <div hidden={tab !== 'paises'}>
         <div className="grid3" style={{ marginTop: 16 }}>
-          {COUNTRIES.map((c) => {
-            const d = data?.perLoc?.[c.loc] || {};
+          {countries.map((c) => {
+            const d = view?.perLoc?.[c.loc] || {};
             const max = Math.max(1, d.visitors || 0);
             return (
               <div className="country" key={c.loc}>
@@ -181,15 +214,11 @@ export default function Dashboard() {
       <div hidden={tab !== 'criativos'}>
         <h2>Por anúncio (criativo)</h2>
         <p className="muted" style={{ marginTop: -4, fontSize: 12 }}>Vem do <code>utm_content</code> do link. Mostra qual criativo traz mais visita, e-mail e checkout.</p>
-        <Table rows={data?.creatives} empty="Ainda sem dados de anúncios — use os links de baixo nos seus anúncios." cols={[['Criativo', (r) => r.key], ['Visitantes', (r) => fmt(r.visitors)], ['E-mails', (r) => fmt(r.leads)], ['Taxa e-mail', (r) => pct(r.leads, r.visitors)], ['Checkout', (r) => fmt(r.checkouts)]]} />
+        <Table rows={view?.creatives} empty="Ainda sem dados de anúncios — use os links de baixo nos seus anúncios." cols={[['Criativo', (r) => r.key], ['Visitantes', (r) => fmt(r.visitors)], ['E-mails', (r) => fmt(r.leads)], ['Taxa e-mail', (r) => pct(r.leads, r.visitors)], ['Checkout', (r) => fmt(r.checkouts)]]} />
         <h2>Por campanha</h2>
-        <Table rows={data?.campaigns} empty="Ainda sem dados de campanha." cols={[['Campanha', (r) => r.key], ['Visitantes', (r) => fmt(r.visitors)], ['E-mails', (r) => fmt(r.leads)], ['Checkout', (r) => fmt(r.checkouts)]]} />
+        <Table rows={view?.campaigns} empty="Ainda sem dados de campanha." cols={[['Campanha', (r) => r.key], ['Visitantes', (r) => fmt(r.visitors)], ['E-mails', (r) => fmt(r.leads)], ['Checkout', (r) => fmt(r.checkouts)]]} />
 
-        <div className="section-head"><h2 style={{ margin: 0 }}>🔗 Links para os anúncios</h2></div>
-        <p className="muted" style={{ marginTop: -4, fontSize: 13 }}>Cole no campo <b>URL do site</b> do anúncio no Facebook. Ele troca sozinho o nome da campanha e do criativo, e eles aparecem nas tabelas acima.</p>
-        <div className="adlinks">
-          {AD_LINKS.map((a) => (<div className="adlink" key={a.loc}><div className="adlink-name">{a.flag} {a.name}</div><CopyField value={a.url} /></div>))}
-        </div>
+        <AdLinks offer={offer} offersList={offersList} countries={countries} />
       </div>
 
       {/* ---------- FUNIL ---------- */}
@@ -197,17 +226,76 @@ export default function Dashboard() {
         <h2>Onde as pessoas desistem</h2>
         <p className="muted" style={{ marginTop: -4, fontSize: 12 }}>% de quem começou o quiz e chegou a cada parte. A maior queda é onde melhorar.</p>
         <div className="grid3" style={{ marginTop: 8 }}>
-          {COUNTRIES.map((c) => <StepDrop key={c.loc} c={c} rows={data?.dropByLoc?.[c.loc] || []} />)}
+          {countries.map((c) => <StepDrop key={c.loc} c={c} rows={view?.dropByLoc?.[c.loc] || []} />)}
         </div>
       </div>
 
       {/* ---------- RECOMENDAÇÕES ---------- */}
       <div hidden={tab !== 'dicas'}>
         <h2>Recomendações para escalar</h2>
-        <Recs data={data} limit={20} />
+        <Recs view={view} countries={countries} limit={20} />
       </div>
 
       <p className="muted" style={{ marginTop: 22, fontSize: 12 }}>Atualiza sozinho a cada 30 s. {data ? `Última atualização: ${when(data.updatedAt)}.` : ''}</p>
+    </>
+  );
+}
+
+// devolve a fatia de dados da oferta escolhida ('all' = combinado)
+function sliceFor(data, offer) {
+  if (!data) return null;
+  if (offer === 'all') return data.combined || null;
+  return data.byOffer?.[offer] || data.combined || null;
+}
+
+function OffersCompare({ data, onPick }) {
+  const rows = (data.offers || []).map((o) => ({ ...o, d: data.byOffer?.[o.id] || {} }));
+  return (
+    <div className="compare">
+      {rows.map((o) => {
+        const t = o.d.totals || {};
+        const spend = o.d.meta?.totals?.spend;
+        const cur = o.d.meta?.currency || 'EUR';
+        const off = o.d.remote && o.d.remote.on === false;
+        return (
+          <button className="ocard" key={o.id} onClick={() => onPick(o.id)} title="Ver só esta oferta">
+            <div className="ocard-head">{o.emoji} {o.label}{off ? <span className="muted" style={{ fontSize: 11 }}> · sem ligação</span> : null}</div>
+            <div className="ocard-grid">
+              <div><b>{fmt(t.visitors)}</b><span>visitantes</span></div>
+              <div><b>{fmt(t.leads)}</b><span>e-mails</span></div>
+              <div><b>{fmt(t.checkout)}</b><span>checkout</span></div>
+              <div><b>{fmt(t.sales)}</b><span>vendas</span></div>
+              <div><b>{money(t.revenue, 'EUR')}</b><span>faturado</span></div>
+              <div><b>{spend == null ? '—' : money(spend, cur)}</b><span>gasto</span></div>
+            </div>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+function AdLinks({ offer, offersList, countries }) {
+  // mostra os links por oferta (só da oferta escolhida, ou de todas)
+  const list = offer === 'all' ? offersList.map((o) => o.id) : [offer];
+  const links = [];
+  for (const oid of list) {
+    const baseFn = OFFER_AD_BASE[oid];
+    if (!baseFn) continue;
+    const label = offersList.find((o) => o.id === oid)?.label || oid;
+    const locs = oid === 'barriga' ? ['pt-PT', 'it', 'fr'] : ['pt-PT'];
+    for (const loc of locs) {
+      const m = metaOf(loc);
+      links.push({ key: `${oid}-${loc}`, name: `${label} · ${m.flag} ${m.name}`, url: baseFn(loc) + AD_PARAMS });
+    }
+  }
+  return (
+    <>
+      <div className="section-head"><h2 style={{ margin: 0 }}>🔗 Links para os anúncios</h2></div>
+      <p className="muted" style={{ marginTop: -4, fontSize: 13 }}>Cole no campo <b>URL do site</b> do anúncio no Facebook. Ele troca sozinho o nome da campanha e do criativo, e eles aparecem nas tabelas acima.</p>
+      <div className="adlinks">
+        {links.map((a) => (<div className="adlink" key={a.key}><div className="adlink-name">{a.name}</div><CopyField value={a.url} /></div>))}
+      </div>
     </>
   );
 }
@@ -312,14 +400,14 @@ function biggestDrop(rows) {
   return worst && worst.d > 0.15 ? worst : null;
 }
 
-function Recs({ data, limit }) {
-  const list = recommend(data).slice(0, limit);
+function Recs({ view, countries, limit }) {
+  const list = recommend(view, countries).slice(0, limit);
   if (!list.length) return <div className="muted">Sem recomendações no momento.</div>;
   return <div className="recs">{list.map((r, i) => (
     <div className={`rec ${r.lvl}`} key={i}><span className="rec-dot" />{r.t}</div>
   ))}</div>;
 }
-function recommend(d) {
+function recommend(d, countries) {
   const r = [];
   if (!d) return r;
   const t = d.totals;
@@ -330,7 +418,7 @@ function recommend(d) {
   const bad = withVol.find((c) => c.leads === 0 && c.visitors >= 25);
   if (bad) r.push({ lvl: 'acao', t: `Corte ou troque o criativo "${bad.key}": ${bad.visitors} visitantes e 0 e-mails. Está a gastar sem retorno.` });
   let worst = null;
-  for (const c of COUNTRIES) { const p = d.perLoc?.[c.loc]; if (p && p.visitors >= 25) { const cr = p.checkout / p.visitors; if (!worst || cr < worst.cr) worst = { name: c.name, cr }; } }
+  for (const c of (countries || [])) { const p = d.perLoc?.[c.loc]; if (p && p.visitors >= 25) { const cr = p.checkout / p.visitors; if (!worst || cr < worst.cr) worst = { name: c.name, cr }; } }
   if (worst && worst.cr < 0.02) r.push({ lvl: 'atencao', t: `Em ${worst.name} poucos chegam ao checkout (${(worst.cr * 100).toFixed(1)}%). Teste outros criativos ou reveja a oferta/preço para esse país.` });
   const stages = ['visitors', 'started', 'half', 'leads', 'result', 'offer', 'checkout', 'sales'];
   const labels = { visitors: 'início', started: 'começar', half: 'metade', leads: 'deixar e-mail', result: 'resultado', offer: 'oferta', checkout: 'checkout', sales: 'compra' };
@@ -343,13 +431,13 @@ function recommend(d) {
   return r;
 }
 
-function MetaView({ data }) {
-  const m = data?.meta;
-  if (!data) return null;
-  if (!data.metaOn || !m) return (
+function MetaView({ view }) {
+  const m = view?.meta;
+  if (!view) return null;
+  if (!view.metaOn || !m) return (
     <div className="banner" style={{ marginTop: 16 }}>
-      <b>Falta ligar o Gerenciador de Anúncios.</b><br />
-      Assim que o token (ads_read) e o ID da conta forem adicionados, aparecem aqui: <b>Gasto, CPM, CPC, CTR, CPA, custo por e-mail e custo por venda</b> — por campanha e por criativo. O Claude te passou o passo a passo.
+      <b>Falta ligar o Gerenciador de Anúncios desta oferta.</b><br />
+      Assim que o token (ads_read) e o ID da conta forem adicionados, aparecem aqui: <b>Gasto, CPM, CPC, CTR, CPA, custo por e-mail e custo por venda</b> — por campanha e por criativo.
     </div>
   );
   const cur = m.currency; const t = m.totals;

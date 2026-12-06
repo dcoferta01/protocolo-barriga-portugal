@@ -131,3 +131,22 @@ nav.tabs a.on { color: var(--fg); background: var(--panel); border-color: var(--
   .wrap { padding: 0 13px 48px; }
   h2 { font-size: 16px; }
 }
+
+/* ---- seletor de ofertas + comparação compacta ---- */
+.offerbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; }
+.offerchip { font: inherit; font-weight: 700; font-size: 13.5px; cursor: pointer; color: var(--fg-2);
+  background: var(--panel); border: 1px solid var(--border); border-radius: 999px; padding: 8px 15px; }
+.offerchip:hover { color: var(--fg); background: var(--panel-2); }
+.offerchip.on { color: #06240f; background: var(--sale); border-color: var(--sale); }
+.offwarn { color: #ff6b6b; font-size: 18px; line-height: 0; margin-left: 4px; vertical-align: middle; }
+
+.compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; margin: 10px 0 4px; }
+.ocard { text-align: left; font: inherit; cursor: pointer; background: var(--panel); border: 1px solid var(--border);
+  border-radius: 14px; padding: 14px 16px; color: var(--fg); transition: border-color .15s, transform .05s; }
+.ocard:hover { border-color: var(--sale); }
+.ocard:active { transform: translateY(1px); }
+.ocard-head { font-weight: 800; font-size: 15px; margin-bottom: 10px; }
+.ocard-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 8px; }
+.ocard-grid div { display: flex; flex-direction: column; }
+.ocard-grid b { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.ocard-grid span { font-size: 11px; color: var(--fg-2); margin-top: 1px; }

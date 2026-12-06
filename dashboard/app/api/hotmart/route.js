@@ -1,5 +1,6 @@
 import crypto from 'node:crypto';
 import { writeSale } from '../../../lib/store.js';
+import { offerOfProduct, isOffer } from '../../../lib/offers.js';
 
 // Webhook da Hotmart (2.0). Variável HOTMART_HOTTOK. A localização (país/lat/lon) da venda
 // pode ser enviada no "sck" pelo próprio quiz; caso contrário fica sem ponto no globo.
@@ -20,12 +21,17 @@ export async function POST(req) {
   if (!APPROVED.has(status)) return new Response('ok', { status: 200 });
 
   const loc = LOC_OF[String(p.origin?.src || '').toLowerCase()] || null;
+  // oferta: 1º pelo ?offer= do URL do webhook; senão pelo ID do produto Hotmart
+  const qOffer = new URL(req.url).searchParams.get('offer');
+  const productId = body?.data?.product?.id ?? body?.data?.product?.ucode ?? p.product?.id;
+  const offer = isOffer(qOffer) ? qOffer : offerOfProduct(productId);
   try {
     await writeSale({
       tx: String(p.transaction).slice(0, 24),
       loc,
       value: Number(p.price?.value ?? 0),
       lat: null, lon: null, country: null,
+      offer,
     });
   } catch { /* ignora falhas de escrita */ }
   return new Response('ok', { status: 200 });
