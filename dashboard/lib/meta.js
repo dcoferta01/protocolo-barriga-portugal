@@ -4,9 +4,15 @@
 import { put, list } from '@vercel/blob';
 import { getOffer, OFFERS, DEFAULT_OFFER } from './offers.js';
 
-// env por oferta: META_ACCESS_TOKEN_UGC tem prioridade sobre META_ACCESS_TOKEN (global).
+// env por oferta: META_ACCESS_TOKEN_UGC tem prioridade. O global (sem sufixo) só serve de
+// recurso para a oferta padrão (Barriga), para a UGC não herdar as credenciais da Barriga.
 const sfx = (offer) => getOffer(offer).metaEnvSuffix || '';
-const envFor = (base, offer) => process.env[`${base}_${sfx(offer)}`] || process.env[base] || '';
+const envFor = (base, offer) => {
+  const s = sfx(offer);
+  const suffixed = s ? process.env[`${base}_${s}`] : '';
+  if (suffixed) return suffixed;
+  return (offer === DEFAULT_OFFER || !offer) ? (process.env[base] || '') : '';
+};
 const TOKEN = (offer) => envFor('META_ACCESS_TOKEN', offer);
 const ACCOUNT = (offer) => String(envFor('META_AD_ACCOUNT_ID', offer)).replace(/^act_/, '');
 const VERSION = process.env.META_API_VERSION || 'v21.0';
