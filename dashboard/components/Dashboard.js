@@ -48,11 +48,11 @@ export default function Dashboard() {
   const [data, setData] = useState(null);
   const [err, setErr] = useState(false);
   const [tab, setTab] = useState('geral');
-  const [offer, setOffer] = useState('all');
+  const [offer, setOffer] = useState('barriga');
   const globeEl = useRef(null);
   const worldRef = useRef(null);
   const dataRef = useRef(null);
-  const offerRef = useRef('all');
+  const offerRef = useRef('barriga');
   const pullRef = useRef(() => {});
 
   useEffect(() => {
@@ -131,7 +131,6 @@ export default function Dashboard() {
       {/* ---------- SELETOR DE OFERTA ---------- */}
       {offersList.length > 0 && (
         <div className="offerbar">
-          <button className={`offerchip ${offer === 'all' ? 'on' : ''}`} onClick={() => setOffer('all')}>📊 Todas</button>
           {offersList.map((o) => (
             <button key={o.id} className={`offerchip ${offer === o.id ? 'on' : ''}`} onClick={() => setOffer(o.id)}>
               {o.emoji} {o.label}
@@ -140,9 +139,6 @@ export default function Dashboard() {
           ))}
         </div>
       )}
-
-      {/* comparação compacta das ofertas (só na visão Todas) */}
-      {offer === 'all' && data?.byOffer ? <OffersCompare data={data} onPick={setOffer} /> : null}
 
       <nav className="tabs">
         {TABS.map(([id, label]) => (
