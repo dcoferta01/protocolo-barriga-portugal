@@ -520,13 +520,10 @@ function CreativeHub({ view, offer, data, onChange }) {
   });
 
   if (!rows.length) {
-    const params = 'utm_source=FB&utm_campaign={{campaign.name}}|{{campaign.id}}&utm_medium={{adset.name}}|{{adset.id}}&utm_content={{ad.name}}|{{ad.id}}&utm_term={{placement}}';
     return (
       <div className="banner" style={{ lineHeight: 1.5 }}>
-        <b>Ainda não há dados por criativo.</b> Os teus anúncios não estão a enviar o <code>utm_content</code>, por isso não dá para saber qual criativo trouxe cada visita.<br /><br />
-        <b>Como resolver (uma vez só):</b> no Gerenciador de Anúncios, em cada anúncio → <i>Rastreamento → Parâmetros de URL</i>, cola isto:
-        <pre style={{ whiteSpace: 'pre-wrap', wordBreak: 'break-all', background: 'rgba(0,0,0,.06)', padding: '8px 10px', borderRadius: 8, marginTop: 8, fontSize: 12 }}>{params}</pre>
-        A partir daí, cada visita/venda cai no criativo certo e aparece aqui com o veredito <b>Escalar / Testar / Cortar</b>.
+        <b>Ainda sem dados por criativo.</b> Se usas o <b>UTMify</b>, ele já envia o <code>utm_content</code> (formato <code>nome|id</code>) automaticamente — <b>não precisas colar nada</b>.<br /><br />
+        Assim que entrarem <b>visitas novas pelos anúncios</b> (com o UTMify ativo), cada criativo aparece aqui com o veredito <b>Escalar / Testar / Cortar</b>. As visitas antigas vieram sem <code>utm_content</code>, por isso não contam.
       </div>
     );
   }

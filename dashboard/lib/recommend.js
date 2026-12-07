@@ -46,9 +46,9 @@ export function buildRecs(view, offerId = 'all') {
 
   // 3b) anúncios sem rastreio de criativo (utm_content ausente)
   if ((!view.creatives || view.creatives.length === 0) && t.visitors >= 30) {
-    add('atencao', 'sem-rastreio-criativo', 'Anúncios sem rastreio de criativo',
-      `${t.visitors} visitantes, mas nenhum traz o utm_content — não dá para saber qual criativo converte.`,
-      'Indico o parâmetro de URL para colares nos anúncios (Rastreamento → Parâmetros de URL) para passar a medir por criativo.');
+    add('atencao', 'sem-rastreio-criativo', 'Sem dados por criativo ainda',
+      `${t.visitors} visitantes, mas nenhum trouxe utm_content — provavelmente visitas antigas, de antes do UTMify.`,
+      'Confirmo se as visitas novas (via UTMify) já trazem o utm_content; assim que trouxerem, a Central de Criativos popula sozinha.');
   }
 
   // 4) maior queda no funil
