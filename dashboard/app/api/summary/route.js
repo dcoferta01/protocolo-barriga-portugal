@@ -16,11 +16,13 @@ function reviewOf(view) {
   return { visitors: v, level, next: (level + 1) * 40, faltam: Math.max(0, (level + 1) * 40 - v) };
 }
 
+function keyEq(got, k) {
+  return !!k && !!got && got.length === k.length && crypto.timingSafeEqual(Buffer.from(got), Buffer.from(k));
+}
 function apiKeyOk(req) {
-  const k = process.env.CLAUDE_API_KEY;
-  if (!k) return false;
   const got = (req.headers.get('x-api-key') || (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, ''));
-  return got.length === k.length && crypto.timingSafeEqual(Buffer.from(got), Buffer.from(k));
+  // chave geral ou chave de automação (ambas segredos no Vercel) — leitura do resumo
+  return keyEq(got, process.env.CLAUDE_API_KEY) || keyEq(got, process.env.AUTOMATION_KEY);
 }
 
 // As vendas de TODAS as ofertas chegam pelo webhook da Hotmart ao próprio dashboard
