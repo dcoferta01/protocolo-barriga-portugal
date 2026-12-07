@@ -44,6 +44,13 @@ export function buildRecs(view, offerId = 'all') {
       `Marco o criativo “${bad.key}” para pausar e preparo 1–2 variações novas para o substituir.`);
   }
 
+  // 3b) anúncios sem rastreio de criativo (utm_content ausente)
+  if ((!view.creatives || view.creatives.length === 0) && t.visitors >= 30) {
+    add('atencao', 'sem-rastreio-criativo', 'Anúncios sem rastreio de criativo',
+      `${t.visitors} visitantes, mas nenhum traz o utm_content — não dá para saber qual criativo converte.`,
+      'Indico o parâmetro de URL para colares nos anúncios (Rastreamento → Parâmetros de URL) para passar a medir por criativo.');
+  }
+
   // 4) maior queda no funil
   let big = null;
   for (let i = 1; i < STAGES.length; i++) { const a = t[STAGES[i - 1]], b = t[STAGES[i]]; if (a >= 30) { const drop = (a - b) / a; if (!big || drop > big.drop) big = { from: LABELS[STAGES[i - 1]], to: LABELS[STAGES[i]], drop, key: STAGES[i] }; } }

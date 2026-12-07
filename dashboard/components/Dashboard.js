@@ -520,7 +520,15 @@ function CreativeHub({ view, offer, data, onChange }) {
   });
 
   if (!rows.length) {
-    return <div className="banner">Ainda sem dados de criativos. Use os links de baixo nos seus anúncios (com <code>utm_content</code>) e os criativos aparecem aqui.</div>;
+    const params = 'utm_source=FB&utm_campaign={{campaign.name}}|{{campaign.id}}&utm_medium={{adset.name}}|{{adset.id}}&utm_content={{ad.name}}|{{ad.id}}&utm_term={{placement}}';
+    return (
+      <div className="banner" style={{ lineHeight: 1.5 }}>
+        <b>Ainda não há dados por criativo.</b> Os teus anúncios não estão a enviar o <code>utm_content</code>, por isso não dá para saber qual criativo trouxe cada visita.<br /><br />
+        <b>Como resolver (uma vez só):</b> no Gerenciador de Anúncios, em cada anúncio → <i>Rastreamento → Parâmetros de URL</i>, cola isto:
+        <pre style={{ whiteSpace: 'pre-wrap', wordBreak: 'break-all', background: 'rgba(0,0,0,.06)', padding: '8px 10px', borderRadius: 8, marginTop: 8, fontSize: 12 }}>{params}</pre>
+        A partir daí, cada visita/venda cai no criativo certo e aparece aqui com o veredito <b>Escalar / Testar / Cortar</b>.
+      </div>
+    );
   }
 
   const pedir = async (c) => {
