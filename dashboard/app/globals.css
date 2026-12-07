@@ -189,3 +189,15 @@ button.btn:disabled { opacity: .55; cursor: default; }
 .ccard-var { border-top: 1px solid var(--border); padding-top: 10px; }
 .ccard-var ul { margin: 0 0 10px; padding-left: 16px; }
 .ccard-var li { font-size: 12.5px; margin-bottom: 5px; line-height: 1.45; }
+
+/* ---------- Funil (aba Funil) ---------- */
+.funnelwrap { max-width: 600px; margin: 16px auto 0; }
+.fhead2 { display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; margin: 0 0 6px; }
+.fhead2 span { color: var(--fg); font-weight: 600; }
+.fhead2 b { color: var(--fg); font-weight: 800; }
+.fhead2 small { color: var(--fg-2); font-weight: 500; font-size: 12px; margin-left: 6px; }
+.fbar2 { height: 32px; min-width: 46px; margin: 0 auto; border-radius: 11px; background: var(--c);
+  box-shadow: 0 3px 12px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.18);
+  transition: width .5s cubic-bezier(.2,.8,.2,1); }
+.fconv { text-align: center; color: var(--fg-2); font-size: 12px; margin: 10px 0; }
+.fconv.bad { color: #ff6b6b; font-weight: 700; }

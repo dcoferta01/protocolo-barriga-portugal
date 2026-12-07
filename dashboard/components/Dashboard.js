@@ -75,7 +75,7 @@ export default function Dashboard() {
     };
     pullRef.current = pull;
     pull();
-    const t = setInterval(pull, 30000);
+    const t = setInterval(pull, 120000);
     return () => { alive = false; clearInterval(t); };
   }, []);
 
@@ -212,20 +212,16 @@ export default function Dashboard() {
         <CreativeHub view={view} offer={offer} data={data} onChange={() => pullRef.current()} />
         <h2>Por anúncio (criativo)</h2>
         <p className="muted" style={{ marginTop: -4, fontSize: 12 }}>Vem do <code>utm_content</code> do link. Mostra qual criativo traz mais visita, e-mail e checkout.</p>
-        <Table rows={view?.creatives} empty="Ainda sem dados de anúncios — use os links de baixo nos seus anúncios." cols={[['Criativo', (r) => r.key], ['Visitantes', (r) => fmt(r.visitors)], ['E-mails', (r) => fmt(r.leads)], ['Taxa e-mail', (r) => pct(r.leads, r.visitors)], ['Checkout', (r) => fmt(r.checkouts)]]} />
+        <Table rows={view?.creatives} empty="Ainda sem dados por criativo — aparece assim que entrar tráfego novo com o utm_content do UTMify." cols={[['Criativo', (r) => r.key], ['Visitantes', (r) => fmt(r.visitors)], ['E-mails', (r) => fmt(r.leads)], ['Taxa e-mail', (r) => pct(r.leads, r.visitors)], ['Checkout', (r) => fmt(r.checkouts)]]} />
         <h2>Por campanha</h2>
         <Table rows={view?.campaigns} empty="Ainda sem dados de campanha." cols={[['Campanha', (r) => r.key], ['Visitantes', (r) => fmt(r.visitors)], ['E-mails', (r) => fmt(r.leads)], ['Checkout', (r) => fmt(r.checkouts)]]} />
-
-        <AdLinks offer={offer} offersList={offersList} countries={countries} />
       </div>
 
       {/* ---------- FUNIL ---------- */}
       <div hidden={tab !== 'funil'}>
-        <h2>Onde as pessoas desistem</h2>
-        <p className="muted" style={{ marginTop: -4, fontSize: 12 }}>% de quem começou o quiz e chegou a cada parte. A maior queda é onde melhorar.</p>
-        <div className="grid3" style={{ marginTop: 8 }}>
-          {countries.map((c) => <StepDrop key={c.loc} c={c} rows={view?.dropByLoc?.[c.loc] || []} />)}
-        </div>
+        <h2>Funil completo</h2>
+        <p className="muted" style={{ marginTop: -4, fontSize: 12 }}>Do primeiro clique até à compra. Em cada etapa: quantos chegaram, a % do total e quantos % seguem da etapa anterior. A maior queda está destacada a vermelho.</p>
+        <FunnelView view={view} />
       </div>
 
       {/* ---------- ANÁLISE (conferência + confirmar) ---------- */}
@@ -233,7 +229,7 @@ export default function Dashboard() {
         <ReviewPanel view={view} offer={offer} data={data} onChange={() => pullRef.current()} />
       </div>
 
-      <p className="muted" style={{ marginTop: 22, fontSize: 12 }}>Atualiza sozinho a cada 30 s. {data ? `Última atualização: ${when(data.updatedAt)}.` : ''}</p>
+      <p className="muted" style={{ marginTop: 22, fontSize: 12 }}>Atualiza sozinho a cada 2 min. {data ? `Última atualização: ${when(data.updatedAt)}.` : ''}</p>
     </>
   );
 }
@@ -362,6 +358,37 @@ function Trend({ daily }) {
         })}
       </svg>
       <div className="muted" style={{ fontSize: 12, display: 'flex', gap: 16 }}><span>▮ visitantes/dia</span><span style={{ color: '#2fe08a' }}>● vendas/dia</span></div>
+    </div>
+  );
+}
+
+function FunnelView({ view }) {
+  const t = view?.totals || {};
+  const stages = STAGES.map(([label, key]) => ({ label, key, n: Number(t[key] || 0) }));
+  const top = Math.max(1, stages[0].n);
+  let worst = -1, worstDrop = 0;
+  for (let i = 1; i < stages.length; i++) {
+    const prev = stages[i - 1].n;
+    const drop = prev ? (prev - stages[i].n) / prev : 0;
+    if (drop > worstDrop) { worstDrop = drop; worst = i; }
+  }
+  const col = ['#6b7a90', '#5b8fd6', '#4a9eff', '#3f9be8', '#f0a93b', '#ff9f0a', '#ff7a3d', '#2fe08a'];
+  if (!stages[0].n) return <div className="banner" style={{ marginTop: 14 }}>Sem visitas ainda para montar o funil.</div>;
+  return (
+    <div className="funnelwrap">
+      {stages.map((s, i) => {
+        const w = Math.max(10, Math.round((s.n / top) * 100));
+        const keepPrev = i ? (stages[i - 1].n ? Math.round((s.n / stages[i - 1].n) * 100) : 0) : null;
+        const ofTop = Math.round((s.n / top) * 100);
+        const bad = i === worst && worstDrop >= 0.2;
+        return (
+          <div className="fstage" key={s.key}>
+            {i > 0 ? <div className={'fconv' + (bad ? ' bad' : '')}>▼ {keepPrev}% seguem{bad ? ' · maior queda aqui' : ''}</div> : null}
+            <div className="fhead2"><span>{s.label}</span><b>{fmt(s.n)}<small>{ofTop}%</small></b></div>
+            <div className="fbar2" style={{ width: w + '%', '--c': col[i] }} />
+          </div>
+        );
+      })}
     </div>
   );
 }

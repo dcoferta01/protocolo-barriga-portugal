@@ -104,7 +104,7 @@ const g = globalThis;
 export async function GET(req) {
   if (!(await isLoggedIn()) && !apiKeyOk(req)) return Response.json({ erro: 'não autorizado' }, { status: 401 });
   try {
-    if (!g.__sum || Date.now() - g.__sumAt > 15000) {
+    if (!g.__sum || Date.now() - g.__sumAt > 120000) {
       const agg = aggregate(await readAll());
 
       // ofertas com dados remotos (ex.: UGC): funil vem remoto, vendas ficam do store local
