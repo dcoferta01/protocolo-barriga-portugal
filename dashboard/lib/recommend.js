@@ -15,7 +15,9 @@ export function buildRecs(view, offerId = 'all') {
   if (!view) return out;
   const t = view.totals || {};
   const m = view.meta && view.metaOn ? view.meta : null;
-  const cur = m?.currency || 'EUR';
+  // UTMify é a fonte principal de métricas (gasto/CPA/ROAS); Meta entra só se o UTMify não estiver.
+  const U = view.utmify && view.utmifyOn ? view.utmify : null;
+  const cur = U?.currency || m?.currency || 'EUR';
   const add = (lvl, key, title, detail, action) => out.push({ id: `${offerId}:${slug(key)}`, offer: offerId, lvl, title, detail, action });
 
   // 1) checkout sem venda — problema de pagamento
@@ -51,26 +53,36 @@ export function buildRecs(view, offerId = 'all') {
       `Reviso e simplifico essa parte do quiz/oferta (menos fricção, copy mais clara) e testo a mudança.`);
   }
 
-  // 5) CPA alto vs preço (só com Meta ligado)
-  if (m && m.totals) {
-    const mt = m.totals;
-    if (mt.custoPorVendaSite != null && t.revenue > 0 && t.sales > 0) {
-      const ticket = t.revenue / t.sales;
-      if (mt.custoPorVendaSite > ticket) {
-        add('acao', 'cpa-acima-ticket', 'Custo por venda acima do ticket',
-          `Cada venda custa ${money(mt.custoPorVendaSite, cur)} em anúncios, mas o ticket médio é ${money(ticket, 'EUR')}. Estás a pagar para vender.`,
-          'Reviso segmentação e criativos para baixar o CPA, e sugiro order bump / upsell para subir o ticket.');
-      }
+  // 5) CPA / ROAS — fonte: UTMify (principal) ou Meta
+  // CPA por venda: usa o do UTMify; senão o custo-por-venda-site do Meta.
+  const cpaVenda = (U?.totals?.cpa != null ? U.totals.cpa : (m?.totals?.custoPorVendaSite ?? null));
+  const spend = (U?.totals?.spend != null ? U.totals.spend : (m?.totals?.spend ?? null));
+  const roas = (U?.totals?.roas != null ? U.totals.roas : (m?.totals?.roas ?? null));
+  if (cpaVenda != null && t.revenue > 0 && t.sales > 0) {
+    const ticket = t.revenue / t.sales;
+    if (cpaVenda > ticket) {
+      add('acao', 'cpa-acima-ticket', 'Custo por venda acima do ticket',
+        `Cada venda custa ${money(cpaVenda, cur)} em anúncios, mas o ticket médio é ${money(ticket, 'EUR')}. Estás a pagar para vender.`,
+        'Reviso segmentação e criativos para baixar o CPA, e sugiro order bump / upsell para subir o ticket.');
     }
-    if (mt.ctr != null && mt.ctr < 1 && mt.impressions > 2000) {
-      add('atencao', 'ctr-baixo', 'CTR baixo nos anúncios',
-        `CTR de ${mt.ctr.toFixed(1)}% com ${Number(mt.impressions).toLocaleString('pt-PT')} impressões. O criativo não está a chamar atenção.`,
-        'Preparo novos ganchos/thumbnails para subir o CTR e reduzir o CPM efectivo.');
-    }
-  } else if (t.checkout > 0 || t.visitors >= 40) {
-    add('atencao', 'ligar-meta', 'Ligar o Gerenciador de Anúncios',
-      'Esta oferta ainda não tem o Meta ligado, por isso não vês CPA, CTR nem custo por venda reais.',
-      'Assim que me passares o ID da conta e o token (ads_read) desta oferta, ligo e passam a aparecer todas as métricas.');
+  }
+  // ROAS abaixo de 1 com gasto relevante (a oferta está no prejuízo)
+  if (roas != null && roas > 0 && roas < 1 && spend != null && spend >= 20) {
+    add('acao', 'roas-baixo', 'ROAS abaixo de 1',
+      `Cada ${money(1, cur)} gasto traz ${money(roas, cur)} de retorno (ROAS ${roas.toFixed(2)}). Estás a perder dinheiro no tráfego atual.`,
+      'Corto os conjuntos/criativos mais caros, concentro no que converte e reviso a oferta para subir o retorno.');
+  }
+  // CTR baixo — só o Meta traz impressões; o UTMify não tem CTR
+  if (m && m.totals && m.totals.ctr != null && m.totals.ctr < 1 && m.totals.impressions > 2000) {
+    add('atencao', 'ctr-baixo', 'CTR baixo nos anúncios',
+      `CTR de ${m.totals.ctr.toFixed(1)}% com ${Number(m.totals.impressions).toLocaleString('pt-PT')} impressões. O criativo não está a chamar atenção.`,
+      'Preparo novos ganchos/thumbnails para subir o CTR e reduzir o CPM efectivo.');
+  }
+  // Nenhuma fonte de métricas ligada
+  if (!U && !m && (t.checkout > 0 || t.visitors >= 40)) {
+    add('atencao', 'ligar-metricas', 'Ligar as métricas (UTMify)',
+      'Esta oferta ainda não tem o UTMify ligado, por isso não vês gasto, CPA nem ROAS reais.',
+      'Assim que gerares a chave da API Oficial do UTMify e me deres o ID do dashboard desta oferta, ligo e as métricas passam a aparecer.');
   }
 
   // 6) conversão país a país fraca

@@ -1,6 +1,7 @@
 import crypto from 'node:crypto';
 import { isLoggedIn } from '../../../lib/auth.js';
 import { syncMeta, metaConfigured, anyMetaConfigured } from '../../../lib/meta.js';
+import { syncUtmify, utmifyConfigured, anyUtmifyConfigured } from '../../../lib/utmify.js';
 import { OFFERS } from '../../../lib/offers.js';
 
 function keyEq(got, k) {
@@ -17,12 +18,23 @@ function authed(req) {
 
 export async function GET(req) {
   if (!authed(req) && !(await isLoggedIn())) return Response.json({ erro: 'não autorizado' }, { status: 401 });
-  if (!anyMetaConfigured()) return Response.json({ ok: false, erro: 'Meta não configurada (falta token/conta).' });
-  const out = [];
+  if (!anyMetaConfigured() && !anyUtmifyConfigured())
+    return Response.json({ ok: false, erro: 'Nenhuma fonte de métricas configurada (Meta ou UTMify).' });
+
+  const meta = [];
+  const utmify = [];
   for (const o of OFFERS) {
-    if (!metaConfigured(o.id)) { out.push({ offer: o.id, ok: false, erro: 'sem token/conta' }); continue; }
-    try { out.push({ offer: o.id, ok: true, ...(await syncMeta({ offer: o.id })) }); }
-    catch (e) { out.push({ offer: o.id, ok: false, erro: String(e?.message || e) }); }
+    // Meta (Gerenciador) — opcional
+    if (metaConfigured(o.id)) {
+      try { meta.push({ offer: o.id, ok: true, ...(await syncMeta({ offer: o.id })) }); }
+      catch (e) { meta.push({ offer: o.id, ok: false, erro: String(e?.message || e) }); }
+    }
+    // UTMify (métricas: gasto/CPA/ROAS) — fonte principal
+    if (utmifyConfigured(o.id)) {
+      try { utmify.push({ offer: o.id, ok: true, ...(await syncUtmify({ offer: o.id })) }); }
+      catch (e) { utmify.push({ offer: o.id, ok: false, erro: String(e?.message || e) }); }
+    }
   }
-  return Response.json({ ok: out.some((r) => r.ok), offers: out });
+  const ok = meta.some((r) => r.ok) || utmify.some((r) => r.ok);
+  return Response.json({ ok, meta, utmify });
 }

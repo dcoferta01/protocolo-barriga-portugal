@@ -578,22 +578,55 @@ function CreativeHub({ view, offer, data, onChange }) {
   );
 }
 
+// Painel de métricas do UTMify (fonte principal: gasto/CPA/ROAS/cliques/leads/vendas)
+function UtmifyPanel({ view }) {
+  const u = view?.utmify;
+  if (!view?.utmifyOn || !u) return null;
+  const cur = u.currency || 'EUR'; const t = u.totals || {};
+  const plats = Object.entries(u.byPlatform || {}).filter(([, v]) => Number(v) > 0);
+  return (
+    <>
+      <div className="section-head" style={{ marginTop: 14 }}>
+        <span className="muted" style={{ fontSize: 12 }}>UTMify · {u.since} a {u.until} · atualiza sozinho 1×/dia</span>
+        <RefreshMeta />
+      </div>
+      <section className="kpis">
+        <div className="kpi"><div className="kicon"><Icon name="wallet" /></div><div className="kbody"><div className="label">Gasto</div><div className="value">{money(t.spend, cur)}</div><div className="sub">{fmt(t.clicks)} cliques · {fmt(t.pageViews)} pageviews</div></div></div>
+        <Kpi icon="target" label="CPA" value={money(t.cpa, cur)} sub={`${fmt(t.sales)} vendas`} />
+        <Kpi icon="euro" label="ROAS" value={t.roas != null ? num1(t.roas) : '—'} sub={`Faturamento ${money(t.revenue, cur)}`} />
+        <Kpi icon="cursor" label="CPC" value={money(t.cpc, cur)} sub={`${fmt(t.clicks)} cliques`} />
+        <Kpi icon="mail" label="Leads / Checkouts" value={fmt(t.leads)} sub={`${fmt(t.initiateCheckouts)} checkouts iniciados`} />
+        <Kpi icon="euro" label="Lucro" value={money(t.profit, cur)} sub={t.avgTicket != null ? `ticket ${money(t.avgTicket, cur)}` : 'faturamento − custos'} />
+      </section>
+      {plats.length ? (
+        <p className="muted" style={{ fontSize: 12, marginTop: -4 }}>Gasto por plataforma: {plats.map(([k, v]) => `${k}: ${money(v, cur)}`).join(' · ')}</p>
+      ) : null}
+    </>
+  );
+}
+
 function MetaView({ view }) {
   const m = view?.meta;
   if (!view) return null;
-  if (!view.metaOn || !m) return (
+  const utmOn = view.utmifyOn && view.utmify;
+  const metaOn = view.metaOn && m;
+  if (!utmOn && !metaOn) return (
     <div className="banner" style={{ marginTop: 16 }}>
-      <b>Falta ligar o Gerenciador de Anúncios desta oferta.</b><br />
-      Assim que o token (ads_read) e o ID da conta forem adicionados, aparecem aqui: <b>Gasto, CPM, CPC, CTR, CPA, custo por e-mail e custo por venda</b> — por campanha e por criativo.
+      <b>Falta ligar as métricas desta oferta.</b><br />
+      Liga o <b>UTMify</b> (gera a chave da API Oficial e dá o ID do dashboard) e aparecem aqui: <b>Gasto, CPA, ROAS, CPC, leads e vendas</b>.<br />
+      <span className="muted">Opcional: o Meta traz também CTR/CPM e o detalhe por campanha e criativo.</span>
     </div>
   );
+  // UTMify é a fonte principal; se só o UTMify estiver ligado, mostra só ele.
+  if (utmOn && !metaOn) return <UtmifyPanel view={view} />;
   const cur = m.currency; const t = m.totals;
   const rate = m.fx?.rate || null;
   const brl = (v) => (rate ? money(Number(v || 0) * rate, 'BRL') : null);
   return (
     <>
+      <UtmifyPanel view={view} />
       <div className="section-head" style={{ marginTop: 14 }}>
-        <span className="muted" style={{ fontSize: 12 }}>Gerenciador · {m.since} a {m.until}{rate ? ` · câmbio US$ 1 = R$ ${rate.toFixed(2).replace('.', ',')}` : ''} · atualiza sozinho 1×/dia</span>
+        <span className="muted" style={{ fontSize: 12 }}>Meta (detalhe) · {m.since} a {m.until}{rate ? ` · câmbio US$ 1 = R$ ${rate.toFixed(2).replace('.', ',')}` : ''} · atualiza sozinho 1×/dia</span>
         <RefreshMeta />
       </div>
       <section className="kpis">

@@ -3,6 +3,7 @@ import { isLoggedIn } from '../../../lib/auth.js';
 import { readAll } from '../../../lib/store.js';
 import { aggregate, combineOffers } from '../../../lib/aggregate.js';
 import { readMeta, metaMetrics, metaConfigured, anyMetaConfigured } from '../../../lib/meta.js';
+import { readUtmify, utmifyConfigured, anyUtmifyConfigured } from '../../../lib/utmify.js';
 import { OFFERS } from '../../../lib/offers.js';
 import { fetchOfferSummary } from '../../../lib/ugc.js';
 import { buildRecs, stampStatus } from '../../../lib/recommend.js';
@@ -73,6 +74,29 @@ function combineMeta(byOffer) {
   };
 }
 
+// soma os snapshots UTMify de cada oferta num só (para a visão "Todas")
+function combineUtmify(byOffer) {
+  const us = Object.values(byOffer).map((o) => o?.utmify).filter(Boolean);
+  if (!us.length) return null;
+  const sum = (f) => us.reduce((t, u) => t + Number(u.totals?.[f] || 0), 0);
+  const spend = sum('spend'), sales = sum('sales'), revenue = sum('revenue');
+  const clicks = sum('clicks'), leads = sum('leads'), pageViews = sum('pageViews');
+  const first = us[0];
+  return {
+    ts: Date.now(), source: 'utmify', currency: first.currency || 'EUR',
+    since: first.since, until: first.until,
+    totals: {
+      spend, sales, revenue, clicks, leads, pageViews,
+      initiateCheckouts: sum('initiateCheckouts'),
+      profit: sum('profit'),
+      cpa: sales ? spend / sales : null,
+      cpc: clicks ? spend / clicks : null,
+      roas: spend ? revenue / spend : null,
+    },
+    byPlatform: {},
+  };
+}
+
 const g = globalThis;
 
 export async function GET(req) {
@@ -89,18 +113,23 @@ export async function GET(req) {
           agg.byOffer[o.id] = keepLocalSales(remote, local);
         }
       }
-      // Meta Ads por oferta
+      // Métricas por oferta: UTMify (principal) + Meta (opcional)
       for (const o of OFFERS) {
         const bo = agg.byOffer[o.id];
         if (!bo) continue;
         bo.meta = metaMetrics(await readMeta(o.id), bo);
         bo.metaOn = metaConfigured(o.id);
+        bo.utmify = await readUtmify(o.id);
+        bo.utmifyOn = utmifyConfigured(o.id);
       }
       // combinado reconstruído a partir das ofertas (já com remoto)
       agg.combined = combineOffers(agg.byOffer);
       agg.combined.meta = combineMeta(agg.byOffer);
       agg.combined.metaOn = anyMetaConfigured();
+      agg.combined.utmify = combineUtmify(agg.byOffer);
+      agg.combined.utmifyOn = anyUtmifyConfigured();
       agg.metaOn = anyMetaConfigured();
+      agg.utmifyOn = anyUtmifyConfigured();
 
       // recomendações + estado (confirmar/dispensar) + marca de conferência a cada 40 visitas
       const actions = await readActions();
