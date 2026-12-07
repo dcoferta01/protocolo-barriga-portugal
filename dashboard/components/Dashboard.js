@@ -21,7 +21,7 @@ const OFFER_AD_BASE = {
 const AD_PARAMS = '?utm_source=facebook&utm_campaign={{campaign.name}}&utm_medium={{adset.name}}&utm_content={{ad.name}}';
 
 const STAGES = [
-  ['Visitantes', 'visitors'], ['Começaram', 'started'], ['Metade do quiz', 'half'],
+  ['Visitantes', 'visitors'], ['Começaram', 'started'],
   ['Deixou e-mail', 'leads'], ['Viu o resultado', 'result'], ['Viu a oferta', 'offer'],
   ['Clicou checkout', 'checkout'], ['Comprou', 'sales'],
 ];
@@ -75,7 +75,7 @@ export default function Dashboard() {
     };
     pullRef.current = pull;
     pull();
-    const t = setInterval(pull, 120000);
+    const t = setInterval(pull, 300000);
     return () => { alive = false; clearInterval(t); };
   }, []);
 
@@ -229,7 +229,7 @@ export default function Dashboard() {
         <ReviewPanel view={view} offer={offer} data={data} onChange={() => pullRef.current()} />
       </div>
 
-      <p className="muted" style={{ marginTop: 22, fontSize: 12 }}>Atualiza sozinho a cada 2 min. {data ? `Última atualização: ${when(data.updatedAt)}.` : ''}</p>
+      <p className="muted" style={{ marginTop: 22, fontSize: 12 }}>Atualiza sozinho a cada 5 min. {data ? `Última atualização: ${when(data.updatedAt)}.` : ''}</p>
     </>
   );
 }

@@ -23,6 +23,11 @@ export async function POST(req) {
     const m = b.step.match(/^(\d+)\|/);
     if (m) step_idx = Number(m[1]);
   }
+  // Poupança de armazenamento (plano grátis): dos "step" só guardamos o passo "viu a oferta" (95).
+  // Os restantes marcos vêm em tipos próprios (pageview/start/lead/result/checkout).
+  if (b.type === 'step' && step_idx !== 95) {
+    return new Response(null, { status: 204, headers: CORS });
+  }
   try {
     await writeEvent({
       v: String(b.v).slice(0, 24),

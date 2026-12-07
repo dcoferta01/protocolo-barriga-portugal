@@ -7,7 +7,7 @@ const pctTxt = (a, b) => (b ? `${Math.round((Number(a || 0) / b) * 100)}%` : '�
 const money = (v, cur = 'EUR') => { const n = Number(v || 0); const sym = cur === 'BRL' ? 'R$' : cur === 'USD' ? 'US$' : '€'; return `${sym} ${n.toFixed(2).replace('.', ',')}`; };
 
 const LABELS = { visitors: 'início', started: 'começar', half: 'metade', leads: 'deixar e-mail', result: 'resultado', offer: 'oferta', checkout: 'checkout', sales: 'compra' };
-const STAGES = ['visitors', 'started', 'half', 'leads', 'result', 'offer', 'checkout', 'sales'];
+const STAGES = ['visitors', 'started', 'leads', 'result', 'offer', 'checkout', 'sales'];
 
 // view = fatia de uma oferta (byOffer[id] ou combined). offerId identifica a oferta.
 export function buildRecs(view, offerId = 'all') {
