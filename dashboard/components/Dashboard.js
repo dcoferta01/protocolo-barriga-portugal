@@ -435,19 +435,32 @@ function Recs({ recs, limit }) {
 
 // Painel de Análise: conferência por lote de 40 visitas + confirmar/dispensar cada acção.
 const LVL_TXT = { acao: 'Ação', atencao: 'Atenção', bom: 'Positivo' };
+// Guarda o estado das confirmações no próprio navegador (localStorage), para
+// não depender do servidor: confirmaste/dispensaste → fica lembrado neste
+// dispositivo e não volta a perguntar, mesmo que o armazenamento do servidor
+// esteja indisponível. Continua a enviar para o servidor como reforço.
+const LS_KEY = 'barriga:acoes';
+const lsLoad = () => { try { return JSON.parse(localStorage.getItem(LS_KEY) || '{}') || {}; } catch { return {}; } };
+const lsSave = (m) => { try { localStorage.setItem(LS_KEY, JSON.stringify(m)); } catch { /* modo privado */ } };
+
 function ReviewPanel({ view, offer, data, onChange }) {
   const [busy, setBusy] = useState('');
-  const [ov, setOv] = useState({}); // override otimista enquanto o /api/summary (cache 15s) não reflete
+  const [ov, setOv] = useState({});   // override otimista (esta sessão)
+  const [ls, setLs] = useState({});   // estado lembrado no navegador
+  useEffect(() => { setLs(lsLoad()); }, []);
   if (!view) return <div className="muted">A carregar…</div>;
   const review = view.review || { visitors: 0, level: 0, faltam: 40 };
   const offerName = offer === 'all' ? 'todas as ofertas' : (data?.offers?.find((o) => o.id === offer)?.label || offer);
-  const recs = (view.recs || []).map((r) => ({ ...r, status: ov[r.id] || r.status || 'pendente' }));
+  // prioridade: override desta sessão > navegador > servidor > pendente
+  const recs = (view.recs || []).map((r) => ({ ...r, status: ov[r.id] || ls[r.id] || r.status || 'pendente' }));
 
   const act = async (r, status) => {
     setBusy(r.id + status);
     setOv((p) => ({ ...p, [r.id]: status })); // move o cartão já
+    setLs((p) => { const n = { ...p, [r.id]: status }; lsSave(n); return n; }); // lembra no navegador
     try {
-      await fetch('/api/actions', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: r.id, status, rec: r }) });
+      // reforço no servidor (se estiver disponível); não bloqueia se falhar
+      await fetch('/api/actions', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: r.id, status, rec: r }) }).catch(() => {});
       await onChange();
     } finally { setBusy(''); }
   };
