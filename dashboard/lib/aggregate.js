@@ -6,12 +6,20 @@ const DEFAULT_LOCS = ['pt-PT', 'it', 'fr'];
 
 // ---- agregação de UM conjunto (uma oferta, ou tudo combinado) ----
 export function aggregateOne({ events, sales }, locsIn) {
-  // idiomas: os declarados + os que aparecem nos dados (não perde nada)
-  const seen = new Set();
-  for (const e of events) if (e.loc) seen.add(e.loc);
-  for (const s of sales) if (s.loc) seen.add(s.loc);
-  const LOCS = [...new Set([...(locsIn || DEFAULT_LOCS), ...seen])];
+  // idiomas: se a oferta declara os seus, usa SÓ esses (ex.: só Portugal).
+  // Senão, os de omissão + os que aparecem nos dados (não perde nada).
+  let LOCS;
+  if (locsIn && locsIn.length) {
+    LOCS = [...new Set(locsIn)];
+  } else {
+    const seen = new Set();
+    for (const e of events) if (e.loc) seen.add(e.loc);
+    for (const s of sales) if (s.loc) seen.add(s.loc);
+    LOCS = [...new Set([...DEFAULT_LOCS, ...seen])];
+  }
   const inLoc = (l) => LOCS.includes(l);
+  // mantém só os eventos dos idiomas desta oferta (os outros não entram no painel)
+  events = events.filter((e) => inLoc(e.loc));
 
   const perLoc = {};
   for (const loc of LOCS) perLoc[loc] = blank();

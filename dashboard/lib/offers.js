@@ -9,7 +9,8 @@ export const OFFERS = [
     emoji: '🔥',
     // funil vem dos eventos gravados no próprio dashboard (/api/collect -> Blob)
     source: 'local',
-    locs: ['pt-PT', 'it', 'fr'],
+    // só Portugal (Itália e França removidos do painel)
+    locs: ['pt-PT'],
     // ID(s) do produto Hotmart desta oferta (separa a venda no webhook). Vem do env.
     hotmartProduct: process.env.HOTMART_PRODUCT_BARRIGA || '',
     // Meta Ads desta oferta (env com sufixo _BARRIGA, senão usa o global)

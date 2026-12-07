@@ -26,7 +26,7 @@ const STAGES = [
   ['Clicou checkout', 'checkout'], ['Comprou', 'sales'],
 ];
 const PT_COLOR = { visit: '#7b8aa0', lead: '#4a9eff', checkout: '#ff9f0a', sale: '#2fe08a' };
-const TABS = [['geral', 'Visão geral'], ['gerenciador', 'Gerenciador'], ['paises', 'Países'], ['criativos', 'Criativos'], ['funil', 'Funil'], ['analise', 'Análise']];
+const TABS = [['geral', 'Visão geral'], ['paises', 'Países'], ['criativos', 'Criativos'], ['funil', 'Funil'], ['analise', 'Análise']];
 const money = (v, cur = 'EUR') => { if (v == null) return '—'; const n = Number(v || 0); const sym = cur === 'BRL' ? 'R$' : cur === 'USD' ? 'US$' : '€'; return `${sym} ${n.toFixed(2).replace('.', ',')}`; };
 const num1 = (v) => (v == null ? '—' : Number(v).toFixed(1).replace('.', ','));
 const fmt = (n) => Number(n || 0).toLocaleString('pt-PT');
@@ -179,11 +179,6 @@ export default function Dashboard() {
         <Recs recs={view?.recs} limit={3} />
       </div>
 
-      {/* ---------- GERENCIADOR ---------- */}
-      <div hidden={tab !== 'gerenciador'}>
-        <MetaView view={view} />
-      </div>
-
       {/* ---------- PAÍSES ---------- */}
       <div hidden={tab !== 'paises'}>
         <div className="grid3" style={{ marginTop: 16 }}>
@@ -285,7 +280,7 @@ function AdLinks({ offer, offersList, countries }) {
     const baseFn = OFFER_AD_BASE[oid];
     if (!baseFn) continue;
     const label = offersList.find((o) => o.id === oid)?.label || oid;
-    const locs = oid === 'barriga' ? ['pt-PT', 'it', 'fr'] : ['pt-PT'];
+    const locs = ['pt-PT'];
     for (const loc of locs) {
       const m = metaOf(loc);
       links.push({ key: `${oid}-${loc}`, name: `${label} · ${m.flag} ${m.name}`, url: baseFn(loc) + AD_PARAMS });
