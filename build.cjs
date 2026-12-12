@@ -66,5 +66,5 @@ ${dash}
 }
 
 const arg = process.argv[2];
-if (arg === 'all') for (const l of ['pt-PT', 'it', 'fr']) build(l, path.join(__dirname, `dist-${l}`));
+if (arg === 'all') for (const l of ['pt-PT', 'it', 'fr', 'pt-BR']) build(l, path.join(__dirname, `dist-${l}`));
 else build(arg, path.join(__dirname, 'dist'));

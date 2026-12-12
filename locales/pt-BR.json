@@ -1,0 +1,66 @@
+{
+  "htmlLang": "pt-BR",
+  "title": "Protocolo Barriga das 18h",
+  "description": "O seu protocolo de 7 dias: o passo a passo de cada dia, o cardápio e as substituições.",
+  "settings": {
+    "price": "R$ 37",
+    "priceValue": 37,
+    "currency": "BRL",
+    "struck": "R$ 137",
+    "discount": "R$ 100 de desconto",
+    "payment": "no Pix ou cartão",
+    "hideBuyVideo": true,
+    "checkoutUrl": "",
+    "checkoutUrlAfter": "",
+    "pixelId": "",
+    "leadWebhook": "",
+    "privacyUrl": "",
+    "dashboardUrl": ""
+  },
+  "ui": {
+    "friend": "Oi",
+    "back": "Voltar",
+    "continue": "CONTINUAR",
+    "pickOne": "Escolha pelo menos uma opção.",
+    "day": "Dia",
+    "level": "Nível",
+    "consent": "Ao continuar, você aceita receber o seu resultado e comunicações sobre o protocolo por e-mail e WhatsApp. Pode cancelar quando quiser.",
+    "privacy": "Política de privacidade",
+    "noCheckout": "O link de pagamento ainda não foi configurado.",
+    "translatedNote": "",
+    "fields": {
+      "name": {
+        "label": "O seu nome",
+        "type": "text",
+        "autocomplete": "given-name",
+        "placeholder": "Digite o seu nome",
+        "error": "Digite o seu nome.",
+        "max": 40
+      },
+      "age": {
+        "label": "A sua idade",
+        "type": "number",
+        "inputmode": "numeric",
+        "placeholder": "Ex.: 42",
+        "error": "Digite a sua idade, em anos."
+      },
+      "email": {
+        "label": "O seu e-mail",
+        "type": "email",
+        "inputmode": "email",
+        "autocomplete": "email",
+        "placeholder": "nome@exemplo.com.br",
+        "error": "Digite um e-mail válido."
+      },
+      "whatsapp": {
+        "label": "O seu WhatsApp",
+        "type": "tel",
+        "inputmode": "tel",
+        "autocomplete": "tel",
+        "placeholder": "+55 11 91234-5678",
+        "error": "Digite um número válido."
+      }
+    }
+  },
+  "overrides": {}
+}
