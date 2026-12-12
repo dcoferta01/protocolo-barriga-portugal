@@ -4,26 +4,9 @@
 
 export const OFFERS = [
   {
-    id: 'barriga',
-    label: 'Protocolo Barriga',
-    emoji: '🔥',
-    // funil vem dos eventos gravados no próprio dashboard (/api/collect -> Blob)
-    source: 'local',
-    // só Portugal (Itália e França removidos do painel)
-    locs: ['pt-PT'],
-    // ID(s) do produto Hotmart desta oferta (separa a venda no webhook). Vem do env.
-    hotmartProduct: process.env.HOTMART_PRODUCT_BARRIGA || '',
-    // Meta Ads desta oferta (env com sufixo _BARRIGA, senão usa o global)
-    metaEnvSuffix: 'BARRIGA',
-    // conta partilhada com a UGC: separa o gasto pelo NOME da campanha (regex, i)
-    metaCampaignMatch: process.env.META_CAMPAIGN_MATCH_BARRIGA || 'EMG|EMAGRE',
-    // pixel desta oferta (público; usado no site, aqui só para referência)
-    pixelId: '1129937942985856',
-  },
-  {
     id: 'ugc',
-    label: 'Trilha UGC',
-    emoji: '🎬',
+    label: 'Trilha UGC · Portugal',
+    emoji: '🇵🇹',
     // funil vem de um resumo remoto (a app da UGC expõe /api/resumo)
     source: 'remote',
     remoteUrl: process.env.UGC_SUMMARY_URL || '',
@@ -34,10 +17,26 @@ export const OFFERS = [
     metaCampaignMatch: process.env.META_CAMPAIGN_MATCH_UGC || 'TRILHA|UGC',
     pixelId: '1008240232291877',
   },
+  {
+    id: 'ugc-br',
+    label: 'Trilha UGC · Brasil',
+    emoji: '🇧🇷',
+    // funil vem do resumo remoto da app Brasil (trilha-ugc-br expõe /api/resumo)
+    source: 'remote',
+    remoteUrl: process.env.UGC_BR_SUMMARY_URL || 'https://trilha-ugc-br.vercel.app/api/resumo',
+    remoteKey: process.env.UGC_BR_SUMMARY_KEY || '',
+    locs: ['pt-BR'],
+    // produto no Hotmart Brasil (checkout B108926358P); separa a venda no webhook
+    hotmartProduct: process.env.HOTMART_PRODUCT_UGC_BR || 'B108926358P',
+    metaEnvSuffix: 'UGC_BR',
+    metaCampaignMatch: process.env.META_CAMPAIGN_MATCH_UGC_BR || 'TRILHA|UGC|BR',
+    // mesmo pixel da versão de Portugal, como pedido
+    pixelId: '1008240232291877',
+  },
 ];
 
 export const OFFER_IDS = OFFERS.map((o) => o.id);
-export const DEFAULT_OFFER = 'barriga';
+export const DEFAULT_OFFER = 'ugc';
 export function getOffer(id) { return OFFERS.find((o) => o.id === id) || OFFERS[0]; }
 export function isOffer(id) { return OFFER_IDS.includes(id); }
 

@@ -15,8 +15,8 @@ const countriesFor = (locs) => (locs && locs.length ? locs : ['pt-PT']).map((loc
 
 // base dos links de anúncio por oferta
 const OFFER_AD_BASE = {
-  barriga: (loc) => `https://protocolo-barriga-${loc === 'pt-PT' ? 'pt' : loc}.vercel.app/`,
   ugc: () => 'https://trilha-ugc.vercel.app/',
+  'ugc-br': () => 'https://trilha-ugc-br.vercel.app/',
 };
 const AD_PARAMS = '?utm_source=facebook&utm_campaign={{campaign.name}}&utm_medium={{adset.name}}&utm_content={{ad.name}}';
 
@@ -48,11 +48,11 @@ export default function Dashboard() {
   const [data, setData] = useState(null);
   const [err, setErr] = useState(false);
   const [tab, setTab] = useState('geral');
-  const [offer, setOffer] = useState('barriga');
+  const [offer, setOffer] = useState('ugc');
   const globeEl = useRef(null);
   const worldRef = useRef(null);
   const dataRef = useRef(null);
-  const offerRef = useRef('barriga');
+  const offerRef = useRef('ugc');
   const pullRef = useRef(() => {});
 
   useEffect(() => {
